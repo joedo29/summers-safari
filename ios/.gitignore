@@ -1,0 +1,4 @@
+*.xcodeproj
+Signing.local.xcconfig
+SummersSafari/Info.plist
+build
