@@ -50,7 +50,7 @@ describe('daily time limit', () => {
 
 describe('content', () => {
   it('has a picture for every picture id', () => {
-    const missing = LESSONS.flatMap(l => l.media).filter(m => m.type !== 'sound' && m.id !== 'pip' && !PHOTOS[m.id] && !DRAWINGS[m.id])
+    const missing = LESSONS.flatMap(l => l.media).filter(m => m.type !== 'sound' && !m.id.startsWith('pip') && !PHOTOS[m.id] && !DRAWINGS[m.id])
     expect(missing.map(m => m.id)).toEqual([])
   })
   it('can ask about every reviewed lesson', () => {

@@ -1,4 +1,4 @@
-import raw from '../../curriculum/age-2-3/lessons-001-030.json'
+import raw from '../../curriculum/age-2-3/lessons.json'
 
 export interface Choice { media: string; correct: boolean }
 export interface Question {
@@ -6,6 +6,7 @@ export interface Question {
   prompt: string
   choices: Choice[]
   dragTarget?: string
+  dragResult?: string
   scene?: string
   correctFeedback: string
   gentleFeedback: string

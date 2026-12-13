@@ -39,7 +39,7 @@ To install on a phone, open the site, then choose Share > Add to Home Screen (iP
 
 Lessons are data, so most need no code.
 
-1. **Write the lesson.** Copy an existing lesson in `curriculum/age-2-3/lessons-001-030.json` and change it. The outline for each coming day is in `outlines-031-365.json`. The fields are described in `curriculum/lesson.schema.json`. Each line in `learn.narration` needs one entry in `learn.media`.
+1. **Write the lesson.** Copy an existing lesson in `curriculum/age-2-3/lessons.json` and change it. The outline for each coming day is in `outlines.json`. The fields are described in `curriculum/lesson.schema.json`. Each line in `learn.narration` needs one entry in `learn.media`.
 2. **Add its pictures.** Every picture id needs one of these:
    - a photo: save a square 560 px WebP in `public/photos/`, then add its id to `src/art/pictures.ts`
    - a drawing: add an SVG to `DRAWINGS` in `src/art/drawings.tsx`
@@ -47,7 +47,7 @@ Lessons are data, so most need no code.
 4. **Log the license.** Add each new file to `ASSETS.md`. Use only CC0 or public-domain files, or original work.
 5. **Check it.** Run `npm run check:lessons` and `npm test`.
 
-The two files must always add up to 365 days in order. When you write day 31, add it to the lessons file with `"status": "full"` and delete its outline from the other file.
+The two files must always add up to 365 days in order. When you write day 61, add it to the lessons file with `"status": "full"` and delete its outline from the other file.
 
 A `tap` question points at parts of a scene. To make a new part tappable, add its position to `CHILD_PARTS` in `drawings.tsx`.
 

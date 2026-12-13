@@ -1,4 +1,4 @@
-export type PipMood = 'happy' | 'cheer' | 'asleep'
+export type PipMood = 'happy' | 'cheer' | 'asleep' | 'mad'
 
 /** Pip: an original cartoon shark in a safari hat, riding in a water tub on wheels. */
 export function Pip({ mood = 'happy', className = '' }: { mood?: PipMood; className?: string }) {
@@ -28,7 +28,10 @@ export function Pip({ mood = 'happy', className = '' }: { mood?: PipMood; classN
           </g>
         )}
         <circle cx="72" cy="134" r="9" fill="#ff9d85" opacity=".75" /><circle cx="168" cy="134" r="9" fill="#ff9d85" opacity=".75" />
-        {asleep ? (
+        {mood === 'mad' && <path d="M66 84l34 13M174 84l-34 13" stroke="#10304a" strokeWidth="9" strokeLinecap="round" />}
+        {mood === 'mad' ? (
+          <path d="M96 158c10-16 38-16 48 0" stroke="#a52f3c" strokeWidth="8" strokeLinecap="round" fill="none" />
+        ) : asleep ? (
           <path d="M108 148c6 5 18 5 24 0" stroke="#10304a" strokeWidth="5" strokeLinecap="round" fill="none" />
         ) : (
           <g>

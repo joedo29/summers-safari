@@ -46,10 +46,36 @@ All photos in `public/photos/` were cropped to a square, resized to 560 px and c
 | `turtle-swimming.webp` | Sea turtle swimming (Unsplash).jpg | Randall Ruiz ruizra | CC0 1.0 | <https://commons.wikimedia.org/wiki/File:Sea_turtle_swimming_(Unsplash).jpg> |
 | `two-penguins.webp` | King Penguins (10) | Bernard Spragg | CC0 1.0 | <https://www.flickr.com/photos/88123769@N02/8670571081> |
 | `yellow-duckling.webp` | Pato bonito.jpg | ELTORO.VET | CC0 1.0 | <https://commons.wikimedia.org/wiki/File:Pato_bonito.jpg> |
+| `blue-sea.webp` | Every winter, thousands humpback whales | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/9975494/photo-image-vintage-animal-fish> |
+| `chicken.webp` | One of the hens | Isaszas | CC0 1.0 | <https://www.flickr.com/photos/87805257@N00/33021716475> |
+| `chicken-legs.webp` | Little chickens grass field | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6040088/photo-image-public-domain-kid-nature> |
+| `chicken-pecking.webp` | Livestock chickens pecking corn as | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/3287658/free-photo-image-chicken-feed-poultry-animal> |
+| `cow.webp` | Free cow standing flower field | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5912259/image-background-public-domain-green> |
+| `cow-eating.webp` | Free cow eating grass barb | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5918573/photo-image-background-public-domain-green> |
+| `gorilla.webp` | Gorilla | Mathias Appel | CC0 1.0 | <https://www.flickr.com/photos/91501748@N07/13645147193> |
+| `gorilla-baby.webp` | Gorilla with baby | Mathias Appel | CC0 1.0 | <https://www.flickr.com/photos/91501748@N07/28916814373> |
+| `gorilla-hands.webp` | Western lowland gorilla | Mathias Appel | CC0 1.0 | <https://www.flickr.com/photos/91501748@N07/19735192648> |
+| `gorilla-rest.webp` | Western lowland gorilla | Mathias Appel | CC0 1.0 | <https://www.flickr.com/photos/91501748@N07/19735192648> |
+| `mouse.webp` | Harvest Mice | YU-bin | Public Domain Mark 1.0 | <https://www.flickr.com/photos/12342431@N06/29012693990> |
+| `mouse-b.webp` | Harvest ratatouille | YU-bin | Public Domain Mark 1.0 | <https://www.flickr.com/photos/12342431@N06/29266404146> |
+| `parrot.webp` | Scarlet macaw 3 | D Coetzee | CC0 1.0 | <https://www.flickr.com/photos/29507259@N02/3689224032> |
+| `parrot-blue.webp` | Macaw Gold | Angel Lite Photography | Public Domain Mark 1.0 | <https://www.flickr.com/photos/136038519@N08/29452195464> |
+| `pig-eating.webp` | Cerdo comiendo.jpg | Andrew.brown.garcia | CC0 1.0 | <https://commons.wikimedia.org/wiki/File:Cerdo_comiendo.jpg> |
+| `rabbit.webp` | Cottontail rabbit | Joshua Tree National Park | Public Domain Mark 1.0 | <https://www.flickr.com/photos/115357548@N08/51344799850> |
+| `rabbit-b.webp` | Wild Rabbit | moonjazz | Public Domain Mark 1.0 | <https://www.flickr.com/photos/8398907@N02/5251390861> |
+| `rabbit-burrow.webp` | 'Hey give me a hand will ya?' | Lottie's pets & stuff | CC0 1.0 | <https://www.flickr.com/photos/36943025@N07/5400774054> |
+| `shark.webp` | Galapagos shark underwater close up | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6018499/photo-image-public-domain-blue-water> |
+| `shark-swimming.webp` | Reef Shark | kstolzenbach | CC0 1.0 | <https://www.flickr.com/photos/42857504@N05/3953095562> |
+| `shark-teeth.webp` | Sand tiger shark close up | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6032068/photo-image-public-domain-free-fish> |
+| `whale.webp` | Humpback Whale Breaching by Official Photographer (NOAA) | pingnews.com | Public Domain Mark 1.0 | <https://www.flickr.com/photos/39735679@N00/454154733> |
+| `whale-spout.webp` | Anim1122 - Flickr - NOAA Photo Library (cropped).jpg | NOAA Photo Library | Public domain | <https://commons.wikimedia.org/wiki/File:Anim1122_-_Flickr_-_NOAA_Photo_Library_(cropped).jpg> |
+| `whale-tail.webp` | A whale of a tail. | Bernard Spragg | Public Domain Mark 1.0 | <https://www.flickr.com/photos/88123769@N02/52944480875> |
+
+`same-gorillas.webp` and `gorilla-and-parrot.webp` are made from `gorilla.webp` and `parrot.webp`.
 
 ## Animal sounds
 
-All sounds in `public/sounds/` were made mono, evened out to a gentle volume, faded at both ends and converted to MP3. The lion was also trimmed.
+All sounds in `public/sounds/` were made mono, evened out to a gentle volume, faded at both ends and converted to MP3. Longer recordings were also trimmed.
 
 | File | Original title | Author | License | Source |
 |---|---|---|---|---|
@@ -58,13 +84,18 @@ All sounds in `public/sounds/` were made mono, evened out to a gentle volume, fa
 | `elephant-trumpet.mp3` | Elephant Trumpets Growls.flac | D.jones | CC0 1.0 | <https://freesound.org/people/D.jones/sounds/527845> |
 | `frog-croak.mp3` | Frog croaking sound effect | betterchinese | CC0 1.0 | <https://freesound.org/people/betterchinese/sounds/354132> |
 | `pig-oink.mp3` | Pig - Grunt 3 - 96kHz.wav | JarredGibb | CC0 1.0 | <https://freesound.org/people/JarredGibb/sounds/233171> |
+| `cow-moo.mp3` | Cow - Moo 2 - 96kHz.wav | JarredGibb | CC0 1.0 | <https://freesound.org/people/JarredGibb/sounds/233129> |
+| `whale-song.mp3` | LowWhalesong.wav | RebekahDay | CC0 1.0 | <https://freesound.org/people/RebekahDay/sounds/171945> |
+| `parrot-squawk.mp3` | Macaw Parrot screaming in a park | felix.blume | CC0 1.0 | <https://freesound.org/people/felix.blume/sounds/504988> |
+| `chicken-cluck.mp3` | Chicken clucking 3 | MBPL | CC0 1.0 | <https://freesound.org/people/MBPL/sounds/668803> |
+| `mouse-squeak.mp3` | Mice Sqeak.wav | adamamazing | CC0 1.0 | <https://freesound.org/people/adamamazing/sounds/557703> |
 
 ## Original work
 
 Made for this project, with no outside source:
 
 - **Pip the shark**, the app icon and all icons: `src/art/Pip.tsx`, `src/ui/icons.tsx`, `public/icon*.png`, `public/icon.svg`, `public/apple-touch-icon.png`
-- **All drawings** (children, food, balls, plants, truck and so on): `src/art/drawings.tsx`
+- **All drawings** (children, food, balls, shapes, trains, the dinosaurs and so on): `src/art/drawings.tsx`
 - **All music**: three short tunes written for this app and generated by `src/lib/audio.ts`. There is no audio file.
 
 ## Voice

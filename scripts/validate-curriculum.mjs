@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 const dir = new URL('../curriculum/age-2-3/', import.meta.url)
 const read = f => JSON.parse(readFileSync(new URL(f, dir), 'utf8'))
-const lessons = [...read('lessons-001-030.json'), ...read('outlines-031-365.json')]
+const lessons = [...read('lessons.json'), ...read('outlines.json')]
 const errors = []
 const check = (ok, l, msg) => { if (!ok) errors.push(`day ${l.day}: ${msg}`) }
 const GAPS = [1, 3, 7, 21]
@@ -37,7 +37,7 @@ lessons.forEach((l, i) => {
   for (const q of [...interact.rounds, ...(l.reviewPrompt ? [l.reviewPrompt] : [])]) {
     check(q.choices.filter(c => c.correct).length === 1, l, `"${q.prompt}" needs exactly one right answer`)
     check(new Set(q.choices.map(c => c.media)).size === q.choices.length, l, `"${q.prompt}" repeats a picture`)
-    used.push(...q.choices.map(c => c.media), ...(q.dragTarget ? [q.dragTarget] : []), ...(q.scene ? [q.scene] : []))
+    used.push(...q.choices.map(c => c.media), ...(q.dragTarget ? [q.dragTarget] : []), ...(q.dragResult ? [q.dragResult] : []), ...(q.scene ? [q.scene] : []))
   }
   used.forEach(id => check(media.has(id), l, `media "${id}" is not listed`))
   media.forEach(id => check(used.includes(id), l, `media "${id}" is never used`))

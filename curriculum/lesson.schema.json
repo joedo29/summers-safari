@@ -65,6 +65,7 @@
         "prompt":{"type":"string"},
         "choices":{"type":"array","minItems":2,"maxItems":3,"items":{"$ref":"#/$defs/choice"}},
         "dragTarget":{"type":"string"},
+        "dragResult":{"type":"string","description":"For drag: a picture that replaces the target once it lands, such as a ball in a box."},
         "scene":{"type":"string","description":"For tap: the picture whose parts are touched."},
         "correctFeedback":{"type":"string"},
         "gentleFeedback":{"type":"string","description":"Names what was touched, then shows the answer. Never says 'wrong'."}

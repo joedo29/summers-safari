@@ -6,8 +6,8 @@
 
 | Part | Status |
 |---|---|
-| Ages 2-3, days 1-30 | Written in full: [lessons-001-030.json](curriculum/age-2-3/lessons-001-030.json) |
-| Ages 2-3, days 31-365 | Outlines: [outlines-031-365.json](curriculum/age-2-3/outlines-031-365.json) |
+| Ages 2-3, days 1-60 | Written in full: [lessons.json](curriculum/age-2-3/lessons.json) |
+| Ages 2-3, days 61-365 | Outlines: [outlines.json](curriculum/age-2-3/outlines.json) |
 | Lesson format | [lesson.schema.json](curriculum/lesson.schema.json) |
 | Rule checker | `node scripts/validate-curriculum.mjs` |
 | Ages 3-8 | Scope only ([below](#older-age-bands)). Their daily outlines are not written yet |
@@ -59,7 +59,7 @@
 | Do it together | The parent card, away from the screen | None |
 
 - **Length:** about **2-3 minutes on screen** by my estimate, plus a 5-minute activity. This is shorter than the 4-6 minutes we planned. I suggest keeping it and timing real sessions before adding anything.
-- **Repetition:** in all 26 full lessons that teach something new, she hears the new word at least five times.
+- **Repetition:** in every full lesson that teaches something new, she hears the new word at least five times.
 - **Choices:** the app shuffles picture positions. The right answer is always spoken, and nobody says "wrong".
 - **Drag** can always be done by tapping instead.
 - **Pip** is an original character. Pip is a shark who rides in a water tub on wheels, so Pip can visit every habitat. Pip greets and cheers, but facts come with real-looking animals, including the real shark in week 6.

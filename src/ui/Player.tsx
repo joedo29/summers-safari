@@ -161,7 +161,7 @@ function AskCard({ q, from, onNext }: { q: Question; from: string; onNext: () =>
             })}
           </div>
         : <>
-            {q.kind === 'drag' && <div ref={target} className={`target ${phase === 'found' ? 'target-fed' : ''}`}><Picture id={q.dragTarget!} />{phase === 'found' && <span className="gift"><Picture id={right.media} /></span>}</div>}
+            {q.kind === 'drag' && <div ref={target} className={`target ${phase === 'found' ? 'target-fed' : ''}`}><Picture id={phase === 'found' && q.dragResult ? q.dragResult : q.dragTarget!} />{phase === 'found' && !q.dragResult && <span className="gift"><Picture id={right.media} /></span>}</div>}
             <div className="choices">
               {choices.map(c => q.kind === 'drag'
                 ? <DragChoice key={c.media} c={c} look={look(c)} target={target} onPick={choose} />
