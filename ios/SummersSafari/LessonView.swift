@@ -97,9 +97,12 @@ struct LessonView: View {
     private var nextButton: some View {
         let last = index == pages.count - 1
         return Button {
-            voice.stopAll(); voice.tap()
-            if last { close(true); return }
+            // Taps can queue up while the phone is busy and arrive together, before this
+            // button is redrawn. So check where we are now, not where we were when it was drawn.
+            guard ready else { return }
             ready = false
+            voice.stopAll(); voice.tap()
+            guard index + 1 < pages.count else { close(true); return }
             withAnimation(.spring(duration: 0.55, bounce: 0.2)) { index += 1 }
         } label: {
             Image(systemName: last ? "checkmark" : "arrow.right")

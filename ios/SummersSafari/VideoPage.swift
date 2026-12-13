@@ -8,6 +8,8 @@ struct VideoPage: View {
     let done: () -> Void
     @EnvironmentObject private var voice: Voice
     @State private var state = Stage.offer
+    @State private var started = false
+    @State private var showPlayer = false
     enum Stage { case offer, playing, over, unavailable }
 
     var body: some View {
@@ -33,9 +35,34 @@ struct VideoPage: View {
                 .buttonStyle(Squish())
                 GrownUpNote(text: "Watch it together and talk about what you see. Or tap the arrow to skip it.")
             case .playing:
-                YouTubePlayer(id: video.youtubeID) { ok in withAnimation { state = ok ? .over : .unavailable } }
-                    .aspectRatio(16 / 9, contentMode: .fit)
-                    .padding(.horizontal, -20)
+                ZStack {
+                    Color.black
+                    if showPlayer {
+                        YouTubePlayer(id: video.youtubeID, started: { withAnimation { started = true } }) { ok in
+                            withAnimation { state = ok ? .over : .unavailable }
+                        }
+                    }
+                    if !started {
+                        color.overlay {
+                            VStack(spacing: 14) {
+                                ProgressView().controlSize(.large).tint(.white)
+                                Text("Here it comes!").font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                            }
+                        }
+                        .allowsHitTesting(false)
+                        .transition(.opacity)
+                    }
+                }
+                .aspectRatio(16 / 9, contentMode: .fit)
+                .padding(.horizontal, -20)
+                .task {
+                    // Starting the web player can hold up the screen, so draw the cover first.
+                    try? await Task.sleep(for: .milliseconds(150))
+                    showPlayer = true
+                    // If the phone won't start it by itself, uncover YouTube's own play button.
+                    try? await Task.sleep(for: .seconds(6))
+                    withAnimation { started = true }
+                }
                 GrownUpNote(text: "Sing and move along together. Tap the arrow to stop early.")
             case .over:
                 Pip(mood: .cheer).frame(maxHeight: 300)
@@ -52,9 +79,10 @@ struct VideoPage: View {
 
 struct YouTubePlayer: UIViewRepresentable {
     let id: String
+    let started: () -> Void
     let ended: (_ ok: Bool) -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator(ended) }
+    func makeCoordinator() -> Coordinator { Coordinator(started, ended) }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
@@ -82,7 +110,7 @@ struct YouTubePlayer: UIViewRepresentable {
           new YT.Player('p', { videoId: '\(id)', host: 'https://www.youtube-nocookie.com',
             playerVars: { playsinline: 1, autoplay: 1, rel: 0, origin: '\(app)' },
             events: { onReady: e => { ready = true; e.target.playVideo() },
-                      onStateChange: e => e.data === 0 && tell('ended'),
+                      onStateChange: e => { if (e.data === 1) tell('playing'); if (e.data === 0) tell('ended') },
                       onError: e => tell('failed ' + e.data) } })
         }
         </script>
@@ -99,11 +127,13 @@ struct YouTubePlayer: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
+        let started: () -> Void
         let ended: (Bool) -> Void
-        init(_ ended: @escaping (Bool) -> Void) { self.ended = ended }
+        init(_ started: @escaping () -> Void, _ ended: @escaping (Bool) -> Void) { self.started = started; self.ended = ended }
 
         func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) {
             let text = message.body as? String ?? ""
+            if text == "playing" { started(); return }
             if text != "ended" { print("YouTube player: \(text)") }
             ended(text == "ended")
         }
