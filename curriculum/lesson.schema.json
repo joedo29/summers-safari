@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Summer's Safari lesson",
+  "description": "One day of one age band. status 'full' is playable; status 'outline' is a plan still to be written.",
+  "type": "object",
+  "required": ["id","day","week","ageBand","block","status","theme","animal","strand","newItem","objectives","steps","media","reviewOf","parentActivity"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type":"string","pattern":"^a(23|34|45|56|68)-d[0-9]{3}$"},
+    "day": {"type":"integer","minimum":1,"maximum":365},
+    "week": {"type":"integer","minimum":1,"maximum":53},
+    "ageBand": {"enum":["2-3","3-4","4-5","5-6","6-8"]},
+    "block": {"enum":["essentials","bridge","explorer"]},
+    "status": {"enum":["full","outline"]},
+    "theme": {"type":"string","minLength":1},
+    "animal": {"type":"string","minLength":1,"description":"The real animal featured that day."},
+    "strand": {"enum":["animal","words","math","look-and-sort","move-and-feel","sounds","review"]},
+    "newItem": {
+      "description": "The single new idea, or null on review and party days.",
+      "oneOf": [{"type":"null"},{"$ref":"#/$defs/newItem"}]
+    },
+    "objectives": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "estimatedSeconds": {"type":"integer","minimum":60,"maximum":360},
+    "steps": {"type":"array","description":"Empty for outlines. Otherwise exactly hook, learn, interact, review, celebrate."},
+    "media": {"type":"array","items":{"$ref":"#/$defs/media"}},
+    "reviewPrompt": {"$ref":"#/$defs/reviewPrompt"},
+    "reviewOf": {"type":"array","maxItems":4,"uniqueItems":true,"items":{"type":"string","pattern":"^a(23|34|45|56|68)-d[0-9]{3}$"},"description":"Default review plan. The app's scheduler adjusts it when days are missed."},
+    "parentActivity": {"$ref":"#/$defs/activity"}
+  },
+  "if": {"properties":{"status":{"const":"full"}}},
+  "then": {
+    "required": ["estimatedSeconds"],
+    "properties": {
+      "steps": {
+        "minItems": 5, "maxItems": 5, "items": false,
+        "prefixItems": [
+          {"$ref":"#/$defs/hook"},{"$ref":"#/$defs/learn"},{"$ref":"#/$defs/interact"},{"$ref":"#/$defs/review"},{"$ref":"#/$defs/celebrate"}
+        ]
+      },
+      "media": {"minItems": 1},
+      "parentActivity": {"required":["title","materials","instructions","say","minutes"]}
+    }
+  },
+  "else": {"properties":{"steps":{"maxItems":0},"media":{"maxItems":0}}},
+  "$defs": {
+    "newItem": {
+      "type":"object","additionalProperties":false,"required":["label","essential"],
+      "properties":{
+        "label":{"type":"string"},
+        "essential":{"type":"boolean"},
+        "fact":{"type":"string","description":"One true, plain fact about the animal."},
+        "keyword":{"type":"string","description":"Word that full lessons must repeat at least five times."}
+      }
+    },
+    "narration": {"type":"array","minItems":1,"items":{"type":"string","minLength":1,"maxLength":110}},
+    "music": {"enum":["off","soft","celebrate"]},
+    "choice": {
+      "type":"object","additionalProperties":false,"required":["media","correct"],
+      "properties":{"media":{"type":"string"},"correct":{"type":"boolean"}}
+    },
+    "question": {
+      "type":"object","additionalProperties":false,"required":["kind","prompt","choices","correctFeedback","gentleFeedback"],
+      "properties":{
+        "kind":{"enum":["tap","drag","choose"],"description":"choose: pick a picture. tap: touch a part of the animal. drag: move the picture to the target."},
+        "prompt":{"type":"string"},
+        "choices":{"type":"array","minItems":2,"maxItems":3,"items":{"$ref":"#/$defs/choice"}},
+        "dragTarget":{"type":"string"},
+        "scene":{"type":"string","description":"For tap: the picture whose parts are touched."},
+        "correctFeedback":{"type":"string"},
+        "gentleFeedback":{"type":"string","description":"Names what was touched, then shows the answer. Never says 'wrong'."}
+      },
+      "if":{"properties":{"kind":{"const":"drag"}}},"then":{"required":["dragTarget"]},"else":{"if":{"properties":{"kind":{"const":"tap"}}},"then":{"required":["scene"]}}
+    },
+    "reviewPrompt": {
+      "type":"object","additionalProperties":false,"description":"How this lesson's new item is asked about on later days.","required":["prompt","choices","answer"],
+      "properties":{
+        "prompt":{"type":"string"},
+        "choices":{"type":"array","minItems":2,"maxItems":3,"items":{"$ref":"#/$defs/choice"}},
+        "answer":{"type":"string","description":"Always spoken after the tap, whatever was chosen."}
+      }
+    },
+    "hook": {
+      "type":"object","additionalProperties":false,"required":["type","narration","music","media"],
+      "properties":{"type":{"const":"hook"},"narration":{"$ref":"#/$defs/narration"},"music":{"const":"off"},"media":{"type":"array","items":{"type":"string"}}}
+    },
+    "learn": {
+      "type":"object","additionalProperties":false,"required":["type","narration","music","media","parentPrompt"],
+      "properties":{"type":{"const":"learn"},"narration":{"$ref":"#/$defs/narration"},"music":{"const":"off"},"media":{"type":"array","minItems":1,"items":{"type":"string"}},"soundEffect":{"type":"string"},"parentPrompt":{"type":"string"}}
+    },
+    "interact": {
+      "type":"object","additionalProperties":false,"required":["type","music","rounds","parentPrompt"],
+      "properties":{"type":{"const":"interact"},"music":{"const":"off"},"rounds":{"type":"array","minItems":1,"maxItems":3,"items":{"$ref":"#/$defs/question"}},"parentPrompt":{"type":"string"}}
+    },
+    "review": {
+      "type":"object","additionalProperties":false,"required":["type","music"],
+      "properties":{"type":{"const":"review"},"music":{"const":"off"}}
+    },
+    "celebrate": {
+      "type":"object","additionalProperties":false,"required":["type","narration","music"],
+      "properties":{"type":{"const":"celebrate"},"narration":{"$ref":"#/$defs/narration"},"music":{"const":"celebrate"},"sticker":{"type":"string","description":"Album animal met today. Given for showing up, never for right answers."}}
+    },
+    "media": {
+      "type":"object","additionalProperties":false,"required":["id","type","style","alt"],
+      "properties":{"id":{"type":"string","pattern":"^[a-z0-9-]+$"},"type":{"enum":["image","animation","sound"]},"style":{"enum":["realistic","cartoon-host","sound-effect"]},"alt":{"type":"string"}}
+    },
+    "activity": {
+      "type":"object","additionalProperties":false,"required":["title","instructions"],
+      "properties":{"title":{"type":"string"},"materials":{"type":"array","items":{"type":"string"}},"instructions":{"type":"string"},"say":{"type":"string"},"safety":{"type":"string"},"minutes":{"type":"integer","minimum":1,"maximum":15}}
+    }
+  }
+}
