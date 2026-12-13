@@ -1,0 +1,45 @@
+[
+  {
+    "id": "a23-d141",
+    "animal": "Wolf",
+    "reviewPrompt": {
+      "prompt": "Can you find the wolf?",
+      "choices": [{ "media": "wolf", "correct": true }, { "media": "rabbit", "correct": false }],
+      "answer": "There's the wolf!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Shh... Pip is in the forest. Someone is singing to the moon!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a wolf! Hello, wolf.", "The wolf says awoo!", "Wolves live in a family. A wolf family is called a pack."],
+        "media": ["wolf", "wolf-howling", "wolf-pack"],
+        "parentPrompt": "Say: \"Let's howl like wolves!\" Look up high and howl together.",
+        "soundEffect": "wolf-howl"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the wolf?",
+            "choices": [{ "media": "wolf", "correct": true }, { "media": "cow", "correct": false }],
+            "correctFeedback": "You found the wolf!",
+            "gentleFeedback": "That's the cow. Here's the wolf!"
+          },
+          {
+            "prompt": "Where is the wolf running?",
+            "choices": [{ "media": "wolf-running", "correct": true }, { "media": "pig", "correct": false }],
+            "correctFeedback": "Run, wolf, run!",
+            "gentleFeedback": "That's the pig. Here's the wolf!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Who is in our family?\" Name everyone together."
+      },
+      { "type": "celebrate", "narration": ["You met the wolf!"] }
+    ],
+    "parentActivity": {
+      "title": "Wolf pack",
+      "instructions": "Crawl around the room together as a wolf pack. Stop, look up at the moon, and howl softly to each other.",
+      "say": "\"Awoo! Where is my little wolf? Can you howl back?\""
+    }
+  }
+]

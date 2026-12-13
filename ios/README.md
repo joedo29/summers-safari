@@ -2,7 +2,17 @@
 
 The native version, in Swift and SwiftUI. It reads its lessons, photos and sounds straight from the web app's folders (`../curriculum`, `../public`), so there is one copy of each.
 
-Two lessons so far: Lion (day 1) and Shark (day 36).
+Four lessons so far: Lion (day 1), Shark (day 36), Dinosaur (day 50) and Wolf (day 141). The Wolf lesson is in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`.
+
+## Use your own voice
+
+Tap **Grown-ups** on the home screen. Pip looks for a voice in this order:
+
+1. **Your recording of that line.** Read each line off the screen. Recordings are saved only on that phone, and deleting the app deletes them.
+2. **Your Personal Voice.** The iPhone learns your voice (Settings > Accessibility > Personal Voice), and Pip uses it for every line, including lessons added later. Turn on "Allow Apps to Request to Use" there. Apple doesn't let an app do the learning itself. It needs an iPhone 12 or newer and doesn't work in the simulator.
+3. **The phone's built-in voice.**
+
+Changing a line's words means recording it again.
 
 ## Put it on an iPhone for free
 
@@ -26,8 +36,8 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 
 ## Add a lesson
 
-1. In `SummersSafari/Lessons.swift`, add the lesson's id to `order` and describe it in `extras`: scene, color, tap line, games, harder picture choices, video and review. The four kinds of game (follow a path, feed and count, puzzle, sort) are in `Games.swift`.
-2. Any picture that is not a file in `../public/photos` needs a drawing in `Picture.swift`.
+1. In `SummersSafari/Lessons.swift`, add the lesson's id to `order` and describe it in `extras`: scene, color, tap line, games, harder picture choices, video and review. The five kinds of game (follow a path, feed and count, puzzle, sort, listen) are in `Games.swift`.
+2. Any picture that is not a file in `../public/photos` or `Art` needs a drawing in `Picture.swift`.
 
 Use only videos from a show's official channel that allow embedding.
 

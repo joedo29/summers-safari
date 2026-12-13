@@ -24,7 +24,7 @@ extension Lesson {
                 // The animal's sound belongs to the line that names it.
                 pages.append(.learn(line: line, picture: picture, sound: line.contains("says") ? learn.soundEffect : nil))
             }
-            pages.append(.play(line: extras.playLine, picture: media[0], sound: learn.soundEffect, parent: learn.parentPrompt))
+            pages.append(.play(line: extras.playLine, picture: media[0], sound: extras.playSound ?? learn.soundEffect, parent: learn.parentPrompt))
             addGame()
         }
         if let ask = step("interact"), let rounds = ask.rounds {
@@ -39,6 +39,27 @@ extension Lesson {
         pages.append(.video(extras.video))
         pages.append(.together(parentActivity))
         return pages
+    }
+}
+
+extension Page {
+    /// Every line Pip can say on this page, so a parent can record them.
+    var lines: [String] {
+        switch self {
+        case .hello(let line), .learn(let line, _, _), .play(let line, _, _, _), .celebrate(let line): [line]
+        case .ask(let round, let extra, _):
+            [round.prompt] + (round.choices + (extra.map { [Lesson.Choice(media: $0, correct: false)] } ?? [])).map { round.reply(to: $0, extra: extra) }
+        case .game(let game): game.lines
+        case .video: []
+        case .together: [TogetherPage.goodbye]
+        }
+    }
+}
+
+extension Lesson {
+    var spokenLines: [String] {
+        var seen = Set<String>()
+        return pages.flatMap(\.lines).filter { seen.insert($0).inserted }
     }
 }
 

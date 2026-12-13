@@ -245,7 +245,7 @@ struct AskPage: View {
         .task(id: picked?.id) {
             guard let picked else { return }
             voice.tap(picked.correct ? .heavy : .light)
-            await voice.say(reply(to: picked))
+            await voice.say(round.reply(to: picked, extra: extra))
             if !Task.isCancelled { done() }
         }
     }
@@ -255,15 +255,8 @@ struct AskPage: View {
         withAnimation(.spring(duration: 0.6, bounce: 0.5)) {
             picked = choice
             nudge = false
-            words = reply(to: choice)
+            words = round.reply(to: choice, extra: extra)
         }
-    }
-
-    private func reply(to choice: Lesson.Choice) -> String {
-        if choice.correct { return round.praise }
-        guard choice.media == extra, let right = round.choices.first(where: \.correct) else { return round.help }
-        let name = { (media: String) in media.split(separator: "-").first.map(String.init) ?? media }
-        return "That's the \(name(choice.media)). Here's the \(name(right.media))!"
     }
 
     private func scale(_ choice: Lesson.Choice) -> CGFloat {
@@ -301,6 +294,7 @@ struct CelebratePage: View {
 }
 
 struct TogetherPage: View {
+    static let goodbye = "Now let's play! Bye bye!"
     let activity: Lesson.Activity
     let done: () -> Void
     @EnvironmentObject private var voice: Voice
@@ -308,7 +302,7 @@ struct TogetherPage: View {
     var body: some View {
         VStack(spacing: 18) {
             Pip(mood: .cheer, talking: voice.talking).frame(maxHeight: 270)
-            Caption(text: "Now let's play! Bye bye!")
+            Caption(text: Self.goodbye)
             VStack(alignment: .leading, spacing: 10) {
                 Text(activity.title).font(.system(size: 24, weight: .heavy, design: .rounded))
                 Text(activity.instructions)
@@ -320,7 +314,7 @@ struct TogetherPage: View {
         }
         .task {
             await pause(0.5)
-            await voice.say("Now let's play! Bye bye!")
+            await voice.say(Self.goodbye)
             if !Task.isCancelled { done() }
         }
     }

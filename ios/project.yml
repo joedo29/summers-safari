@@ -21,6 +21,10 @@ targets:
       - { path: ../public/photos, type: folder, buildPhase: resources }
       - { path: ../public/sounds, type: folder, buildPhase: resources }
       - { path: ../curriculum/age-2-3/lessons.json, buildPhase: resources }
+      # Only in this app so far.
+      - { path: more-lessons.json, buildPhase: resources }
+      - { path: Art, type: folder, buildPhase: resources }
+      - { path: Sounds/dinosaur-stomp.mp3, buildPhase: resources }
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.summerssafari
@@ -33,6 +37,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
+        NSMicrophoneUsageDescription: Record Pip's lines in your own voice. Recordings stay on this phone.
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Light
         ITSAppUsesNonExemptEncryption: false

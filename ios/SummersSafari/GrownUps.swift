@@ -1,0 +1,193 @@
+import AVFoundation
+import SwiftUI
+
+/// A sum that keeps toddlers out.
+struct GrownUpsButton: View {
+    @State private var asking = false
+    @State private var open = false
+    @State private var sum = (3, 4)
+    @State private var offsets = [-2, 0, 3]
+
+    var body: some View {
+        Button { sum = (Int.random(in: 3...6), Int.random(in: 4...8)); offsets.shuffle(); asking = true } label: {
+            Label("Grown-ups", systemImage: "gearshape.fill")
+                .font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
+                .padding(.horizontal, 16).frame(height: 46)
+                .background(.white.opacity(0.85), in: Capsule())
+        }
+        .buttonStyle(Squish())
+        .alert("For grown-ups: what is \(sum.0) + \(sum.1)?", isPresented: $asking) {
+            ForEach(offsets, id: \.self) { off in
+                Button("\(sum.0 + sum.1 + off)") { if off == 0 { open = true } }
+            }
+            Button("Cancel", role: .cancel) {}
+        }
+        .sheet(isPresented: $open) { VoiceSettings() }
+    }
+}
+
+struct VoiceSettings: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
+    @StateObject private var voice = Voice()
+    @AppStorage(Voice.voiceKey) private var chosen = ""
+    @State private var status = AVSpeechSynthesizer.personalVoiceAuthorizationStatus
+    @State private var mine: [AVSpeechSynthesisVoice] = []
+    @State private var changes = 0
+    @State private var erasing = false
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    learned
+                } header: { Text("Teach the phone your voice") } footer: {
+                    Text("Your iPhone learns your voice from a few minutes of reading, then Pip uses it for every line, including lessons added later. The learning happens on this phone. Each parent can do this on their own phone.")
+                }
+                Section {
+                    ForEach(Library.lessons) { lesson in
+                        NavigationLink { ReadAloud(lesson: lesson) { changes += 1 } } label: { progress(lesson) }
+                    }
+                } header: { Text("Or read the lines yourself") } footer: {
+                    Text("Read each line from the screen. Your real recording always plays first. Lines you skip use the voice chosen above.")
+                }
+                .id(changes)
+                Section { Button("Erase all my recordings", role: .destructive) { erasing = true } }
+            }
+            .navigationTitle("Pip's voice")
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .confirmationDialog("Erase every line you recorded on this phone? This can't be undone.", isPresented: $erasing, titleVisibility: .visible) {
+                Button("Erase recordings", role: .destructive) { Recordings.deleteAll(); changes += 1 }
+            }
+        }
+        .onAppear(perform: refresh)
+        .onChange(of: phase) { refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification).receive(on: RunLoop.main)) { _ in refresh() }
+        .onDisappear { voice.stopAll() }
+    }
+
+    @ViewBuilder private var learned: some View {
+        if status == .unsupported {
+            Text("This device can't learn a voice. It needs an iPhone 12 or newer. You can still read the lines yourself below.")
+        } else if !mine.isEmpty {
+            Picker("Pip speaks with", selection: $chosen) {
+                Text("Pip's own voice").tag("")
+                ForEach(mine, id: \.identifier) { Text($0.name).tag($0.identifier) }
+            }
+            .pickerStyle(.inline).labelsHidden()
+            Button { Task { await voice.say("Hello! It's so good to see you. Let's go on a safari together!") } } label: {
+                Label("Hear it", systemImage: "play.circle.fill")
+            }
+        } else {
+            step(1, "Open the Settings app, then Accessibility, then Personal Voice.")
+            step(2, "Tap Create a Personal Voice and read the sentences it shows you. A quiet room works best.")
+            step(3, "Wait for the notification that your voice is ready. Keep the phone charging.")
+            step(4, "On that same screen, turn on Allow Apps to Request to Use.")
+            if status == .denied {
+                Text("This app isn't allowed to use your voice yet. Check step 4, then allow Summer's Safari on that screen.").foregroundStyle(.red)
+            }
+            Button { AVSpeechSynthesizer.requestPersonalVoiceAuthorization { _ in Task { @MainActor in refresh() } } } label: {
+                Label("I did it. Use my voice", systemImage: "checkmark.circle.fill").font(.headline)
+            }
+            if status == .authorized { Text("No finished voice found yet. It can take a while to get ready.").foregroundStyle(.secondary) }
+        }
+    }
+
+    private func step(_ n: Int, _ text: String) -> some View {
+        Label { Text(text) } icon: { Image(systemName: "\(n).circle.fill").foregroundStyle(.orange) }
+    }
+
+    private func progress(_ lesson: Lesson) -> some View {
+        let lines = lesson.spokenLines, done = lines.filter { Recordings.file(for: $0) != nil }.count
+        return HStack {
+            Picture(name: lesson.animal.lowercased()).frame(width: 44, height: 44).clipShape(Circle())
+            Text(lesson.animal)
+            Spacer()
+            Text(done == lines.count ? "All done" : "\(done) of \(lines.count)").foregroundStyle(.secondary)
+        }
+    }
+
+    private func refresh() {
+        status = AVSpeechSynthesizer.personalVoiceAuthorizationStatus
+        let before = mine.isEmpty
+        mine = Voice.personalVoices()
+        // The first time a voice turns up, use it.
+        if before, let first = mine.first, !UserDefaults.standard.bool(forKey: "usedPersonalVoice") {
+            UserDefaults.standard.set(true, forKey: "usedPersonalVoice")
+            chosen = first.identifier
+        }
+    }
+}
+
+/// One line at a time, in big letters: tap, read, tap.
+struct ReadAloud: View {
+    let lesson: Lesson
+    let changed: () -> Void
+    private let lines: [String]
+    @StateObject private var voice = Voice()
+    @StateObject private var recorder = Recorder()
+    @State private var index: Int
+    @State private var takes = 0
+
+    init(lesson: Lesson, changed: @escaping () -> Void) {
+        self.lesson = lesson
+        self.changed = changed
+        let lines = lesson.spokenLines
+        self.lines = lines
+        // Pick up where they left off.
+        _index = State(initialValue: lines.firstIndex { Recordings.file(for: $0) == nil } ?? 0)
+    }
+
+    var body: some View {
+        let line = lines[index], saved = Recordings.file(for: line) != nil
+        VStack(spacing: 18) {
+            ProgressView(value: Double(lines.filter { Recordings.file(for: $0) != nil }.count), total: Double(lines.count)).tint(.green)
+            Text("Line \(index + 1) of \(lines.count)").foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+            Text(line)
+                .font(.system(size: 36, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
+                .multilineTextAlignment(.center).minimumScaleFactor(0.6)
+                .padding(24).frame(maxWidth: .infinity)
+                .background(recorder.recording ? Color.sun : Color.cream, in: RoundedRectangle(cornerRadius: 28))
+            Text(recorder.problem ?? (recorder.starting ? "Getting the microphone ready..." : recorder.recording ? "Read it out loud, then tap to stop." : saved ? "Saved." : "Tap the red button, then read the line."))
+                .foregroundStyle(recorder.problem == nil ? Color.secondary : Color.red).multilineTextAlignment(.center)
+            Spacer(minLength: 0)
+            HStack {
+                side("Back", "chevron.left", off: index == 0) { index -= 1 }
+                Spacer()
+                Button {
+                    if recorder.recording { recorder.finish(); takes += 1; changed() }
+                    else { voice.stopAll(); Task { await recorder.start(line); takes += 1; changed() } }
+                } label: {
+                    ZStack {
+                        Circle().fill(.red.opacity(0.2)).scaleEffect(1 + recorder.level * 0.45)
+                        Circle().fill(.red).padding(8)
+                        Image(systemName: recorder.recording ? "stop.fill" : "mic.fill").font(.system(size: 36, weight: .bold)).foregroundStyle(.white)
+                    }
+                    .frame(width: 104, height: 104)
+                }
+                .disabled(recorder.starting)
+                .accessibilityLabel(recorder.recording ? "Stop" : saved ? "Record again" : "Record")
+                Spacer()
+                side("Next", "chevron.right", off: index == lines.count - 1) { index += 1 }
+            }
+            HStack(spacing: 14) {
+                Button { Task { await voice.say(line) } } label: { Label("Listen", systemImage: "play.fill").frame(maxWidth: .infinity) }
+                if saved {
+                    Button(role: .destructive) { voice.stopAll(); Recordings.delete(line); takes += 1; changed() } label: { Label("Delete", systemImage: "trash").frame(maxWidth: .infinity) }
+                }
+            }
+            .buttonStyle(.bordered).controlSize(.large).disabled(recorder.recording || recorder.starting)
+        }
+        .padding(20)
+        .navigationTitle(lesson.animal).navigationBarTitleDisplayMode(.inline)
+        .onDisappear { recorder.cancel(); voice.stopAll() }
+    }
+
+    private func side(_ name: String, _ icon: String, off: Bool, _ action: @escaping () -> Void) -> some View {
+        Button { voice.stopAll(); recorder.problem = nil; action() } label: {
+            VStack(spacing: 4) { Image(systemName: icon).font(.title2.bold()); Text(name) }.frame(width: 72, height: 64)
+        }
+        .disabled(off || recorder.recording || recorder.starting)
+    }
+}

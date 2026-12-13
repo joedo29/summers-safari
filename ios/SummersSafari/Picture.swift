@@ -4,7 +4,7 @@ import SwiftUI
 struct Picture: View {
     let name: String
     /// Which part stays when the top and bottom are cut off: 0 is the top, 1 the bottom.
-    private static let focus: [String: CGFloat] = ["lion": 0.12, "lion-resting": 0, "cow": 0.1, "pig": 0.2, "duck": 0.2, "elephant": 0.3, "gorilla": 0.2, "turtle-swimming": 0.15]
+    private static let focus: [String: CGFloat] = ["lion": 0.12, "lion-resting": 0, "cow": 0.1, "pig": 0.2, "duck": 0.2, "elephant": 0.3, "gorilla": 0.2, "turtle-swimming": 0.15, "wolf": 0.35, "dinosaur": 0.55, "dinosaur-b": 0.2, "parrot": 0, "penguin": 0, "wolf-running": 0.4, "rabbit": 0.3]
     private static let cache = NSCache<NSString, UIImage>()
 
     var body: some View {
@@ -24,7 +24,7 @@ struct Picture: View {
 
     static func load(_ name: String) -> UIImage? {
         if let hit = cache.object(forKey: name as NSString) { return hit }
-        guard let path = Bundle.main.path(forResource: name, ofType: "webp", inDirectory: "photos"),
+        guard let path = ["photos", "Art"].lazy.compactMap({ Bundle.main.path(forResource: name, ofType: "webp", inDirectory: $0) }).first,
               let image = UIImage(contentsOfFile: path) else { return nil }
         cache.setObject(image, forKey: name as NSString)
         return image

@@ -4,16 +4,53 @@ import SwiftUI
 /// a wrong drop slides back with a kind word, and the arrow always comes in the end.
 enum Game {
     /// Drag three pieces of food into the mouth, counting each one.
-    case feed(ask: String, mouth: String, sound: String?, end: String)
+    case feed(ask: String, mouth: String, food: Food, sound: String?, end: String)
     /// A photo cut into four.
     case puzzle(ask: String, picture: String, end: String)
     /// One animal at a time: does it live in the sea or on the land?
     case sort(ask: String, animals: [SortAnimal], end: String)
+    /// Hear an animal, then choose who it was.
+    case listen(ask: String, rounds: [ListenRound], end: String)
     /// Slide an animal along a winding path with one finger.
     case path(ask: String, traveler: String, goal: String, bends: Double, color: Color, end: String)
 }
 
-struct SortAnimal { let name: String; let sea: Bool }
+struct SortAnimal {
+    let name: String
+    let sea: Bool
+    var fact: String { "The \(name) lives \(sea ? "in the sea" : "on the land")." }
+}
+struct ListenRound { let animal, sound: String; let others: [String] }
+enum Food { case meat, leaf }
+
+extension Game {
+    static let tryAnother = "Hmm, try another spot."
+    static let fits = ["It fits!", "That's the spot!", "One more piece!"]
+    static func count(_ n: Int, end: String) -> String { n == 3 ? "Three! \(end)" : ["One!", "Two!"][n - 1] }
+    static func sorted(_ animals: [SortAnimal], upTo next: Int, end: String) -> String {
+        next == animals.count ? end : "Yes! \(animals[next - 1].fact) Where does the \(animals[next].name) live?"
+    }
+    static func misplaced(_ animal: SortAnimal) -> String { "\(animal.fact) Try again!" }
+    static func heard(_ rounds: [ListenRound], _ i: Int, end: String) -> String { "Yes, the \(rounds[i].animal)! " + (i + 1 == rounds.count ? end : "Listen again.") }
+    static func misheard(_ round: ListenRound) -> String { "Listen one more time." }
+
+    var ask: String {
+        switch self {
+        case .feed(let ask, _, _, _, _), .puzzle(let ask, _, _), .sort(let ask, _, _), .listen(let ask, _, _), .path(let ask, _, _, _, _, _): ask
+        }
+    }
+
+    var lines: [String] {
+        switch self {
+        case .feed(_, _, _, _, let end): [ask] + (1...3).map { Game.count($0, end: end) }
+        case .puzzle(_, _, let end): [ask, Game.tryAnother] + Game.fits + [end]
+        case .sort(_, let animals, let end):
+            [ask] + (1...animals.count).map { Game.sorted(animals, upTo: $0, end: end) } + animals.map(Game.misplaced)
+        case .listen(_, let rounds, let end): [ask, Game.misheard(rounds[0])] + rounds.indices.map { Game.heard(rounds, $0, end: end) }
+        case .path(_, _, _, _, _, let end): [ask, end]
+        }
+    }
+}
 
 /// Something to say. A new line replaces the one being spoken.
 struct Line: Equatable {
@@ -33,12 +70,13 @@ struct GamePage: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Caption(text: line?.text ?? ask, height: 118)
+            Caption(text: line?.text ?? game.ask, height: 118)
             GeometryReader { box in
                 switch game {
-                case .feed(_, let mouth, let sound, let end): FeedGame(size: box.size, mouth: mouth, sound: sound, end: end, asked: asked, line: $line)
+                case .feed(_, let mouth, let food, let sound, let end): FeedGame(size: box.size, mouth: mouth, food: food, sound: sound, end: end, asked: asked, line: $line)
                 case .puzzle(_, let picture, let end): PuzzleGame(size: box.size, picture: picture, end: end, asked: asked, line: $line)
                 case .sort(_, let animals, let end): SortGame(size: box.size, animals: animals, end: end, asked: asked, line: $line)
+                case .listen(_, let rounds, let end): ListenGame(size: box.size, rounds: rounds, end: end, asked: asked, line: $line)
                 case .path(_, let traveler, let goal, let bends, let color, let end):
                     PathGame(size: box.size, traveler: traveler, goal: goal, bends: bends, color: color, end: end, asked: asked, line: $line)
                 }
@@ -47,7 +85,7 @@ struct GamePage: View {
         }
         .task {
             try? await Task.sleep(for: .seconds(0.5))
-            if !Task.isCancelled, line == nil { line = Line(ask) }
+            if !Task.isCancelled, line == nil { line = Line(game.ask) }
             // Nobody gets stuck.
             try? await Task.sleep(for: .seconds(40))
             if !Task.isCancelled { done() }
@@ -61,11 +99,6 @@ struct GamePage: View {
         }
     }
 
-    private var ask: String {
-        switch game {
-        case .feed(let ask, _, _, _), .puzzle(let ask, _, _), .sort(let ask, _, _), .path(let ask, _, _, _, _, _): ask
-        }
-    }
 }
 
 /// Lets a view be picked up and dropped. `drop` says whether it may stay; if not, it glides home.
@@ -130,6 +163,7 @@ private func near(_ a: CGPoint, _ b: CGPoint, _ distance: CGFloat) -> Bool { hyp
 private struct FeedGame: View {
     let size: CGSize
     let mouth: String
+    let food: Food
     let sound: String?
     let end: String
     let asked: Bool
@@ -137,7 +171,6 @@ private struct FeedGame: View {
     @EnvironmentObject private var voice: Voice
     @State private var eaten: Set<Int> = []
     @State private var bite = false
-    private let words = ["One!", "Two!", "Three!"]
 
     var body: some View {
         let side = min(size.width, size.height - 130)
@@ -160,7 +193,7 @@ private struct FeedGame: View {
             .position(x: size.width / 2, y: side - 38)
             ForEach(0..<3, id: \.self) { i in
                 let home = CGPoint(x: size.width * (0.2 + 0.3 * Double(i)), y: side + 68)
-                Meat().frame(width: 104, height: 92)
+                FoodPiece(food: food).frame(width: 104, height: 92)
                     .contentShape(Rectangle())
                     .scaleEffect(eaten.contains(i) ? 0.01 : 1).opacity(eaten.contains(i) ? 0 : 1)
                     .onTapGesture { feed(i) }
@@ -169,7 +202,7 @@ private struct FeedGame: View {
                         feed(i); return true
                     })
                     .allowsHitTesting(!eaten.contains(i))
-                    .accessibilityElement().accessibilityLabel("Meat").accessibilityAddTraits(.isButton)
+                    .accessibilityElement().accessibilityLabel(food == .meat ? "Meat" : "Leaf").accessibilityAddTraits(.isButton)
                     .accessibilityAction { feed(i) }
                     .accessibilityHidden(eaten.contains(i))
             }
@@ -184,16 +217,22 @@ private struct FeedGame: View {
         withAnimation(.spring(duration: 0.4, bounce: 0.5).delay(0.25)) { bite = false }
         let count = eaten.count
         if count == 3, let sound { voice.play(sound) }
-        line = Line(count == 3 ? "Three! \(end)" : words[count - 1], finishes: count == 3)
+        line = Line(Game.count(count, end: end), finishes: count == 3)
     }
 }
 
-private struct Meat: View {
+private struct FoodPiece: View {
+    let food: Food
     var body: some View {
         Canvas { g, size in
             let s = min(size.width / 120, size.height / 106)
             var c = g
             c.translateBy(x: (size.width - 120 * s) / 2, y: (size.height - 106 * s) / 2); c.scaleBy(x: s, y: s)
+            if food == .leaf {
+                c.fill("M10 92C6 40 40 8 112 10C114 70 78 104 28 88Z", 0x47A34F)
+                c.stroke("M12 98C36 66 62 44 96 24M44 66L40 42M62 50L60 28M50 62L76 66M68 46L92 48", 0xBFE8A6, 5)
+                return
+            }
             c.fill("M16 48C14 16 50 2 78 12C108 22 118 52 104 74C92 96 64 92 50 98C28 106 10 84 16 48Z", 0xFFE3D3)
             c.fill("M26 50C24 26 52 14 76 22C100 30 106 54 95 69C84 84 62 81 48 87C32 93 22 74 26 50Z", 0xD9453F)
             c.stroke("M40 66C48 54 46 44 54 36M74 70C80 60 78 50 86 42", 0xF28B80, 5)
@@ -269,10 +308,10 @@ private struct PuzzleGame: View {
             voice.tap(.heavy)
             withAnimation(.spring(duration: 0.4, bounce: 0.4)) { _ = placed.insert(i) }
             let left = 4 - placed.count
-            line = left == 0 ? Line(end, finishes: true) : Line(["It fits!", "That's the spot!", "One more piece!"][placed.count - 1])
+            line = left == 0 ? Line(end, finishes: true) : Line(Game.fits[placed.count - 1])
             return true
         }
-        if (0..<4).contains(where: { near(p, spot($0), half * 0.62) }) { line = Line("Hmm, try another spot.") }
+        if (0..<4).contains(where: { near(p, spot($0), half * 0.62) }) { line = Line(Game.tryAnother) }
         return false
     }
 }
@@ -353,20 +392,96 @@ private struct SortGame: View {
     @discardableResult
     private func choose(_ sea: Bool) -> Bool {
         guard index < animals.count else { return false }
-        let animal = animals[index], place = animal.sea ? "in the sea" : "on the land"
+        let animal = animals[index]
         let right = sea == animal.sea
         voice.tap(right ? .heavy : .light)
         // The right home swells a little, whichever she picked.
         withAnimation(.spring(duration: 0.3, bounce: 0.5)) { glow = animal.sea }
         withAnimation(.spring(duration: 0.4).delay(0.5)) { glow = nil }
         guard right else {
-            line = Line("The \(animal.name) lives \(place). Try again!")
+            line = Line(Game.misplaced(animal))
             return false
         }
         withAnimation(.spring(duration: 0.5, bounce: 0.3)) { index += 1 }
-        line = index == animals.count ? Line(end, finishes: true)
-            : Line("Yes! The \(animal.name) lives \(place). Where does the \(animals[index].name) live?")
+        line = Line(Game.sorted(animals, upTo: index, end: end), finishes: index == animals.count)
         return true
+    }
+}
+
+// MARK: - Listening
+
+private struct ListenGame: View {
+    let size: CGSize
+    let rounds: [ListenRound]
+    let end: String
+    let asked: Bool
+    @Binding var line: Line?
+    @EnvironmentObject private var voice: Voice
+    @State private var index = 0
+    @State private var choices: [String] = []
+    @State private var wrong: Set<String> = []
+    @State private var found = false
+    /// Counts up each time the sound should play once Pip has finished talking.
+    @State private var plays = 0
+    @State private var waves = 0
+
+    var body: some View {
+        let round = rounds[index]
+        VStack(spacing: 14) {
+            Button { voice.hush(); plays += 1 } label: {
+                Image(systemName: "speaker.wave.3.fill").font(.system(size: 44, weight: .bold)).foregroundStyle(.white)
+                    .symbolEffect(.bounce, value: waves)
+                    .frame(width: 130, height: 92)
+                    .background(Color(hex: 0xF29A2E), in: Capsule())
+                    .overlay(Capsule().strokeBorder(.white, lineWidth: 5))
+            }
+            .buttonStyle(Squish()).accessibilityLabel("Hear it again").disabled(!asked || found)
+            ForEach(choices, id: \.self) { name in
+                let right = name == round.animal
+                Button { choose(name) } label: {
+                    Picture(name: name).modifier(Framed())
+                        .overlay { if found, right { RoundedRectangle(cornerRadius: 36).strokeBorder(Color(hex: 0x47B85A), lineWidth: 11) } }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(Squish())
+                .opacity(wrong.contains(name) || (found && !right) ? 0.4 : 1)
+                .scaleEffect(wrong.contains(name) ? 0.88 : 1)
+                .disabled(!asked || found || wrong.contains(name))
+            }
+        }
+        .frame(width: size.width, height: size.height)
+        .onAppear { deal() }
+        .onChange(of: asked) { plays += 1 }
+        .task(id: plays) {
+            guard plays > 0 else { return }
+            while voice.talking, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(80)) }
+            try? await Task.sleep(for: .milliseconds(250))
+            guard !Task.isCancelled else { return }
+            waves += 1
+            voice.play(rounds[index].sound)
+        }
+    }
+
+    private func deal() { choices = ([rounds[index].animal] + rounds[index].others).shuffled() }
+
+    private func choose(_ name: String) {
+        guard !found, !wrong.contains(name) else { return }
+        voice.stopAll()
+        let right = name == rounds[index].animal
+        voice.tap(right ? .heavy : .light)
+        withAnimation(.spring(duration: 0.4, bounce: 0.4)) { if right { found = true } else { wrong.insert(name) } }
+        guard right else { line = Line(Game.misheard(rounds[index])); plays += 1; return }
+        let last = index + 1 == rounds.count
+        line = Line(Game.heard(rounds, index, end: end), finishes: last)
+        guard !last else { return }
+        Task {
+            // Leave the answer up while Pip names it.
+            try? await Task.sleep(for: .milliseconds(300))
+            while voice.talking { try? await Task.sleep(for: .milliseconds(80)) }
+            try? await Task.sleep(for: .milliseconds(300))
+            withAnimation(.spring(duration: 0.5)) { index += 1; found = false; wrong = []; deal() }
+            plays += 1
+        }
     }
 }
 

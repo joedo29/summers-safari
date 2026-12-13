@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum SceneKind { case savanna, ocean }
+enum SceneKind { case savanna, ocean, longAgo, forest }
 
 /// The moving world behind a lesson.
 struct SceneView: View {
@@ -11,7 +11,12 @@ struct SceneView: View {
         TimelineView(.animation(minimumInterval: 1 / 30, paused: still)) { timeline in
             let t = still ? 40 : timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 100_000)
             Canvas { g, size in
-                kind == .savanna ? savanna(g, size, t) : ocean(g, size, t)
+                switch kind {
+                case .savanna: savanna(g, size, t)
+                case .ocean: ocean(g, size, t)
+                case .longAgo: longAgo(g, size, t)
+                case .forest: forest(g, size, t)
+                }
             }
         }
         .ignoresSafeArea()
@@ -127,6 +132,93 @@ struct SceneView: View {
             let x = w * loop(0, 1, Double(i) * 0.317 + 0.05) + sin(t * 2 + Double(i)) * 8, y = h * (1.02 - p * 1.1)
             g.stroke(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), with: .color(.white.opacity(0.65)), lineWidth: 2)
         }
+    }
+
+    private func longAgo(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let w = size.width, h = size.height
+        gradient(g, size, [0xFFB98A, 0xFFE0A8, 0xD9EBB0])
+
+        // A sleepy volcano, puffing.
+        for i in 0..<6 {
+            let p = loop(t, 11, Double(i) / 6), r = 12 + p * 34
+            g.dot(w * 0.74 + sin(t * 0.6 + Double(i)) * 8 + p * 34, h * 0.42 - p * h * 0.3, r, .white.opacity(0.6 * (1 - p)))
+        }
+        var v = g
+        v.translateBy(x: w * 0.74, y: h * 0.68)
+        v.fill("M-170 0C-90-60-60-170-34-206H34C60-170 90-60 170 0Z", 0x9A6A58)
+        v.fill("M-34-206H34C42-192 44-180 36-168C26-150 18-186 6-170C-4-156-8-184-20-172C-34-160-44-190-34-206Z", 0xFF7A3D)
+
+        // Flying reptiles gliding over.
+        for i in 0..<2 {
+            let x = loop(t, 30, 0.12 * Double(i)) * (w + 200) - 100, y = h * (0.17 + 0.07 * Double(i)) + sin(t + Double(i)) * 10
+            var b = g
+            b.translateBy(x: x, y: y)
+            let flap = 0.75 + 0.35 * sin(t * 3 + Double(i))
+            b.scaleBy(x: 0.8, y: 0.8 * flap)
+            b.fill("M-58-20C-34-18-14-10 0 0C14-10 34-18 58-20C40-4 18 10 4 14L0 24L-4 14C-18 10-40-4-58-20Z", 0x7A5C8E)
+            b.fill("M0 2L-6-14L8-10L32-4L8 0Z", 0x7A5C8E)
+        }
+        hill(g, size, y: 0.68, height: 24, waves: 1.1, shift: 1.2, color: 0x9CC765)
+        palm(g, x: w * 0.13, y: h * 0.74, s: 1.05, t)
+        palm(g, x: w * 0.93, y: h * 0.78, s: 0.75, t + 2)
+        hill(g, size, y: 0.8, height: 20, waves: 1, shift: 3.2, color: 0x74AE4C)
+        hill(g, size, y: 0.91, height: 12, waves: 1.5, shift: 0.5, color: 0x4F9140)
+        for i in 0..<7 { fern(g, x: w * (Double(i) + 0.5) / 7, y: h + 6, s: 0.8 + Double((i * 5) % 4) * 0.14, t + Double(i)) }
+    }
+
+    private func palm(_ g: GraphicsContext, x: Double, y: Double, s: Double, _ t: Double) {
+        var c = g
+        c.translateBy(x: x, y: y); c.scaleBy(x: s, y: s)
+        c.stroke("M0 10C-6-40 2-90 14-140", 0x8A5A2E, 13)
+        for (i, angle) in [-100.0, -55, -15, 25, 65, 110].enumerated() {
+            c.turned(angle + sin(t * 1.1 + Double(i)) * 4, 14, -140).fill("M14-140C2-160 0-190 14-216C28-190 26-160 14-140Z", i % 2 == 0 ? 0x2F9B46 : 0x47B85A)
+        }
+    }
+
+    private func fern(_ g: GraphicsContext, x: Double, y: Double, s: Double, _ t: Double) {
+        var c = g
+        c.translateBy(x: x, y: y); c.scaleBy(x: s, y: s)
+        for (i, angle) in [-58.0, -30, 0, 30, 58].enumerated() {
+            c.turned(angle + sin(t * 1.4 + Double(i)) * 4, 0, 0).fill("M0 0C-10-24-8-54 0-74C8-54 10-24 0 0Z", i % 2 == 0 ? 0x2F8A3E : 0x3FA650)
+        }
+    }
+
+    private func forest(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let w = size.width, h = size.height
+        gradient(g, size, [0x2C3A7A, 0x6A6FC0, 0xC9B6E4])
+
+        for i in 0..<34 {
+            let x = w * loop(0, 1, Double(i) * 0.618), y = h * 0.5 * loop(0, 1, Double(i) * 0.7549 + 0.03)
+            g.dot(x, y, 1.2 + Double(i % 3) * 0.8, .white.opacity(0.55 + 0.4 * sin(t * 1.6 + Double(i) * 2)))
+        }
+        let moon = CGPoint(x: w * 0.8, y: h * 0.2)
+        g.dot(moon.x, moon.y, 62 + sin(t) * 3, Color(hex: 0xFFF3C4).opacity(0.22))
+        g.dot(moon.x, moon.y, 42, Color(hex: 0xFFF3C4))
+        g.dot(moon.x - 12, moon.y - 8, 8, Color(hex: 0xF0DFA0)); g.dot(moon.x + 14, moon.y + 12, 6, Color(hex: 0xF0DFA0)); g.dot(moon.x + 8, moon.y - 18, 4, Color(hex: 0xF0DFA0))
+        for i in 0..<2 {
+            let x = loop(t, 80 + Double(i) * 20, Double(i) * 0.5) * (w + 180) - 90, y = h * (0.15 + 0.13 * Double(i)), cloud = Color.white.opacity(0.22)
+            g.dot(x - 26, y + 5, 17, cloud); g.dot(x, y - 5, 25, cloud); g.dot(x + 28, y + 4, 19, cloud)
+        }
+        hill(g, size, y: 0.62, height: 34, waves: 1.1, shift: 0.8, color: 0x8C92D4)
+        for i in 0..<8 { pine(g, x: w * (Double(i) + 0.3) / 7.6, y: h * 0.7 + Double((i * 7) % 4) * 5, s: 0.6 + Double((i * 3) % 4) * 0.08, 0x46558F, 0xA9B3E6, t + Double(i)) }
+        hill(g, size, y: 0.75, height: 20, waves: 1, shift: 2.6, color: 0xC3C9F0)
+        pine(g, x: w * 0.09, y: h * 0.86, s: 1.15, 0x2E5E58, 0xEAF2FF, t)
+        pine(g, x: w * 0.94, y: h * 0.84, s: 1, 0x2E5E58, 0xEAF2FF, t + 2)
+        hill(g, size, y: 0.89, height: 12, waves: 1.4, shift: 5, color: 0xF1F4FF)
+        // Slow snow.
+        for i in 0..<26 {
+            let p = loop(t, 13 + Double(i % 5) * 2, Double(i) * 0.137)
+            g.dot(w * loop(0, 1, Double(i) * 0.382 + 0.02) + sin(t * 0.8 + Double(i)) * 16, h * (p * 1.06 - 0.03), 2 + Double(i % 3), .white.opacity(0.85))
+        }
+    }
+
+    private func pine(_ g: GraphicsContext, x: Double, y: Double, s: Double, _ color: UInt32, _ snow: UInt32, _ t: Double) {
+        var c = g
+        c.translateBy(x: x, y: y); c.scaleBy(x: s, y: s)
+        c.stroke("M0 8V-30", 0x5A4034, 12)
+        let top = c.turned(sin(t * 0.7) * 1.2, 0, 0)
+        top.fill("M0-96L54-20H-54Z", color); top.fill("M0-134L44-62H-44Z", color); top.fill("M0-170L32-106H-32Z", color)
+        top.fill("M0-170L15-140C8-134 4-144-2-138C-8-132-10-140-15-140Z", snow)
     }
 
     private func fish(_ g: GraphicsContext, x: Double, y: Double, s: Double, _ right: Bool, _ color: UInt32, _ t: Double) {

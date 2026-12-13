@@ -14,16 +14,19 @@ struct HomeView: View {
                     .foregroundStyle(Color.ink)
                     .minimumScaleFactor(0.7).lineLimit(1)
                     .padding(.top, 12)
-                Pip().frame(maxHeight: 210)
-                ForEach(Array(Library.lessons.enumerated()), id: \.element.id) { i, lesson in
-                    Button { playing = lesson } label: { card(lesson) }
-                        .buttonStyle(Squish())
-                        .offset(x: arrived ? 0 : (i % 2 == 0 ? -500 : 500))
-                        .animation(.spring(duration: 0.8, bounce: 0.35).delay(0.15 * Double(i)), value: arrived)
+                Pip().frame(maxHeight: 190)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 16) {
+                    ForEach(Array(Library.lessons.enumerated()), id: \.element.id) { i, lesson in
+                        Button { playing = lesson } label: { card(lesson) }
+                            .buttonStyle(Squish())
+                            .offset(x: arrived ? 0 : (i % 2 == 0 ? -500 : 500))
+                            .animation(.spring(duration: 0.8, bounce: 0.35).delay(0.12 * Double(i)), value: arrived)
+                    }
                 }
                 Spacer(minLength: 0)
+                GrownUpsButton()
             }
-            .padding(.horizontal, 22)
+            .padding(.horizontal, 20).padding(.bottom, 6)
         }
         .onAppear { arrived = true }
         .fullScreenCover(item: $playing) { lesson in
@@ -37,11 +40,12 @@ struct HomeView: View {
     private func card(_ lesson: Lesson) -> some View {
         let color = Library.extras[lesson.id]!.color
         return Picture(name: lesson.animal.lowercased())
-            .frame(height: 168)
+            .aspectRatio(1, contentMode: .fit)
             .overlay(alignment: .bottomLeading) {
                 Text(lesson.animal)
-                    .font(.system(size: 30, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                    .padding(.horizontal, 18).padding(.vertical, 6)
+                    .font(.system(size: 23, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .padding(.horizontal, 14).padding(.vertical, 5)
                     .background(color, in: Capsule()).padding(12)
             }
             .overlay(alignment: .topTrailing) {
