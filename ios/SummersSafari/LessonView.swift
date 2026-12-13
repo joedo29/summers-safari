@@ -55,7 +55,7 @@ struct LessonView: View {
             SceneView(kind: extras.scene)
             VStack(spacing: 12) {
                 HStack(spacing: 14) {
-                    HoldToLeave { voice.stopAll(); close(false) }
+                    LeaveButton { voice.stopAll(); close(false) }
                     ProgressTrail(count: pages.count, index: index)
                 }
                 page
@@ -106,21 +106,23 @@ struct LessonView: View {
     }
 }
 
-/// Leaving takes a one-second hold, so little fingers don't end the lesson by accident.
-struct HoldToLeave: View {
-    let action: () -> Void
-    @State private var pressing = false
+/// Asks before leaving, so a stray tap from little fingers doesn't end the lesson.
+struct LeaveButton: View {
+    let leave: () -> Void
+    @State private var asking = false
 
     var body: some View {
-        Image(systemName: "xmark").font(.system(size: 18, weight: .heavy)).foregroundStyle(Color.ink)
-            .frame(width: 46, height: 46).background(.white.opacity(0.85), in: Circle())
-            .overlay(Circle().trim(from: 0, to: pressing ? 1 : 0).stroke(Color(hex: 0xE2483A), lineWidth: 5).rotationEffect(.degrees(-90)))
-            .contentShape(Circle())
-            .onLongPressGesture(minimumDuration: 1, perform: action) { down in
-                withAnimation(.linear(duration: down ? 1 : 0.15)) { pressing = down }
-            }
-            .accessibilityElement().accessibilityLabel("Leave lesson").accessibilityHint("Press and hold")
-            .accessibilityAddTraits(.isButton).accessibilityAction { action() }
+        Button { asking = true } label: {
+            Image(systemName: "xmark").font(.system(size: 18, weight: .heavy)).foregroundStyle(Color.ink)
+                .frame(width: 46, height: 46).background(.white.opacity(0.85), in: Circle())
+                .contentShape(Circle())
+        }
+        .buttonStyle(Squish())
+        .accessibilityLabel("Leave lesson")
+        .alert("Leave the lesson?", isPresented: $asking) {
+            Button("Keep playing", role: .cancel) {}
+            Button("Leave", role: .destructive, action: leave)
+        }
     }
 }
 
