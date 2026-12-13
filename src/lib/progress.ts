@@ -8,6 +8,8 @@ export interface Settings {
   musicVolume: number
   voiceVolume: number
   captions: boolean
+  /** Show lessons on the trail before their day arrives. */
+  showAll: boolean
 }
 export interface Progress {
   version: 1
@@ -24,7 +26,7 @@ export interface Progress {
 export const newProgress = (): Progress => ({
   version: 1, startedOn: null, child: { name: '', birthdate: '' }, completed: {}, reviews: {},
   usage: { day: '', seconds: 0, bonusMinutes: 0 }, resume: null,
-  settings: { capMinutes: 15, musicOn: true, musicVolume: 0.5, voiceVolume: 1, captions: true },
+  settings: { capMinutes: 15, musicOn: true, musicVolume: 0.5, voiceVolume: 1, captions: true, showAll: true },
 })
 
 export const usageToday = (p: Progress, today: Day) => p.usage.day === today ? p.usage : { day: today, seconds: 0, bonusMinutes: 0 }
@@ -35,6 +37,9 @@ export const capReached = (p: Progress, today: Day) => {
 
 export const unlocked = (p: Progress, lessons: Lesson[], today: Day) =>
   lessons.slice(0, p.startedOn ? unlockedCount(p.startedOn, today, lessons.length) : 1)
+
+/** A lesson played before its day is a try-out: nothing is saved, and it still arrives on its day. */
+export const isAhead = (p: Progress, lesson: Lesson, lessons: Lesson[], today: Day) => !p.completed[lesson.id] && !unlocked(p, lessons, today).includes(lesson)
 
 export const finishedToday = (p: Progress, today: Day) => Object.values(p.completed).includes(today)
 

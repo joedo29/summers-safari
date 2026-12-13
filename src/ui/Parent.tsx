@@ -14,7 +14,8 @@ const BANDS: Record<string, string> = {
   'under-2': 'under 2', '2-3': '2 to 3', '3-4': '3 to 4', '4-5': '4 to 5', '5-6': '5 to 6', '6-8': '6 to 8', 'over-8': 'over 8',
 }
 
-export function Parent({ day, onExit }: { day: Day; onExit: () => void }) {
+export function Parent({ day, onPreview, onExit }: { day: Day; onPreview: (id: string) => void; onExit: () => void }) {
+  const [pick, setPick] = useState(LESSONS[0].id)
   const p = useProgress()
   const set = (s: Partial<Settings>) => update(q => ({ ...q, settings: { ...q.settings, ...s } }))
   const done = LESSONS.filter(l => p.completed[l.id])
@@ -38,6 +39,19 @@ export function Parent({ day, onExit }: { day: Day; onExit: () => void }) {
         {waiting > 0 && <p>{waiting === 1 ? '1 lesson is' : `${waiting} lessons are`} open on the trail. There is no need to catch up quickly.</p>}
         {done.length === LESSONS.length && <p><strong>All {LESSONS.length} written lessons are finished.</strong> She can replay any of them from the trail. Each replay also brings back older ideas that are due for review.</p>}
         {words.length > 0 && <><h3>Ideas met so far</h3><ul className="words">{words.map(l => <li key={l.id}>{l.newItem!.label}</li>)}</ul></>}
+      </section>
+
+      <section>
+        <h2>Lessons</h2>
+        <label className="check"><input type="checkbox" checked={p.settings.showAll} onChange={e => set({ showAll: e.target.checked })} />Show future lessons on the trail</label>
+        <p className="hint">Playing a future lesson is a try-out. It saves nothing and still arrives on its own day.</p>
+        <label>Preview any lesson
+          <select value={pick} onChange={e => setPick(e.target.value)}>
+            {LESSONS.map(l => <option key={l.id} value={l.id}>Day {l.day}: {l.newItem?.label ?? 'Safari Day'}</option>)}
+          </select>
+        </label>
+        <button className="secondary" onClick={() => onPreview(pick)}>Play preview</button>
+        <p className="hint">A preview from here saves nothing and doesn't use up the daily time limit.</p>
       </section>
 
       <section>

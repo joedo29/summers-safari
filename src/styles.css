@@ -49,13 +49,19 @@ ul, ol { list-style: none; }
 
 /* Trail and sticker book */
 .trail { background: #cdebc2; }
-.trail-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; padding: 14px 4px 40px; }
-.trail-list li:nth-child(even) { translate: 0 34px; }
+.trail-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; padding: 10px 4px; }
 .stop { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 34px; border: 7px solid var(--paper); }
 .stop-next { border-color: var(--coral); }
-.stop-hidden { opacity: .55; border-style: dashed; }
+.stop-ahead { border-color: #f3f8ea; border-style: dashed; background: none; }
+.stop-ahead .picture { opacity: .72; }
+.stop-name { text-align: center; font-size: 16px; font-weight: 700; padding-top: 12px; }
+.week { padding-bottom: 30px; }
+.week h2 { font-size: 20px; padding: 4px 4px 6px; }
+.trail { padding-top: 0; }
+.trail-bar { position: sticky; top: 0; width: auto; margin: 0 -16px; padding: calc(env(safe-area-inset-top) + 10px) 16px 10px; background: #cdebc2; z-index: 2; }
 .badge { position: absolute; right: -8px; bottom: -8px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--coral); color: #fff; border: 5px solid var(--paper); }
 .badge-done { background: var(--green); }
+.badge-ahead { background: var(--ink); font-weight: 800; font-size: 17px; }
 .badge .icon { width: 24px; height: 24px; }
 .album { background: #ffe7a8; }
 .stickers { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 14px 4px; }

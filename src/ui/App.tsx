@@ -14,7 +14,7 @@ import { Welcome } from './Welcome'
 
 const Parent = lazy(() => import('./Parent').then(m => ({ default: m.Parent })))
 
-export type Screen = { name: 'home' | 'trail' | 'album' | 'gate' | 'parent' } | { name: 'lesson'; id: string }
+export type Screen = { name: 'home' | 'trail' | 'album' | 'gate' | 'parent' } | { name: 'lesson'; id: string; preview?: boolean }
 const TICK = 1
 
 export function App() {
@@ -22,7 +22,7 @@ export function App() {
   const [screen, go] = useState<Screen>({ name: 'home' })
   const [day, setDay] = useState(today)
   const started = p.startedOn !== null
-  const childScreen = started && screen.name !== 'gate' && screen.name !== 'parent'
+  const childScreen = started && screen.name !== 'gate' && screen.name !== 'parent' && !(screen.name === 'lesson' && screen.preview)
   // A lesson already under way always finishes. The limit applies once she is back outside it.
   const napping = childScreen && screen.name !== 'lesson' && capReached(p, day)
 
@@ -60,12 +60,12 @@ export function App() {
   switch (screen.name) {
     case 'lesson': {
       const lesson = getLesson(screen.id)
-      return lesson ? <Player key={lesson.id} lesson={lesson} onExit={() => go({ name: 'home' })} /> : <Home go={go} day={day} />
+      return lesson ? <Player key={lesson.id} lesson={lesson} preview={screen.preview} onExit={() => go({ name: screen.preview ? 'parent' : 'home' })} /> : <Home go={go} day={day} />
     }
     case 'trail': return <Trail go={go} day={day} />
     case 'album': return <Album go={go} />
     case 'gate': return <Gate onPass={() => go({ name: 'parent' })} onCancel={() => go({ name: 'home' })} />
-    case 'parent': return <Suspense fallback={<main className="page" />}><Parent day={day} onExit={() => go({ name: 'home' })} /></Suspense>
+    case 'parent': return <Suspense fallback={<main className="page" />}><Parent day={day} onPreview={id => go({ name: 'lesson', id, preview: true })} onExit={() => go({ name: 'home' })} /></Suspense>
     default: return <Home go={go} day={day} />
   }
 }

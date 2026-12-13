@@ -3,7 +3,7 @@ import { DRAWINGS } from '../art/drawings'
 import { PHOTOS } from '../art/pictures'
 import { addDays } from './dates'
 import { getLesson, LESSONS } from './lessons'
-import { capReached, finishLesson, newProgress, nextLesson, reviewsFor, type Progress } from './progress'
+import { capReached, finishLesson, isAhead, newProgress, nextLesson, reviewsFor, type Progress } from './progress'
 
 const start = '2027-01-04'
 const begun = (): Progress => ({ ...newProgress(), startedOn: start })
@@ -36,6 +36,16 @@ describe('daily flow', () => {
     const again = finishLesson(p, l, [], addDays(start, 1))
     expect(again.completed).toEqual(p.completed)
     expect(again.reviews).toEqual(p.reviews)
+  })
+})
+
+describe('looking ahead', () => {
+  it('treats only lessons before their day as try-outs', () => {
+    const p = begun()
+    const day2 = addDays(start, 1)
+    expect(LESSONS.filter(l => !isAhead(p, l, LESSONS, day2)).map(l => l.day)).toEqual([1, 2])
+    const done = finishLesson(p, LESSONS[4], [], start)
+    expect(isAhead(done, LESSONS[4], LESSONS, day2)).toBe(false)
   })
 })
 

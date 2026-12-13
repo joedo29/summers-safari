@@ -62,4 +62,6 @@ A `tap` question points at parts of a scene. To make a new part tappable, add it
 | `src/lib/audio.ts` | Generated music and animal sounds |
 | `src/ui/Player.tsx` | The lesson itself |
 
+The trail shows every written lesson. Playing one before its day is a try-out that saves nothing. Parents can hide future lessons, or preview any lesson, in the parent area.
+
 Two rules to keep when changing things: music never plays during a lesson, and the app never tells a child she is wrong.

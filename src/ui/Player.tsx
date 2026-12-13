@@ -3,8 +3,8 @@ import { CHILD_PARTS, DRAWINGS } from '../art/drawings'
 import { Picture } from '../art/Picture'
 import { Pip } from '../art/Pip'
 import { playMusic, stopMusic } from '../lib/audio'
-import { altFor, getLesson, type Choice, type Lesson, type Question } from '../lib/lessons'
-import { finishLesson, getProgress, reviewsFor, today, update } from '../lib/progress'
+import { altFor, getLesson, LESSONS, type Choice, type Lesson, type Question } from '../lib/lessons'
+import { finishLesson, getProgress, isAhead, reviewsFor, today, update } from '../lib/progress'
 import { useProgress, useVoice } from './hooks'
 import { ArrowIcon, CheckIcon, HomeIcon } from './icons'
 
@@ -40,20 +40,23 @@ function buildCards(lesson: Lesson, reviews: string[]): Card[] {
   ]
 }
 
-export function Player({ lesson, onExit }: { lesson: Lesson; onExit: () => void }) {
-  const [reviews] = useState(() => reviewsFor(getProgress(), lesson, today()))
+export function Player({ lesson, preview = false, onExit }: { lesson: Lesson; preview?: boolean; onExit: () => void }) {
+  // Decided once, so a lesson that runs past midnight doesn't change halfway through.
+  const [tryOut] = useState(() => preview || isAhead(getProgress(), lesson, LESSONS, today()))
+  const [reviews] = useState(() => tryOut ? lesson.reviewOf : reviewsFor(getProgress(), lesson, today()))
   const cards = useMemo(() => buildCards(lesson, reviews), [lesson, reviews])
   const party = cards.length - 2
   const [i, setI] = useState(() => {
     const r = getProgress().resume
-    return r?.lessonId === lesson.id && r.step < party ? r.step : 0
+    return !tryOut && r?.lessonId === lesson.id && r.step < party ? r.step : 0
   })
   const card = cards[i]
   const next = useCallback(() => setI(n => Math.min(n + 1, cards.length - 1)), [cards])
 
   useEffect(() => {
+    if (tryOut) return
     update(p => i < party ? { ...p, resume: { lessonId: lesson.id, step: i } } : i === party ? finishLesson(p, lesson, reviews, today()) : p)
-  }, [i, party, lesson, reviews])
+  }, [i, party, lesson, reviews, tryOut])
 
   return (
     <main className={`player player-${card.kind}`}>
