@@ -25,6 +25,8 @@ npm run dev
 
 ## Deploy
 
+Live at <https://summers-safari.vercel.app>. Every push to `main` deploys there.
+
 The app is a folder of static files, so free hosting is enough. Installing and offline use need HTTPS, which both hosts below provide.
 
 **Vercel:** import the repository and accept the detected Vite settings. Or run `npx vercel --prod` in this folder.
