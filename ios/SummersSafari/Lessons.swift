@@ -45,6 +45,10 @@ struct LessonExtras {
     /// A second thing to try on the animal's own picture.
     let playLine: String
     let video: Video
+    /// Played in this order, one after each of the lesson's own activities.
+    let games: [Game]
+    /// A third, trickier picture for each question.
+    let distractors: [String]
     var reviewOf: String?
 }
 
@@ -55,11 +59,29 @@ enum Library {
         "a23-d001": LessonExtras(
             scene: .savanna, color: Color(hex: 0xF29A2E),
             playLine: "Tap the lion! Make the lion roar!",
-            video: Video(youtubeID: "kVHPCpTyaBY", title: "Play Pretend Zoo", from: "Ms. Rachel, on Netflix Jr.")),
+            video: Video(youtubeID: "kVHPCpTyaBY", title: "Play Pretend Zoo", from: "Ms. Rachel, on Netflix Jr."),
+            games: [
+                .path(ask: "Help the lion walk home to the family. Follow the path!", traveler: "lion", goal: "many-lions",
+                      bends: 2, color: Color(hex: 0xF29A2E), end: "The lion is home! Good following."),
+                .feed(ask: "The lion is hungry! Feed the lion three pieces of meat.", mouth: "lion-mouth", sound: "lion-roar",
+                      end: "Yum! The meat is all gone."),
+                .puzzle(ask: "Uh oh, the picture is in pieces! Can you fix the lion?", picture: "lion", end: "You made a lion!"),
+            ],
+            distractors: ["elephant", "gorilla"]),
         "a23-d036": LessonExtras(
             scene: .ocean, color: Color(hex: 0x1F86C9),
             playLine: "Tap the shark! Make the shark swish!",
             video: Video(youtubeID: "0IDLVs2gJDk", title: "Cookie Shark", from: "Sesame Street"),
+            games: [
+                .path(ask: "Help the shark swim down to the reef. Follow the path!", traveler: "shark", goal: "fish-in-anemone",
+                      bends: 3, color: Color(hex: 0x35B37E), end: "The shark made it! Good swimming."),
+                .sort(ask: "Who lives in the sea? Who lives on the land? Move the fish home.",
+                      animals: [.init(name: "fish", sea: true), .init(name: "cow", sea: false), .init(name: "whale", sea: true),
+                                .init(name: "lion", sea: false), .init(name: "shark", sea: true)],
+                      end: "The shark lives in the sea. Everyone is home!"),
+                .puzzle(ask: "Uh oh, the picture is in pieces! Can you fix the shark?", picture: "shark-teeth", end: "You made a shark!"),
+            ],
+            distractors: ["whale", "turtle-swimming"],
             reviewOf: "a23-d001"),
     ]
     static let lessons: [Lesson] = {

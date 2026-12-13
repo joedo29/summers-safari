@@ -4,7 +4,8 @@ enum Page {
     case hello(String)
     case learn(line: String, picture: String, sound: String?)
     case play(line: String, picture: String, sound: String?, parent: String?)
-    case ask(Lesson.Round, parent: String?)
+    case ask(Lesson.Round, extra: String?, parent: String?)
+    case game(Game)
     case celebrate(String)
     case video(Video)
     case together(Lesson.Activity)
@@ -14,6 +15,9 @@ extension Lesson {
     var pages: [Page] {
         let extras = Library.extras[id]!
         var pages: [Page] = []
+        // Games go between the other activities, so she switches between looking, answering and doing.
+        var games = extras.games
+        func addGame() { if !games.isEmpty { pages.append(.game(games.removeFirst())) } }
         if let line = step("hook")?.narration?.first { pages.append(.hello(line)) }
         if let learn = step("learn"), let lines = learn.narration, let media = learn.media {
             for (line, picture) in zip(lines, media) {
@@ -21,11 +25,16 @@ extension Lesson {
                 pages.append(.learn(line: line, picture: picture, sound: line.contains("says") ? learn.soundEffect : nil))
             }
             pages.append(.play(line: extras.playLine, picture: media[0], sound: learn.soundEffect, parent: learn.parentPrompt))
+            addGame()
         }
         if let ask = step("interact"), let rounds = ask.rounds {
-            for (i, round) in rounds.enumerated() { pages.append(.ask(round, parent: i == rounds.count - 1 ? ask.parentPrompt : nil)) }
+            for (i, round) in rounds.enumerated() {
+                let extra = i < extras.distractors.count ? extras.distractors[i] : nil
+                pages.append(.ask(round, extra: extra, parent: i == rounds.count - 1 ? ask.parentPrompt : nil))
+                addGame()
+            }
         }
-        if let old = Library.lessons.first(where: { $0.id == extras.reviewOf })?.reviewPrompt { pages.append(.ask(old, parent: nil)) }
+        if let old = Library.lessons.first(where: { $0.id == extras.reviewOf })?.reviewPrompt { pages.append(.ask(old, extra: nil, parent: nil)) }
         if let line = step("celebrate")?.narration?.first { pages.append(.celebrate(line)) }
         pages.append(.video(extras.video))
         pages.append(.together(parentActivity))
@@ -77,7 +86,8 @@ struct LessonView: View {
         case .hello(let line): HelloPage(line: line, done: done)
         case .learn(let line, let picture, let sound): LearnPage(line: line, picture: picture, sound: sound, done: done)
         case .play(let line, let picture, let sound, let parent): PlayPage(line: line, picture: picture, sound: sound, parent: parent, done: done)
-        case .ask(let round, let parent): AskPage(round: round, parent: parent, done: done)
+        case .ask(let round, let extra, let parent): AskPage(round: round, extra: extra, parent: parent, done: done)
+        case .game(let game): GamePage(game: game, done: done)
         case .celebrate(let line): CelebratePage(line: line, picture: lesson.animal.lowercased(), done: done)
         case .video(let video): VideoPage(video: video, color: extras.color, done: done)
         case .together(let activity): TogetherPage(activity: activity, done: done)

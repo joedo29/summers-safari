@@ -26,7 +26,7 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 
 ## Add a lesson
 
-1. In `SummersSafari/Lessons.swift`, add the lesson's id to `order` and describe it in `extras`: scene, color, tap line, video and review.
+1. In `SummersSafari/Lessons.swift`, add the lesson's id to `order` and describe it in `extras`: scene, color, tap line, games, harder picture choices, video and review. The four kinds of game (follow a path, feed and count, puzzle, sort) are in `Games.swift`.
 2. Any picture that is not a file in `../public/photos` needs a drawing in `Picture.swift`.
 
 Use only videos from a show's official channel that allow embedding.

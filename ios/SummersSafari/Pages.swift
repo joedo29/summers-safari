@@ -2,12 +2,14 @@ import SwiftUI
 
 struct Caption: View {
     let text: String
+    /// Set this where a change of text must not move what's below.
+    var height: CGFloat?
     var body: some View {
         Text(text)
             .font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
             .multilineTextAlignment(.center).minimumScaleFactor(0.7)
             .padding(.horizontal, 20).padding(.vertical, 14)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity).frame(height: height)
             .background(.white.opacity(0.94), in: RoundedRectangle(cornerRadius: 26))
     }
 }
@@ -196,6 +198,8 @@ struct PlayPage: View {
 
 struct AskPage: View {
     let round: Lesson.Round
+    /// A third picture that the curriculum's two choices don't include.
+    var extra: String?
     let parent: String?
     let done: () -> Void
     @EnvironmentObject private var voice: Voice
@@ -229,7 +233,7 @@ struct AskPage: View {
         }
         .task {
             await pause(0.4)
-            withAnimation(.spring(duration: 0.6, bounce: 0.4)) { choices = round.choices.shuffled() }
+            withAnimation(.spring(duration: 0.6, bounce: 0.4)) { choices = (round.choices + (extra.map { [Lesson.Choice(media: $0, correct: false)] } ?? [])).shuffled() }
             await voice.say(round.prompt)
             await pause(6)
             guard !Task.isCancelled, picked == nil else { return }
@@ -241,7 +245,7 @@ struct AskPage: View {
         .task(id: picked?.id) {
             guard let picked else { return }
             voice.tap(picked.correct ? .heavy : .light)
-            await voice.say(picked.correct ? round.praise : round.help)
+            await voice.say(reply(to: picked))
             if !Task.isCancelled { done() }
         }
     }
@@ -251,8 +255,15 @@ struct AskPage: View {
         withAnimation(.spring(duration: 0.6, bounce: 0.5)) {
             picked = choice
             nudge = false
-            words = choice.correct ? round.praise : round.help
+            words = reply(to: choice)
         }
+    }
+
+    private func reply(to choice: Lesson.Choice) -> String {
+        if choice.correct { return round.praise }
+        guard choice.media == extra, let right = round.choices.first(where: \.correct) else { return round.help }
+        let name = { (media: String) in media.split(separator: "-").first.map(String.init) ?? media }
+        return "That's the \(name(choice.media)). Here's the \(name(right.media))!"
     }
 
     private func scale(_ choice: Lesson.Choice) -> CGFloat {

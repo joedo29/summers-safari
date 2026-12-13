@@ -4,7 +4,7 @@ import SwiftUI
 struct Picture: View {
     let name: String
     /// Which part stays when the top and bottom are cut off: 0 is the top, 1 the bottom.
-    private static let focus: [String: CGFloat] = ["lion": 0.12, "lion-resting": 0, "cow": 0.1, "pig": 0.2, "duck": 0.2]
+    private static let focus: [String: CGFloat] = ["lion": 0.12, "lion-resting": 0, "cow": 0.1, "pig": 0.2, "duck": 0.2, "elephant": 0.3, "gorilla": 0.2, "turtle-swimming": 0.15]
     private static let cache = NSCache<NSString, UIImage>()
 
     var body: some View {
