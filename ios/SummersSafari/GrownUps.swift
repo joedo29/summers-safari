@@ -75,7 +75,7 @@ struct VoiceSettings: View {
                 ForEach(mine, id: \.identifier) { Text($0.name).tag($0.identifier) }
             }
             .pickerStyle(.inline).labelsHidden()
-            Button { Task { await voice.say("Hello! It's so good to see you. Let's go on a safari together!") } } label: {
+            Button { Task { await voice.say(Voice.hello) } } label: {
                 Label("Hear it", systemImage: "play.circle.fill")
             }
         } else {

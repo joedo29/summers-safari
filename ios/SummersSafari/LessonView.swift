@@ -11,12 +11,20 @@ enum Page {
     case together(Lesson.Activity)
 }
 
+/// One visit to a lesson, with the games picked for it.
+struct Visit: Identifiable {
+    let id = UUID()
+    let lesson: Lesson
+    let games: [Game]
+    init(_ lesson: Lesson, games: [Game]? = nil) { self.lesson = lesson; self.games = games ?? GameList.deal(for: lesson.id) }
+}
+
 extension Lesson {
-    var pages: [Page] {
+    func pages(_ games: [Game]) -> [Page] {
         let extras = Library.extras[id]!
         var pages: [Page] = []
         // Games go between the other activities, so she switches between looking, answering and doing.
-        var games = extras.games
+        var games = games
         func addGame() { if !games.isEmpty { pages.append(.game(games.removeFirst())) } }
         if let line = step("hook")?.narration?.first { pages.append(.hello(line)) }
         if let learn = step("learn"), let lines = learn.narration, let media = learn.media {
@@ -34,7 +42,8 @@ extension Lesson {
                 addGame()
             }
         }
-        if let old = Library.lessons.first(where: { $0.id == extras.reviewOf })?.reviewPrompt { pages.append(.ask(old, extra: nil, parent: nil)) }
+        // A look back at the lesson before this one.
+        if let i = Library.order.firstIndex(of: id), i > 0, let old = Library.lessons.first(where: { $0.id == Library.order[i - 1] })?.reviewPrompt { pages.append(.ask(old, extra: nil, parent: nil)) }
         if let line = step("celebrate")?.narration?.first { pages.append(.celebrate(line)) }
         pages.append(.video(extras.video))
         pages.append(.together(parentActivity))
@@ -59,7 +68,7 @@ extension Page {
 extension Lesson {
     var spokenLines: [String] {
         var seen = Set<String>()
-        return pages.flatMap(\.lines).filter { seen.insert($0).inserted }
+        return (pages([]).flatMap(\.lines) + GameList.games[id, default: []].flatMap(\.lines)).filter { seen.insert($0).inserted }
     }
 }
 
@@ -71,10 +80,10 @@ struct LessonView: View {
     @State private var ready = false
     @StateObject private var voice = Voice()
 
-    init(lesson: Lesson, startAt: Int = 0, close: @escaping (Bool) -> Void) {
-        self.lesson = lesson
+    init(_ visit: Visit, startAt: Int = 0, close: @escaping (Bool) -> Void) {
+        lesson = visit.lesson
         self.close = close
-        pages = lesson.pages
+        pages = visit.lesson.pages(visit.games)
         _index = State(initialValue: startAt)
     }
 

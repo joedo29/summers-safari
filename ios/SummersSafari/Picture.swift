@@ -4,7 +4,7 @@ import SwiftUI
 struct Picture: View {
     let name: String
     /// Which part stays when the top and bottom are cut off: 0 is the top, 1 the bottom.
-    private static let focus: [String: CGFloat] = ["lion": 0.12, "lion-resting": 0, "cow": 0.1, "pig": 0.2, "duck": 0.2, "elephant": 0.3, "gorilla": 0.2, "turtle-swimming": 0.15, "wolf": 0.35, "dinosaur": 0.55, "dinosaur-b": 0.2, "parrot": 0, "penguin": 0, "wolf-running": 0.4, "rabbit": 0.3]
+    private static let focus: [String: CGFloat] = ["lion": 0.1, "lion-resting": 0, "cow": 0.25, "pig": 0.35, "duck": 0.1, "elephant": 0.2, "gorilla": 0.05, "turtle-swimming": 0.15, "wolf": 0.15, "dinosaur": 0.3, "dinosaur-b": 0.5, "parrot": 0, "penguin": 0.45, "wolf-running": 0.4, "rabbit": 0.35, "frog": 0.2, "penguin-swimming": 0.4, "elephant-drinking": 0.1, "parrot-blue": 0.2, "gorilla-rest": 0.1, "shoe": 0.6, "chicken": 0.25, "mouse": 0.3, "wolf-howling": 0, "whale": 0.3, "turtle": 0.6]
     private static let cache = NSCache<NSString, UIImage>()
 
     var body: some View {
@@ -22,11 +22,13 @@ struct Picture: View {
         .accessibilityAddTraits(.isImage)
     }
 
-    static func load(_ name: String) -> UIImage? {
-        if let hit = cache.object(forKey: name as NSString) { return hit }
-        guard let path = ["photos", "Art"].lazy.compactMap({ Bundle.main.path(forResource: name, ofType: "webp", inDirectory: $0) }).first,
+    /// "Cute" comes first: baby animals that stand in for the web app's photos of the same name.
+    static func load(_ name: String, from folders: [String] = ["Cute", "photos", "Art"]) -> UIImage? {
+        let key = (folders[0] + name) as NSString
+        if let hit = cache.object(forKey: key) { return hit }
+        guard let path = folders.lazy.compactMap({ Bundle.main.path(forResource: name, ofType: "webp", inDirectory: $0) }).first,
               let image = UIImage(contentsOfFile: path) else { return nil }
-        cache.setObject(image, forKey: name as NSString)
+        cache.setObject(image, forKey: key)
         return image
     }
 

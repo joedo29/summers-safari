@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum SceneKind { case savanna, ocean, longAgo, forest }
+enum SceneKind { case savanna, ocean, longAgo, forest, pond, farm, ice, jungle }
 
 /// The moving world behind a lesson.
 struct SceneView: View {
@@ -16,6 +16,10 @@ struct SceneView: View {
                 case .ocean: ocean(g, size, t)
                 case .longAgo: longAgo(g, size, t)
                 case .forest: forest(g, size, t)
+                case .pond: pond(g, size, t)
+                case .farm: farm(g, size, t)
+                case .ice: ice(g, size, t)
+                case .jungle: jungle(g, size, t)
                 }
             }
         }
@@ -164,6 +168,118 @@ struct SceneView: View {
         hill(g, size, y: 0.8, height: 20, waves: 1, shift: 3.2, color: 0x74AE4C)
         hill(g, size, y: 0.91, height: 12, waves: 1.5, shift: 0.5, color: 0x4F9140)
         for i in 0..<7 { fern(g, x: w * (Double(i) + 0.5) / 7, y: h + 6, s: 0.8 + Double((i * 5) % 4) * 0.14, t + Double(i)) }
+    }
+
+    private func cloud(_ g: GraphicsContext, _ x: Double, _ y: Double, _ color: Color = .white.opacity(0.85)) {
+        g.dot(x - 26, y + 5, 17, color); g.dot(x, y - 5, 25, color); g.dot(x + 28, y + 4, 19, color)
+    }
+
+    private func pond(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let w = size.width, h = size.height
+        gradient(g, size, [0xA6E3F5, 0xDDF5E3, 0xBFE8C2])
+        for i in 0..<3 { cloud(g, loop(t, 64 + Double(i) * 16, Double(i) * 0.37) * (w + 180) - 90, h * (0.13 + 0.08 * Double(i))) }
+        hill(g, size, y: 0.56, height: 22, waves: 1.1, shift: 1, color: 0x8CCB6B)
+        hill(g, size, y: 0.63, height: 8, waves: 1, shift: 4, color: 0x5FA84B)
+        hill(g, size, y: 0.67, height: 5, waves: 2, shift: t * 0.3, color: 0x4FB3D1)
+        hill(g, size, y: 0.8, height: 6, waves: 1.6, shift: -t * 0.35, color: 0x3A9DC2)
+        for i in 0..<5 {
+            let x = w * (0.08 + 0.23 * Double(i)), y = h * (0.75 + 0.05 * Double((i * 3) % 4)) + sin(t + Double(i)) * 3
+            g.fill(Path(ellipseIn: CGRect(x: x - 34, y: y - 9, width: 68, height: 20)), with: .color(Color(hex: 0x57A84A)))
+            if i % 2 == 0 { for k in 0..<5 { g.turned(Double(k) * 36 - 72, x, y - 2).fill(Path(ellipseIn: CGRect(x: x - 5, y: y - 24, width: 10, height: 22)), with: .color(Color(hex: 0xF7A6C4))) } }
+        }
+        // Reeds, and a dragonfly.
+        for i in 0..<9 {
+            let x = i < 5 ? Double(i) * 13 + 4 : w - Double(i - 5) * 13 - 4, r = g.turned(sin(t * 1.2 + Double(i)) * 4, x, h)
+            r.fill(Path(roundedRect: CGRect(x: x - 3, y: h - 150 - Double((i * 37) % 50), width: 6, height: 220), cornerRadius: 3), with: .color(Color(hex: 0x4E8F3C)))
+            r.fill(Path(roundedRect: CGRect(x: x - 7, y: h - 160 - Double((i * 37) % 50), width: 14, height: 44), cornerRadius: 7), with: .color(Color(hex: 0x8A5A2E)))
+        }
+        let dx = loop(t, 17, 0) * (w + 80) - 40, dy = h * 0.5 + sin(t * 1.7) * 26
+        for s in [-1.0, 1] { g.turned(s * (28 + sin(t * 30) * 12), dx, dy).fill(Path(ellipseIn: CGRect(x: dx - 5, y: dy - 26, width: 10, height: 26)), with: .color(.white.opacity(0.7))) }
+        g.fill(Path(roundedRect: CGRect(x: dx - 17, y: dy - 3, width: 36, height: 6), cornerRadius: 3), with: .color(Color(hex: 0x2E7FC2)))
+    }
+
+    private func farm(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let w = size.width, h = size.height
+        gradient(g, size, [0x8ED8F8, 0xD9F2FB, 0xF4F0C4])
+        g.dot(w * 0.16, h * 0.17, 46 + sin(t) * 3, Color(hex: 0xFFD21F).opacity(0.3)); g.dot(w * 0.16, h * 0.17, 34, Color(hex: 0xFFD21F))
+        for i in 0..<3 { cloud(g, loop(t, 58 + Double(i) * 18, Double(i) * 0.37 + 0.2) * (w + 180) - 90, h * (0.12 + 0.09 * Double(i))) }
+        hill(g, size, y: 0.6, height: 28, waves: 1, shift: 0.2, color: 0xA5D46A)
+        var b = g
+        b.translateBy(x: w * 0.77, y: h * 0.63)
+        b.fill("M-62 0V-70L-40-104H40L62-70V0Z", 0xC8423B)
+        b.fill("M-70-66L-44-110H44L70-66L60-62L38-100H-38L-60-62Z", 0x7E2B2B)
+        b.fill("M-24 0V-46H24V0Z", 0xFFF4E4); b.stroke("M-24 0L24-46M24 0L-24-46M-24 0V-46H24V0", 0xC8423B, 4)
+        b.fill("M-13-66H13V-86H-13Z", 0xFFF4E4)
+        hill(g, size, y: 0.72, height: 20, waves: 1.2, shift: 2.7, color: 0x86BF4E)
+        for i in 0..<9 { // A fence.
+            let x = w * (Double(i) + 0.5) / 9
+            g.fill(Path(roundedRect: CGRect(x: x - 5, y: h * 0.73, width: 10, height: 46), cornerRadius: 4), with: .color(Color(hex: 0xFFF8EA)))
+        }
+        for y in [0.742, 0.765] { g.fill(Path(CGRect(x: 0, y: h * y, width: w, height: 7)), with: .color(Color(hex: 0xFFF8EA))) }
+        hill(g, size, y: 0.85, height: 14, waves: 1.4, shift: 5, color: 0x67A63C)
+        for i in 0..<9 { // Sunflowers.
+            let x = w * (Double(i) + 0.5) / 9, y = h - 40 - Double((i * 23) % 30), f = g.turned(sin(t * 1.1 + Double(i)) * 4, x, h)
+            f.fill(Path(CGRect(x: x - 2.5, y: y, width: 5, height: 90)), with: .color(Color(hex: 0x3F7F2E)))
+            for k in 0..<10 { f.turned(Double(k) * 36, x, y).fill(Path(ellipseIn: CGRect(x: x - 5, y: y - 22, width: 10, height: 18)), with: .color(Color(hex: 0xFFC629))) }
+            f.dot(x, y, 9, Color(hex: 0x7A4A1E))
+        }
+    }
+
+    private func ice(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let w = size.width, h = size.height
+        gradient(g, size, [0x5FA9E0, 0xBFE2F7, 0xEAF6FD])
+        for i in 0..<3 { // Northern-style ribbons of light.
+            var r = Path()
+            let y = h * (0.1 + 0.07 * Double(i))
+            r.move(to: CGPoint(x: -10, y: y))
+            for x in stride(from: -10.0, through: w + 10, by: 10) { r.addLine(to: CGPoint(x: x, y: y + sin(x / 70 + t * 0.4 + Double(i)) * 18)) }
+            g.stroke(r, with: .color(.white.opacity(0.22)), lineWidth: 24)
+        }
+        var m = g
+        m.translateBy(x: 0, y: h * 0.62)
+        m.scaleBy(x: w / 400, y: 1)
+        m.fill("M-20 0L50-130L96-70L150-170L226-40L290-120L420 0Z", 0xCFE8F8)
+        m.fill("M50-130L96-70L74-50L50-74L30-60ZM150-170L188-104L164-84L146-110L126-92ZM290-120L330-78L304-64L288-80L268-70Z", 0xFFFFFF)
+        hill(g, size, y: 0.62, height: 4, waves: 2, shift: t * 0.4, color: 0x3C8FCB)
+        for i in 0..<3 { // Ice floating past.
+            let x = loop(t, 70, Double(i) * 0.34) * (w + 200) - 100, y = h * (0.665 + 0.028 * Double(i)) + sin(t + Double(i)) * 3
+            var c = g
+            c.translateBy(x: x, y: y)
+            c.fill("M-50 6L-36-12H34L52 6L36 16H-38Z", 0xFFFFFF); c.fill("M-50 6L-38 16H36L52 6Z", 0xB9DDF2)
+        }
+        hill(g, size, y: 0.77, height: 14, waves: 1.1, shift: 2, color: 0xF3FAFF)
+        hill(g, size, y: 0.9, height: 10, waves: 1.5, shift: 4.4, color: 0xDDEFFA)
+        for i in 0..<24 {
+            let p = loop(t, 12 + Double(i % 5) * 2, Double(i) * 0.137)
+            g.dot(w * loop(0, 1, Double(i) * 0.382 + 0.02) + sin(t * 0.8 + Double(i)) * 16, h * (p * 1.06 - 0.03), 2 + Double(i % 3), .white.opacity(0.9))
+        }
+    }
+
+    private func jungle(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let w = size.width, h = size.height
+        gradient(g, size, [0xCDEFA0, 0x8FD08A, 0x3F9460])
+        for i in 0..<4 { // Sunbeams through the leaves.
+            let x = w * (0.2 + 0.26 * Double(i)) + sin(t * 0.3 + Double(i)) * 16
+            var ray = Path()
+            ray.move(to: CGPoint(x: x, y: -10)); ray.addLine(to: CGPoint(x: x + 40, y: -10)); ray.addLine(to: CGPoint(x: x - 50, y: h * 0.8)); ray.addLine(to: CGPoint(x: x - 140, y: h * 0.8)); ray.closeSubpath()
+            g.fill(ray, with: .linearGradient(Gradient(colors: [.white.opacity(0.3 + 0.08 * sin(t * 0.6 + Double(i))), .clear]), startPoint: .zero, endPoint: CGPoint(x: 0, y: h * 0.8)))
+        }
+        hill(g, size, y: 0.66, height: 26, waves: 1.3, shift: 0.5, color: 0x5FAE62)
+        palm(g, x: w * 0.1, y: h * 0.75, s: 1.35, t); palm(g, x: w * 0.92, y: h * 0.73, s: 1.15, t + 2); palm(g, x: w * 0.62, y: h * 0.7, s: 0.75, t + 4)
+        hill(g, size, y: 0.78, height: 18, waves: 1, shift: 3, color: 0x3E8F4C)
+        for i in 0..<6 { // Vines.
+            let x = w * (Double(i) + 0.4) / 6, long = h * (0.1 + 0.05 * Double((i * 3) % 4)), v = g.turned(sin(t * 0.7 + Double(i)) * 3, x, 0)
+            v.fill(Path(CGRect(x: x - 2.5, y: -10, width: 5, height: long + 10)), with: .color(Color(hex: 0x2F7A3C)))
+            for k in 0..<4 { v.fill(Path(ellipseIn: CGRect(x: x + (k % 2 == 0 ? 0 : -20), y: long * (0.25 + 0.22 * Double(k)), width: 20, height: 12)), with: .color(Color(hex: 0x4FA851))) }
+        }
+        for i in 0..<2 { // Butterflies.
+            let x = loop(t, 24 + Double(i) * 6, Double(i) * 0.5) * (w + 80) - 40, y = h * (0.3 + 0.16 * Double(i)) + sin(t * 2 + Double(i)) * 18, f = abs(sin(t * 6 + Double(i))) * 13 + 4
+            let c = Color(hex: i == 0 ? 0xFF8A3D : 0x5B8DEF)
+            g.fill(Path(ellipseIn: CGRect(x: x - f, y: y - 12, width: f, height: 16)), with: .color(c)); g.fill(Path(ellipseIn: CGRect(x: x, y: y - 12, width: f, height: 16)), with: .color(c))
+            g.fill(Path(roundedRect: CGRect(x: x - 1.5, y: y - 10, width: 3, height: 18), cornerRadius: 1.5), with: .color(Color.ink))
+        }
+        hill(g, size, y: 0.91, height: 10, waves: 1.6, shift: 1.4, color: 0x2C7340)
+        for i in 0..<7 { fern(g, x: w * (Double(i) + 0.5) / 7, y: h + 6, s: 0.95 + Double((i * 5) % 4) * 0.16, t + Double(i)) }
     }
 
     private func palm(_ g: GraphicsContext, x: Double, y: Double, s: Double, _ t: Double) {

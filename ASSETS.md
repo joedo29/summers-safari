@@ -77,6 +77,36 @@ All photos in `public/photos/` were cropped to a square, resized to 560 px and c
 
 `same-gorillas.webp` and `gorilla-and-parrot.webp` are made from `gorilla.webp` and `parrot.webp`.
 
+### Baby animals in the iPhone app
+
+These are in `ios/Cute/`, cropped and resized the same way. The baby dinosaur drawings in `ios/Art/` are original.
+
+| File | Original title | Author | License | Source |
+|---|---|---|---|---|
+| `chicken.webp` | Little baby chicks | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6026835/little-baby-chicks-free-public-domain-cc0-photo> |
+| `cow.webp` | Free young cow standing grass | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5903789/photo-image-background-public-domain-green> |
+| `duck.webp` | Yellow duckling close up | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6038397/photo-image-public-domain-nature-bird> |
+| `duck-swimming.webp` | A crew of ducklings! | Lottie's pets & stuff | CC0 1.0 | <https://www.flickr.com/photos/36943025@N07/7348877270> |
+| `elephant.webp` | Baby-Elephant-Revision-39 | brucedetorres | Public Domain Mark 1.0 | <https://www.flickr.com/photos/133923101@N05/43338597295> |
+| `frog.webp` | Red-eyed Tree Frog (Agalychnis callidryas) | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/3339343/free-photo-image-frog-tree-public-domain> |
+| `gorilla.webp` | Zoo Atlanta Baby Gorilla | StephenGA | CC0 1.0 | <https://www.flickr.com/photos/97839409@N00/14239926324> |
+| `lion.webp` | Zoo Atlanta Lion Cub | StephenGA | CC0 1.0 | <https://www.flickr.com/photos/97839409@N00/14234340935> |
+| `many-lions.webp` | Free mother baby lion, wildlife | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5913264/image-public-domain-nature-family> |
+| `mouse.webp` | Cute mouse eating | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6021116/cute-mouse-eating-free-public-domain-cc0-image> |
+| `penguin.webp` | Free penguin baby chick image | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5903845/photo-image-background-public-domain-nature> |
+| `penguins-walking.webp` | Emperor penguin baby penguin | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6020009/photo-image-public-domain-black-baby> |
+| `pig.webp` | Cute tiny piglet | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6029131/cute-tiny-piglet-free-public-domain-cc0-photo> |
+| `pig-nose.webp` | Cute tiny piglet | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6029131/cute-tiny-piglet-free-public-domain-cc0-photo> |
+| `rabbit.webp` | Babby Bunny | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5937948/babby-bunny> |
+| `shark-smile.webp` | Georgia Aquarium: Giant Whale Shark (Rhincodon typus) | Gary Lee Todd, Ph.D. | Public Domain Mark 1.0 | <https://www.flickr.com/photos/101561334@N08/53135901612> |
+| `turtle.webp` | Baby Gopher Tortoise | USFWS/Southeast | Public Domain Mark 1.0 | <https://www.flickr.com/photos/41464593@N02/5960562387> |
+| `whale.webp` | Juno the Beluga Whale at Mystic Aquarium | david_shankbone | Public Domain Mark 1.0 | <https://www.flickr.com/photos/27865228@N06/50017198703> |
+| `wolf.webp` | Close-up of wolf puppy at Nature Station | LandBetweentheLakesKYTN | Public Domain Mark 1.0 | <https://www.flickr.com/photos/82242140@N05/14408253975> |
+| `wolf-howling.webp` | Mexican wolf pup | USFWS Headquarters | Public Domain Mark 1.0 | <https://www.flickr.com/photos/50838842@N06/6411046205> |
+| `wolf-pack.webp` | 3 pups on hill 5 weeks MC 2 | LandBetweentheLakesKYTN | Public Domain Mark 1.0 | <https://www.flickr.com/photos/82242140@N05/52151607588> |
+
+The pictures in `ios/Cutouts/` are the photos listed here (and the dinosaur drawing) with the background removed on this Mac. `ios/Art/shoe.webp` is an original drawing. The tunes in the iPhone app's music games are traditional and in the public domain, played as simple notes by the app.
+
 ## Animal sounds
 
 All sounds in `public/sounds/` were made mono, evened out to a gentle volume, faded at both ends and converted to MP3. Longer recordings were also trimmed.

@@ -24,6 +24,9 @@ targets:
       # Only in this app so far.
       - { path: more-lessons.json, buildPhase: resources }
       - { path: Art, type: folder, buildPhase: resources }
+      - { path: PipVoice, type: folder, buildPhase: resources }
+      - { path: Cute, type: folder, buildPhase: resources }
+      - { path: Cutouts, type: folder, buildPhase: resources }
       - { path: Sounds/dinosaur-stomp.mp3, buildPhase: resources }
     settings:
       base:
@@ -41,3 +44,17 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Light
         ITSAppUsesNonExemptEncryption: false
+
+  # Plays one game of every kind, the way a finger would.
+  PlayTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PlayTests]
+    dependencies: [{ target: SummersSafari }]
+    settings:
+      base: { GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: SummersSafari, PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.summerssafari.tests }
+schemes:
+  SummersSafari:
+    build: { targets: { SummersSafari: all, PlayTests: [test] } }
+    run: { config: Debug }
+    test: { config: Debug, targets: [PlayTests] }

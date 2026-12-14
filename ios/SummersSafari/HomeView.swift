@@ -2,36 +2,35 @@ import SwiftUI
 
 struct HomeView: View {
     @AppStorage("finished") private var finished = ""
-    @State private var playing: Lesson?
+    @State private var playing: Visit?
     @State private var arrived = false
 
     var body: some View {
         ZStack {
             SceneView(kind: .savanna)
-            VStack(spacing: 18) {
+            ScrollView(showsIndicators: false) { VStack(spacing: 18) {
                 Text("Summer's Safari")
                     .font(.system(size: 40, weight: .black, design: .rounded))
                     .foregroundStyle(Color.ink)
                     .minimumScaleFactor(0.7).lineLimit(1)
                     .padding(.top, 12)
-                Pip().frame(maxHeight: 190)
+                Pip().frame(height: 170)
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 16) {
                     ForEach(Array(Library.lessons.enumerated()), id: \.element.id) { i, lesson in
-                        Button { playing = lesson } label: { card(lesson) }
+                        Button { playing = Visit(lesson) } label: { card(lesson) }
                             .buttonStyle(Squish())
                             .offset(x: arrived ? 0 : (i % 2 == 0 ? -500 : 500))
-                            .animation(.spring(duration: 0.8, bounce: 0.35).delay(0.12 * Double(i)), value: arrived)
+                            .animation(.spring(duration: 0.8, bounce: 0.35).delay(0.12 * Double(min(i, 5))), value: arrived)
                     }
                 }
-                Spacer(minLength: 0)
-                GrownUpsButton()
+                GrownUpsButton().padding(.top, 8)
             }
-            .padding(.horizontal, 20).padding(.bottom, 6)
+            .padding(.horizontal, 20).padding(.bottom, 20) }
         }
         .onAppear { arrived = true }
-        .fullScreenCover(item: $playing) { lesson in
-            LessonView(lesson: lesson) { done in
-                if done, !finished.contains(lesson.id) { finished += lesson.id + " " }
+        .fullScreenCover(item: $playing) { visit in
+            LessonView(visit) { done in
+                if done, !finished.contains(visit.lesson.id) { finished += visit.lesson.id + " " }
                 playing = nil
             }
         }

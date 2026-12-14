@@ -1,4 +1,6 @@
 import AVFoundation
+import CryptoKit
+import os
 import UIKit
 
 /// Speech, animal sounds, the finishing tune and little taps you can feel.
@@ -10,11 +12,18 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     private var player: AVAudioPlayer?
     private var recording: AVAudioPlayer?
 
-    /// The voice chosen on the grown-ups' screen, or the phone's best one.
-    private static func chosen() -> AVSpeechSynthesisVoice? {
-        if let id = UserDefaults.standard.string(forKey: voiceKey), let mine = personalVoices().first(where: { $0.identifier == id }) { return mine }
-        return standard
+    /// The parent's learned voice, if they chose it on the grown-ups' screen.
+    private static func learned() -> AVSpeechSynthesisVoice? {
+        guard let id = UserDefaults.standard.string(forKey: voiceKey), !id.isEmpty else { return nil }
+        return personalVoices().first { $0.identifier == id }
     }
+
+    /// Pip's own voice: one sound file per line, named after the words.
+    nonisolated static func pip(_ text: String) -> URL? {
+        let name = SHA256.hash(data: Data(text.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+        return Bundle.main.url(forResource: name, withExtension: "m4a", subdirectory: "PipVoice")
+    }
+    nonisolated static let hello = "Hello! It's so good to see you. Let's go on a safari together!"
     static let voiceKey = "personalVoice"
 
     /// Voices the phone has learned from its owner. Empty until they allow this app to use them.
@@ -46,8 +55,9 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     func say(_ text: String) async {
         guard !Task.isCancelled else { return }
         hush()
-        // A parent's own recording of this line always comes first.
-        if let file = Recordings.file(for: text), let take = try? AVAudioPlayer(contentsOf: file) {
+        // A parent's own recording of this line comes first, then their learned voice, then Pip.
+        let mine = Self.learned()
+        if let file = Recordings.file(for: text) ?? (mine == nil ? Self.pip(text) : nil), let take = try? AVAudioPlayer(contentsOf: file) {
             recording = take
             talking = true
             take.play()
@@ -55,11 +65,13 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
             if recording === take { hush() }
             return
         }
+        #if DEBUG
+        if mine == nil { Logger(subsystem: "SummersSafari", category: "voice").error("NO VOICE FOR: \(text, privacy: .public)") }
+        #endif
         let line = AVSpeechUtterance(string: text.replacingOccurrences(of: "ROAR", with: "roar"))
-        line.voice = Self.chosen()
-        let mine = line.voice?.voiceTraits.contains(.isPersonalVoice) == true
-        line.rate = mine ? 0.45 : 0.42
-        line.pitchMultiplier = mine ? 1 : 1.12
+        line.voice = mine ?? Self.standard
+        line.rate = mine == nil ? 0.42 : 0.45
+        line.pitchMultiplier = mine == nil ? 1.12 : 1
         current = line
         talking = true
         synth.speak(line)
@@ -103,11 +115,21 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
 
     func tap(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .medium) { UIImpactFeedbackGenerator(style: style).impactOccurred() }
 
+    private var notes: [AVAudioPlayer] = []
+    /// One music-box note, for the drums.
+    func note(_ pitch: Double) {
+        guard let p = try? AVAudioPlayer(data: Self.music([(pitch, 0)], seconds: 1.1)) else { return }
+        p.volume = 0.7
+        notes = notes.suffix(3) + [p]
+        p.play()
+    }
+
     /// A short original music-box tune, made here so there is no file to license.
-    private static let tuneData: Data = {
+    private static let tuneData = music([(523.25, 0), (659.25, 0.18), (783.99, 0.36), (1046.5, 0.54), (783.99, 0.8), (1046.5, 0.98), (1318.5, 1.2)], seconds: 2.4)
+
+    private static func music(_ notes: [(Double, Double)], seconds: Double) -> Data {
         let rate = 22_050.0
-        let notes: [(Double, Double)] = [(523.25, 0), (659.25, 0.18), (783.99, 0.36), (1046.5, 0.54), (783.99, 0.8), (1046.5, 0.98), (1318.5, 1.2)]
-        var samples = [Double](repeating: 0, count: Int(rate * 2.4))
+        var samples = [Double](repeating: 0, count: Int(rate * seconds))
         for (f, at) in notes {
             for i in Int(at * rate)..<samples.count {
                 let t = Double(i) / rate - at
@@ -122,5 +144,5 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         d.append(contentsOf: "data".utf8); put(bytes)
         for s in samples { put(Int16(max(-1, min(1, s)) * 32_000)) }
         return d
-    }()
+    }
 }

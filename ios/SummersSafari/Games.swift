@@ -1,56 +1,200 @@
 import SwiftUI
 
 /// Hands-on practice between the pages of a lesson. Nothing can be failed:
-/// a wrong drop slides back with a kind word, and the arrow always comes in the end.
-enum Game {
-    /// Drag three pieces of food into the mouth, counting each one.
-    case feed(ask: String, mouth: String, food: Food, sound: String?, end: String)
-    /// A photo cut into four.
-    case puzzle(ask: String, picture: String, end: String)
-    /// One animal at a time: does it live in the sea or on the land?
-    case sort(ask: String, animals: [SortAnimal], end: String)
-    /// Hear an animal, then choose who it was.
-    case listen(ask: String, rounds: [ListenRound], end: String)
-    /// Slide an animal along a winding path with one finger.
-    case path(ask: String, traveler: String, goal: String, bends: Double, color: Color, end: String)
+/// a wrong try gets a kind word, and the arrow always comes in the end.
+struct Game {
+    let ask: String
+    let kind: Kind
+    let end: String
+    init(_ ask: String, _ kind: Kind, _ end: String) { self.ask = ask; self.kind = kind; self.end = end }
+
+    /// A picture is the name of a photo. A thing is the name of a cutout, or an emoji.
+    enum Kind {
+        /// Slide an animal along a winding path with one finger.
+        case path(traveler: String, goal: String, bends: Double, color: UInt32)
+        /// Slide something around a shape.
+        case trace(Shape, traveler: String, color: UInt32)
+        /// Drag three pieces of food into the mouth.
+        case feed(mouth: String, food: String, sound: String?)
+        /// A photo cut into four.
+        case puzzle(picture: String)
+        /// One at a time: which side does it belong on?
+        case sort(Bin, Bin, [SortItem])
+        /// Hear an animal, then choose who it was.
+        case listen([ListenRound])
+        /// Pop things as they float by.
+        case pop([String], count: Int, bubbles: Bool)
+        /// Someone is peeking out from behind one of four covers.
+        case hide(String, behind: String)
+        /// Turn over cards to find pairs.
+        case memory([String])
+        /// Drag each animal onto its shadow.
+        case shadow([String])
+        /// Join things that go together.
+        case match([(String, String)])
+        /// Rub a messy picture clean.
+        case wipe(picture: String, Mess)
+        /// Join the dots in number order.
+        case dots(Shape, reveals: String)
+        /// Small, medium, big.
+        case order(String)
+        /// Touch each one to count, then choose the number.
+        case count(String, Int)
+        /// Slide the catcher under falling things.
+        case `catch`(String, with: String)
+        /// Which one is different?
+        case odd([(String, String)])
+        /// What comes next in the row?
+        case pattern([(row: [String], next: String)])
+        /// Tap the lit drum to play a song.
+        case music(Song, drum: String)
+        /// Decorate a picture any way she likes.
+        case sticker(picture: String, [String])
+        /// Tap one stepping stone after another.
+        case hop(String, on: String, to: String)
+        /// Move a light through the dark to find who is there.
+        case light([String])
+        /// Tap until it opens.
+        case hatch(String, inside: String)
+        /// Lead an animal around to collect things.
+        case gather(String, String)
+        /// Pull things up out of the ground.
+        case pull(String, Ground)
+        /// Find the door with the right number.
+        case doors([String], order: [Int])
+        /// Change the top and the bottom until they match.
+        case mix([String], target: String)
+        /// Hold a button down to make something grow.
+        case hold(from: String, to: String, button: String)
+        /// Get up and move with the animal.
+        case move(String, Motion)
+        /// Touch all of one kind in a busy picture.
+        case findAll(String, among: [String])
+        /// Color an animal in with a finger.
+        case paint(String)
+        /// Tap an animal when it pops up.
+        case peek(String, from: String)
+
+        var name: String { String(String(describing: self).prefix { $0 != "(" }) }
+    }
+
+    enum Shape: String { case circle, square, triangle, star, heart, wave, zigzag, spiral, house, diamond, fish, moon }
+    enum Mess { case mud, snow, fog, sand, dirt, suds }
+    enum Ground { case soil, sand, leaves }
+    enum Motion { case stomp, jump, sway, spin, stretch, waddle }
 }
 
-struct SortAnimal {
-    let name: String
-    let sea: Bool
-    var fact: String { "The \(name) lives \(sea ? "in the sea" : "on the land")." }
+struct Bin { let label: String; let color: UInt32; var sea = false }
+struct SortItem {
+    let thing: String
+    let first: Bool
+    let fact, question: String
+    static func sea(_ n: String) -> SortItem { .init(thing: n, first: true, fact: "The \(n) lives in the sea.", question: "Where does the \(n) live?") }
+    static func land(_ n: String) -> SortItem { .init(thing: n, first: false, fact: "The \(n) lives on the land.", question: "Where does the \(n) live?") }
+    static func item(_ thing: String, _ n: String, _ is_: String, first: Bool) -> SortItem {
+        .init(thing: thing, first: first, fact: "The \(n) is \(is_).", question: "Where does the \(n) go?")
+    }
 }
 struct ListenRound { let animal, sound: String; let others: [String] }
-enum Food { case meat, leaf }
 
 extension Game {
     static let tryAnother = "Hmm, try another spot."
     static let fits = ["It fits!", "That's the spot!", "One more piece!"]
-    static func count(_ n: Int, end: String) -> String { n == 3 ? "Three! \(end)" : ["One!", "Two!"][n - 1] }
-    static func sorted(_ animals: [SortAnimal], upTo next: Int, end: String) -> String {
-        next == animals.count ? end : "Yes! \(animals[next - 1].fact) Where does the \(animals[next].name) live?"
+    static let notThere = "Not there. Keep looking!"
+    static let peekaboo = "Peekaboo! Look again."
+    static let notSame = "Not the same. Try again!"
+    static let same = "You found two!"
+    static let together = "They go together!"
+    static let lookAgain = "Look again!"
+    static let different = "Yes, that one is different! Look again."
+    static let rightNext = "Yes! What comes next here?"
+    static let howMany = "How many?"
+    static let countAgain = "Let's count them again."
+    static let halfway = "That's half! Now the other half."
+    static let numbers = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]
+
+    static func count(_ n: Int, of total: Int, end: String) -> String { "\(numbers[n - 1])!" + (n == total ? " \(end)" : "") }
+    static func counting(_ total: Int, _ end: String) -> [String] { (1...total).map { count($0, of: total, end: end) } }
+    static func sorted(_ items: [SortItem], upTo next: Int, end: String) -> String {
+        next == items.count ? end : "Yes! \(items[next - 1].fact) \(items[next].question)"
     }
-    static func misplaced(_ animal: SortAnimal) -> String { "\(animal.fact) Try again!" }
+    static func misplaced(_ item: SortItem) -> String { "\(item.fact) Try again!" }
     static func heard(_ rounds: [ListenRound], _ i: Int, end: String) -> String { "Yes, the \(rounds[i].animal)! " + (i + 1 == rounds.count ? end : "Listen again.") }
-    static func misheard(_ round: ListenRound) -> String { "Listen one more time." }
+    static let misheard = "Listen one more time."
+    static func found(_ name: String) -> String { "You found the \(name)!" }
+    static func door(_ n: Int) -> String { "Find number \(numbers[n - 1].lowercased())." }
+    static func opened(_ name: String, next: Int?, end: String) -> String { "It's the \(name)! " + (next.map(door) ?? end) }
 
-    var ask: String {
-        switch self {
-        case .feed(let ask, _, _, _, _), .puzzle(let ask, _, _), .sort(let ask, _, _), .listen(let ask, _, _), .path(let ask, _, _, _, _, _): ask
-        }
-    }
-
+    /// Everything Pip can say in this game.
     var lines: [String] {
+        let more: [String] = switch kind {
+        case .path, .trace, .wipe, .sticker, .hatch, .hold, .move, .paint, .music: [end]
+        case .feed, .gather, .pull, .hop, .catch, .peek:
+            Game.counting(kind.total, end)
+        case .pop(_, let n, _): Game.counting(n, end)
+        case .findAll: [Game.lookAgain] + Game.counting(4, end)
+        case .puzzle: [Game.tryAnother] + Game.fits + [end]
+        case .sort(_, _, let items): (1...items.count).map { Game.sorted(items, upTo: $0, end: end) } + items.map(Game.misplaced)
+        case .listen(let rounds): [Game.misheard] + rounds.indices.map { Game.heard(rounds, $0, end: end) }
+        case .hide: [Game.notThere, Game.peekaboo, end]
+        case .memory: [Game.same, Game.notSame, end]
+        case .shadow: [Game.tryAnother] + Game.fits.prefix(2) + [end]
+        case .match: [Game.tryAnother, Game.together, end]
+        case .dots(let shape, _): (1..<shape.corners.count).map { Game.count($0, of: 99, end: end) } + (1...shape.corners.count).map(Game.door) + [end]
+        case .order: [Game.tryAnother] + Game.fits.prefix(2) + [end]
+        case .count(_, let n): (1...n).map { Game.count($0, of: 99, end: end) } + [Game.howMany, Game.countAgain, "\(Game.numbers[n - 1])! \(end)"]
+        case .odd: [Game.lookAgain, Game.different, end]
+        case .pattern: [Game.lookAgain, Game.rightNext, end]
+        case .light(let names): names.dropLast().map(Game.found) + names.map { Game.found($0) + " " + end } + names.suffix(1).map(Game.found)
+        case .doors(let behind, let order):
+            order.map(Game.door) + order.indices.map { Game.opened(behind[order[$0] - 1], next: $0 + 1 < order.count ? order[$0 + 1] : nil, end: end) }
+        case .mix: [Game.halfway, end]
+        }
+        return [ask] + more
+    }
+}
+
+extension Game.Kind {
+    var total: Int {
         switch self {
-        case .feed(_, _, _, _, let end): [ask] + (1...3).map { Game.count($0, end: end) }
-        case .puzzle(_, _, let end): [ask, Game.tryAnother] + Game.fits + [end]
-        case .sort(_, let animals, let end):
-            [ask] + (1...animals.count).map { Game.sorted(animals, upTo: $0, end: end) } + animals.map(Game.misplaced)
-        case .listen(_, let rounds, let end): [ask, Game.misheard(rounds[0])] + rounds.indices.map { Game.heard(rounds, $0, end: end) }
-        case .path(_, _, _, _, _, let end): [ask, end]
+        case .feed, .pull: 3
+        case .gather, .hop, .catch, .peek: 5
+        default: 1
         }
     }
 }
+
+/// What every game needs: room to draw in, and a way to speak.
+struct Kit {
+    let size: CGSize
+    /// True once the instructions have been spoken.
+    let asked: Bool
+    let end: String
+    let voice: Voice
+    let speak: (Line) -> Void
+    func say(_ text: String) { speak(Line(text)) }
+    func finish(_ text: String? = nil) { speak(Line(text ?? end, finishes: true)) }
+    func count(_ n: Int, of total: Int) { speak(Line(Game.count(n, of: total, end: end), finishes: n == total)) }
+}
+
+/// A cut-out animal, or an emoji.
+struct Thing: View {
+    let name: String
+    init(_ name: String) { self.name = name }
+    var body: some View {
+        GeometryReader { box in
+            let side = min(box.size.width, box.size.height)
+            Group {
+                if let image = Picture.load(name, from: ["Cutouts"]) { Image(uiImage: image).resizable().scaledToFit() }
+                else if name == "meat" || name == "leaf" { FoodPiece(food: name == "leaf" ? .leaf : .meat) }
+                else { Text(name).font(.system(size: side * 0.8)).fixedSize() }
+            }
+            .frame(width: box.size.width, height: box.size.height)
+        }
+        .accessibilityElement().accessibilityLabel(name)
+    }
+}
+enum Food { case meat, leaf }
 
 /// Something to say. A new line replaces the one being spoken.
 struct Line: Equatable {
@@ -72,14 +216,7 @@ struct GamePage: View {
         VStack(spacing: 12) {
             Caption(text: line?.text ?? game.ask, height: 118)
             GeometryReader { box in
-                switch game {
-                case .feed(_, let mouth, let food, let sound, let end): FeedGame(size: box.size, mouth: mouth, food: food, sound: sound, end: end, asked: asked, line: $line)
-                case .puzzle(_, let picture, let end): PuzzleGame(size: box.size, picture: picture, end: end, asked: asked, line: $line)
-                case .sort(_, let animals, let end): SortGame(size: box.size, animals: animals, end: end, asked: asked, line: $line)
-                case .listen(_, let rounds, let end): ListenGame(size: box.size, rounds: rounds, end: end, asked: asked, line: $line)
-                case .path(_, let traveler, let goal, let bends, let color, let end):
-                    PathGame(size: box.size, traveler: traveler, goal: goal, bends: bends, color: color, end: end, asked: asked, line: $line)
-                }
+                GameBoard(kind: game.kind, kit: Kit(size: box.size, asked: asked, end: game.end, voice: voice) { line = $0 })
             }
             .coordinateSpace(name: "game")
         }
@@ -98,11 +235,51 @@ struct GamePage: View {
             if line.finishes { done() }
         }
     }
+}
 
+private struct GameBoard: View {
+    let kind: Game.Kind
+    let kit: Kit
+    var body: some View {
+        switch kind {
+        case .path(let who, let goal, let bends, let color): PathGame(kit: kit, traveler: who, goal: goal, route: .bends(bends), color: Color(hex: color))
+        case .trace(let shape, let who, let color): PathGame(kit: kit, traveler: who, goal: nil, route: .shape(shape), color: Color(hex: color))
+        case .feed(let mouth, let food, let sound): FeedGame(kit: kit, mouth: mouth, food: food, sound: sound)
+        case .puzzle(let picture): PuzzleGame(kit: kit, picture: picture)
+        case .sort(let a, let b, let items): SortGame(kit: kit, bins: [a, b], items: items)
+        case .listen(let rounds): ListenGame(kit: kit, rounds: rounds)
+        case .pop(let things, let n, let bubbles): PopGame(kit: kit, things: things, total: n, bubbles: bubbles)
+        case .hide(let who, let cover): HideGame(kit: kit, who: who, cover: cover)
+        case .memory(let names): MemoryGame(kit: kit, names: names)
+        case .shadow(let names): MatchGame(kit: kit, pairs: names.map { ($0, $0) }, shadows: true)
+        case .match(let pairs): MatchGame(kit: kit, pairs: pairs, shadows: false)
+        case .wipe(let picture, let mess): WipeGame(kit: kit, picture: picture, mess: mess)
+        case .dots(let shape, let reveals): DotsGame(kit: kit, shape: shape, reveals: reveals)
+        case .order(let thing): OrderGame(kit: kit, thing: thing)
+        case .count(let thing, let n): CountGame(kit: kit, thing: thing, total: n)
+        case .catch(let thing, let catcher): CatchGame(kit: kit, thing: thing, catcher: catcher)
+        case .odd(let rounds): OddGame(kit: kit, rounds: rounds)
+        case .pattern(let rounds): PatternGame(kit: kit, rounds: rounds)
+        case .music(let song, let drum): MusicGame(kit: kit, song: song, drum: drum)
+        case .sticker(let picture, let stickers): StickerGame(kit: kit, picture: picture, stickers: stickers)
+        case .hop(let who, let stone, let goal): HopGame(kit: kit, who: who, stone: stone, goal: goal)
+        case .light(let names): LightGame(kit: kit, names: names)
+        case .hatch(let shell, let inside): HatchGame(kit: kit, shell: shell, inside: inside)
+        case .gather(let who, let thing): GatherGame(kit: kit, who: who, thing: thing)
+        case .pull(let thing, let ground): PullGame(kit: kit, thing: thing, ground: ground)
+        case .doors(let behind, let order): DoorsGame(kit: kit, behind: behind, order: order)
+        case .mix(let names, let target): MixGame(kit: kit, names: names, target: target)
+        case .hold(let from, let to, let button): HoldGame(kit: kit, from: from, to: to, button: button)
+        case .move(let who, let motion): MoveGame(kit: kit, who: who, motion: motion)
+        case .findAll(let target, let others): FindAllGame(kit: kit, target: target, others: others)
+        case .paint(let who): PaintGame(kit: kit, who: who)
+        case .peek(let who, let cover): PeekGame(kit: kit, who: who, cover: cover)
+        }
+    }
 }
 
 /// Lets a view be picked up and dropped. `drop` says whether it may stay; if not, it glides home.
-private struct Draggable: ViewModifier {
+struct Draggable: ViewModifier {
     let home: CGPoint
     var restingScale: CGFloat = 1
     let drop: (CGPoint) -> Bool
@@ -137,7 +314,7 @@ private struct Draggable: ViewModifier {
 }
 
 /// A hand that shows the move until she has made it once.
-private struct HintHand: View {
+struct HintHand: View {
     let from, to: CGPoint
     @State private var start = Date()
     @Environment(\.accessibilityReduceMotion) private var still
@@ -156,25 +333,20 @@ private struct HintHand: View {
     }
 }
 
-private func near(_ a: CGPoint, _ b: CGPoint, _ distance: CGFloat) -> Bool { hypot(a.x - b.x, a.y - b.y) < distance }
+func near(_ a: CGPoint, _ b: CGPoint, _ distance: CGFloat) -> Bool { hypot(a.x - b.x, a.y - b.y) < distance }
 
 // MARK: - Counting
 
 private struct FeedGame: View {
-    let size: CGSize
-    let mouth: String
-    let food: Food
+    let kit: Kit
+    let mouth, food: String
     let sound: String?
-    let end: String
-    let asked: Bool
-    @Binding var line: Line?
-    @EnvironmentObject private var voice: Voice
     @State private var eaten: Set<Int> = []
     @State private var bite = false
 
     var body: some View {
-        let side = min(size.width, size.height - 130)
-        let target = CGPoint(x: size.width / 2, y: side / 2)
+        let side = min(kit.size.width, kit.size.height - 130)
+        let target = CGPoint(x: kit.size.width / 2, y: side / 2)
         ZStack {
             Picture(name: mouth).modifier(Framed())
                 .frame(width: side, height: side)
@@ -190,10 +362,10 @@ private struct FeedGame: View {
                         .scaleEffect(i == eaten.count - 1 ? 1.2 : 1)
                 }
             }
-            .position(x: size.width / 2, y: side - 38)
+            .position(x: kit.size.width / 2, y: side - 38)
             ForEach(0..<3, id: \.self) { i in
-                let home = CGPoint(x: size.width * (0.2 + 0.3 * Double(i)), y: side + 68)
-                FoodPiece(food: food).frame(width: 104, height: 92)
+                let home = CGPoint(x: kit.size.width * (0.2 + 0.3 * Double(i)), y: side + 68)
+                Thing(food).frame(width: 104, height: 92)
                     .contentShape(Rectangle())
                     .scaleEffect(eaten.contains(i) ? 0.01 : 1).opacity(eaten.contains(i) ? 0 : 1)
                     .onTapGesture { feed(i) }
@@ -202,26 +374,26 @@ private struct FeedGame: View {
                         feed(i); return true
                     })
                     .allowsHitTesting(!eaten.contains(i))
-                    .accessibilityElement().accessibilityLabel(food == .meat ? "Meat" : "Leaf").accessibilityAddTraits(.isButton)
+                    .accessibilityElement().accessibilityLabel(food).accessibilityAddTraits(.isButton)
                     .accessibilityAction { feed(i) }
                     .accessibilityHidden(eaten.contains(i))
             }
-            if asked, eaten.isEmpty { HintHand(from: CGPoint(x: size.width * 0.5, y: side + 60), to: target) }
+            if kit.asked, eaten.isEmpty { HintHand(from: CGPoint(x: kit.size.width * 0.5, y: side + 60), to: target) }
         }
     }
 
     private func feed(_ i: Int) {
         guard !eaten.contains(i) else { return }
-        voice.tap(.heavy)
+        kit.voice.tap(.heavy)
         withAnimation(.spring(duration: 0.35, bounce: 0.5)) { _ = eaten.insert(i); bite = true }
         withAnimation(.spring(duration: 0.4, bounce: 0.5).delay(0.25)) { bite = false }
         let count = eaten.count
-        if count == 3, let sound { voice.play(sound) }
-        line = Line(Game.count(count, end: end), finishes: count == 3)
+        if count == 3, let sound { kit.voice.play(sound) }
+        kit.count(count, of: 3)
     }
 }
 
-private struct FoodPiece: View {
+struct FoodPiece: View {
     let food: Food
     var body: some View {
         Canvas { g, size in
@@ -244,11 +416,8 @@ private struct FoodPiece: View {
 // MARK: - Puzzle
 
 private struct PuzzleGame: View {
-    let size: CGSize
-    let picture, end: String
-    let asked: Bool
-    @Binding var line: Line?
-    @EnvironmentObject private var voice: Voice
+    let kit: Kit
+    let picture: String
     @State private var placed: Set<Int> = []
     @State private var chosen: Int?
     @State private var tray = [0, 1, 2, 3].shuffled()
@@ -256,10 +425,10 @@ private struct PuzzleGame: View {
 
     var body: some View {
         // The tray needs half a piece of height below the board.
-        let side = min(size.width, (size.height - 34) / (1 + traySize / 2)), half = side / 2
-        let left = (size.width - side) / 2
+        let side = min(kit.size.width, (kit.size.height - 34) / (1 + traySize / 2)), half = side / 2
+        let left = (kit.size.width - side) / 2
         let spot = { (i: Int) in CGPoint(x: left + half * (CGFloat(i % 2) + 0.5), y: half * (CGFloat(i / 2) + 0.5)) }
-        let home = { (i: Int) in CGPoint(x: size.width * (CGFloat(tray.firstIndex(of: i)!) + 0.5) / 4, y: side + 26 + half * traySize / 2) }
+        let home = { (i: Int) in CGPoint(x: kit.size.width * (CGFloat(tray.firstIndex(of: i)!) + 0.5) / 4, y: side + 26 + half * traySize / 2) }
         ZStack {
             // A faint picture shows where things go.
             Picture(name: picture).opacity(0.3).background(.white)
@@ -271,7 +440,7 @@ private struct PuzzleGame: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 20))
                 .frame(width: side, height: side)
-                .position(x: size.width / 2, y: half)
+                .position(x: kit.size.width / 2, y: half)
                 .gesture(SpatialTapGesture(coordinateSpace: .named("game")).onEnded { tap in
                     // Tapping a piece and then its place works too.
                     guard let piece = chosen else { return }
@@ -282,7 +451,7 @@ private struct PuzzleGame: View {
                 piece(i, side: side)
                     .overlay(RoundedRectangle(cornerRadius: isPlaced ? 4 : 18).strokeBorder(chosen == i ? Color.sun : .white, lineWidth: isPlaced ? 1.5 : 6))
                     .clipShape(RoundedRectangle(cornerRadius: isPlaced ? 4 : 18))
-                    .onTapGesture { voice.tap(.light); chosen = i }
+                    .onTapGesture { kit.voice.tap(.light); chosen = i }
                     .modifier(Draggable(home: isPlaced ? spot(i) : home(i), restingScale: isPlaced ? 1 : traySize) { p in
                         _ = drop(i, at: p, spot: spot, half: half)
                         return false // Either way it glides to its current home.
@@ -291,7 +460,7 @@ private struct PuzzleGame: View {
                     .accessibilityElement().accessibilityLabel("Puzzle piece \(i + 1)")
                     .accessibilityAction { _ = drop(i, at: spot(i), spot: spot, half: half) }
             }
-            if asked, placed.isEmpty { HintHand(from: home(tray[1]), to: spot(tray[1])) }
+            if kit.asked, placed.isEmpty { HintHand(from: home(tray[1]), to: spot(tray[1])) }
         }
     }
 
@@ -305,13 +474,13 @@ private struct PuzzleGame: View {
     private func drop(_ i: Int, at p: CGPoint, spot: (Int) -> CGPoint, half: CGFloat) -> Bool {
         chosen = nil
         if near(p, spot(i), half * 0.62) {
-            voice.tap(.heavy)
+            kit.voice.tap(.heavy)
             withAnimation(.spring(duration: 0.4, bounce: 0.4)) { _ = placed.insert(i) }
             let left = 4 - placed.count
-            line = left == 0 ? Line(end, finishes: true) : Line(Game.fits[placed.count - 1])
+            left == 0 ? kit.finish() : kit.say(Game.fits[placed.count - 1])
             return true
         }
-        if (0..<4).contains(where: { near(p, spot($0), half * 0.62) }) { line = Line(Game.tryAnother) }
+        if (0..<4).contains(where: { near(p, spot($0), half * 0.62) }) { kit.say(Game.tryAnother) }
         return false
     }
 }
@@ -319,20 +488,17 @@ private struct PuzzleGame: View {
 // MARK: - Sorting
 
 private struct SortGame: View {
-    let size: CGSize
-    let animals: [SortAnimal]
-    let end: String
-    let asked: Bool
-    @Binding var line: Line?
-    @EnvironmentObject private var voice: Voice
+    let kit: Kit
+    let bins: [Bin]
+    let items: [SortItem]
     @State private var index = 0
     @State private var glow: Bool?
 
     var body: some View {
-        let homeSize = min(size.height * 0.44, size.width * 0.6)
-        let binW = (size.width - 14) / 2, binH = size.height - homeSize - 26
-        let start = CGPoint(x: size.width / 2, y: homeSize / 2)
-        let bin = { (sea: Bool) in CGPoint(x: sea ? binW / 2 : size.width - binW / 2, y: size.height - binH / 2) }
+        let homeSize = min(kit.size.height * 0.44, kit.size.width * 0.6)
+        let binW = (kit.size.width - 14) / 2, binH = kit.size.height - homeSize - 26
+        let start = CGPoint(x: kit.size.width / 2, y: homeSize / 2)
+        let bin = { (sea: Bool) in CGPoint(x: sea ? binW / 2 : kit.size.width - binW / 2, y: kit.size.height - binH / 2) }
         ZStack {
             ForEach([true, false], id: \.self) { sea in
                 Button { choose(sea) } label: { home(sea).frame(width: binW, height: binH) }
@@ -340,29 +506,30 @@ private struct SortGame: View {
                     .scaleEffect(glow == sea ? 1.06 : 1)
                     .position(bin(sea))
             }
-            if index < animals.count {
-                Picture(name: animals[index].name)
-                    .clipShape(Circle()).overlay(Circle().strokeBorder(.white, lineWidth: 8))
+            if index < items.count {
+                Thing(items[index].thing).padding(homeSize * 0.16)
+                    .background(Color.cream, in: Circle()).overlay(Circle().strokeBorder(.white, lineWidth: 8))
                     .frame(width: homeSize, height: homeSize)
                     .contentShape(Circle())
                     .modifier(Draggable(home: start) { p in
-                        guard p.y > size.height - binH - homeSize * 0.15 else { return false }
-                        return choose(p.x < size.width / 2)
+                        guard p.y > kit.size.height - binH - homeSize * 0.15 else { return false }
+                        return choose(p.x < kit.size.width / 2)
                     })
                     .id(index)
                     .transition(.asymmetric(insertion: .scale(scale: 0.1).combined(with: .opacity), removal: .scale(scale: 0.1).combined(with: .opacity)))
             }
-            if asked, index == 0 { HintHand(from: start, to: bin(animals[0].sea)) }
+            if kit.asked, index == 0 { HintHand(from: start, to: bin(items[0].first)) }
         }
     }
 
     private func home(_ sea: Bool) -> some View {
-        let here = animals.prefix(index).filter { $0.sea == sea }
+        let bin = bins[sea ? 0 : 1]
+        let here = items.prefix(index).filter { $0.first == sea }
         return VStack(spacing: 8) {
-            Text(sea ? "Sea" : "Land").font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+            Text(bin.label).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(.white)
                 .shadow(color: .black.opacity(0.3), radius: 2)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 56))], spacing: 6) {
-                ForEach(here, id: \.name) { Picture(name: $0.name).clipShape(Circle()).frame(width: 58, height: 58).transition(.scale) }
+                ForEach(here, id: \.thing) { Thing($0.thing).frame(width: 58, height: 58).transition(.scale) }
             }
             Spacer(minLength: 0)
         }
@@ -370,8 +537,8 @@ private struct SortGame: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             Canvas { g, s in
-                g.fill(Path(CGRect(origin: .zero, size: s)), with: .color(Color(hex: sea ? 0x1679B8 : 0xA9D977)))
-                if sea {
+                g.fill(Path(CGRect(origin: .zero, size: s)), with: .color(Color(hex: bin.color)))
+                if bin.sea {
                     for row in 0..<3 {
                         var wave = Path()
                         let y = s.height * (0.5 + 0.18 * Double(row))
@@ -380,8 +547,8 @@ private struct SortGame: View {
                         g.stroke(wave, with: .color(.white.opacity(0.35)), lineWidth: 4)
                     }
                 } else {
-                    g.fill(Path(ellipseIn: CGRect(x: -s.width * 0.3, y: s.height * 0.66, width: s.width * 1.1, height: s.height)), with: .color(Color(hex: 0x6FB04A)))
-                    g.fill(Path(ellipseIn: CGRect(x: s.width * 0.3, y: s.height * 0.76, width: s.width * 1.1, height: s.height)), with: .color(Color(hex: 0x569A38)))
+                    g.fill(Path(ellipseIn: CGRect(x: -s.width * 0.3, y: s.height * 0.66, width: s.width * 1.1, height: s.height)), with: .color(.black.opacity(0.12)))
+                    g.fill(Path(ellipseIn: CGRect(x: s.width * 0.3, y: s.height * 0.76, width: s.width * 1.1, height: s.height)), with: .color(.black.opacity(0.14)))
                 }
             }
         }
@@ -391,19 +558,19 @@ private struct SortGame: View {
 
     @discardableResult
     private func choose(_ sea: Bool) -> Bool {
-        guard index < animals.count else { return false }
-        let animal = animals[index]
-        let right = sea == animal.sea
-        voice.tap(right ? .heavy : .light)
+        guard index < items.count else { return false }
+        let item = items[index]
+        let right = sea == item.first
+        kit.voice.tap(right ? .heavy : .light)
         // The right home swells a little, whichever she picked.
-        withAnimation(.spring(duration: 0.3, bounce: 0.5)) { glow = animal.sea }
+        withAnimation(.spring(duration: 0.3, bounce: 0.5)) { glow = item.first }
         withAnimation(.spring(duration: 0.4).delay(0.5)) { glow = nil }
         guard right else {
-            line = Line(Game.misplaced(animal))
+            kit.say(Game.misplaced(item))
             return false
         }
         withAnimation(.spring(duration: 0.5, bounce: 0.3)) { index += 1 }
-        line = Line(Game.sorted(animals, upTo: index, end: end), finishes: index == animals.count)
+        kit.speak(Line(Game.sorted(items, upTo: index, end: kit.end), finishes: index == items.count))
         return true
     }
 }
@@ -411,12 +578,8 @@ private struct SortGame: View {
 // MARK: - Listening
 
 private struct ListenGame: View {
-    let size: CGSize
+    let kit: Kit
     let rounds: [ListenRound]
-    let end: String
-    let asked: Bool
-    @Binding var line: Line?
-    @EnvironmentObject private var voice: Voice
     @State private var index = 0
     @State private var choices: [String] = []
     @State private var wrong: Set<String> = []
@@ -428,14 +591,14 @@ private struct ListenGame: View {
     var body: some View {
         let round = rounds[index]
         VStack(spacing: 14) {
-            Button { voice.hush(); plays += 1 } label: {
+            Button { kit.voice.hush(); plays += 1 } label: {
                 Image(systemName: "speaker.wave.3.fill").font(.system(size: 44, weight: .bold)).foregroundStyle(.white)
                     .symbolEffect(.bounce, value: waves)
                     .frame(width: 130, height: 92)
                     .background(Color(hex: 0xF29A2E), in: Capsule())
                     .overlay(Capsule().strokeBorder(.white, lineWidth: 5))
             }
-            .buttonStyle(Squish()).accessibilityLabel("Hear it again").disabled(!asked || found)
+            .buttonStyle(Squish()).accessibilityLabel("Hear it again").disabled(!kit.asked || found)
             ForEach(choices, id: \.self) { name in
                 let right = name == round.animal
                 Button { choose(name) } label: {
@@ -446,19 +609,19 @@ private struct ListenGame: View {
                 .buttonStyle(Squish())
                 .opacity(wrong.contains(name) || (found && !right) ? 0.4 : 1)
                 .scaleEffect(wrong.contains(name) ? 0.88 : 1)
-                .disabled(!asked || found || wrong.contains(name))
+                .disabled(!kit.asked || found || wrong.contains(name))
             }
         }
-        .frame(width: size.width, height: size.height)
+        .frame(width: kit.size.width, height: kit.size.height)
         .onAppear { deal() }
-        .onChange(of: asked) { plays += 1 }
+        .onChange(of: kit.asked) { plays += 1 }
         .task(id: plays) {
             guard plays > 0 else { return }
-            while voice.talking, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(80)) }
+            while kit.voice.talking, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(80)) }
             try? await Task.sleep(for: .milliseconds(250))
             guard !Task.isCancelled else { return }
             waves += 1
-            voice.play(rounds[index].sound)
+            kit.voice.play(rounds[index].sound)
         }
     }
 
@@ -466,18 +629,18 @@ private struct ListenGame: View {
 
     private func choose(_ name: String) {
         guard !found, !wrong.contains(name) else { return }
-        voice.stopAll()
+        kit.voice.stopAll()
         let right = name == rounds[index].animal
-        voice.tap(right ? .heavy : .light)
+        kit.voice.tap(right ? .heavy : .light)
         withAnimation(.spring(duration: 0.4, bounce: 0.4)) { if right { found = true } else { wrong.insert(name) } }
-        guard right else { line = Line(Game.misheard(rounds[index])); plays += 1; return }
+        guard right else { kit.say(Game.misheard); plays += 1; return }
         let last = index + 1 == rounds.count
-        line = Line(Game.heard(rounds, index, end: end), finishes: last)
+        kit.speak(Line(Game.heard(rounds, index, end: kit.end), finishes: last))
         guard !last else { return }
         Task {
             // Leave the answer up while Pip names it.
             try? await Task.sleep(for: .milliseconds(300))
-            while voice.talking { try? await Task.sleep(for: .milliseconds(80)) }
+            while kit.voice.talking { try? await Task.sleep(for: .milliseconds(80)) }
             try? await Task.sleep(for: .milliseconds(300))
             withAnimation(.spring(duration: 0.5)) { index += 1; found = false; wrong = []; deal() }
             plays += 1
@@ -488,26 +651,33 @@ private struct ListenGame: View {
 // MARK: - Path
 
 private struct PathGame: View {
-    let size: CGSize
-    let traveler, goal: String
-    let bends: Double
+    let kit: Kit
+    let traveler: String
+    let goal: String?
+    let route: Route
     let color: Color
-    let end: String
-    let asked: Bool
-    @Binding var line: Line?
-    @EnvironmentObject private var voice: Voice
     @State private var progress = 0.0
     @State private var held = false
 
+    enum Route { case bends(Double), shape(Game.Shape) }
+    private var hintTo: Double { if case .bends(let n) = route { 0.5 / n } else { 0.2 } }
+
     private func point(_ u: Double) -> CGPoint {
         let margin = 52.0
-        return CGPoint(x: size.width / 2 - cos(.pi * bends * u) * (size.width / 2 - margin),
-                       y: margin + u * (size.height - 2 * margin))
+        switch route {
+        case .bends(let bends):
+            return CGPoint(x: kit.size.width / 2 - cos(.pi * bends * u) * (kit.size.width / 2 - margin),
+                           y: margin + u * (kit.size.height - 2 * margin))
+        case .shape(let shape):
+            let p = shape.point(u), side = min(kit.size.width, kit.size.height) - 2 * margin
+            return CGPoint(x: kit.size.width / 2 + (p.x - 0.5) * side, y: kit.size.height / 2 + (p.y - 0.5) * side)
+        }
     }
     /// Where the traveler stops, so it doesn't cover who it came to see.
     private var beside: CGPoint {
         let end = point(1)
-        return CGPoint(x: end.x + (end.x < size.width / 2 ? 92 : -92), y: end.y)
+        guard goal != nil else { return end }
+        return CGPoint(x: end.x + (end.x < kit.size.width / 2 ? 92 : -92), y: end.y)
     }
     private func trail(to end: Double) -> Path {
         Path { p in
@@ -522,14 +692,14 @@ private struct PathGame: View {
             trail(to: 1).stroke(.white.opacity(0.9), style: StrokeStyle(lineWidth: 54, lineCap: .round, lineJoin: .round))
             trail(to: 1).stroke(Color.ink.opacity(0.35), style: StrokeStyle(lineWidth: 5, lineCap: .round, dash: [1, 17]))
             if progress > 0 { trail(to: progress).stroke(color, style: StrokeStyle(lineWidth: 40, lineCap: .round, lineJoin: .round)) }
-            badge(goal, 104).scaleEffect(progress >= 1 ? 1.15 : 1).position(point(1))
+            if let goal { badge(goal, 104).scaleEffect(progress >= 1 ? 1.15 : 1).position(point(1)) }
             badge(traveler, 88)
                 .scaleEffect(held ? 1.12 : 1)
                 .position(progress < 1 ? point(progress) : beside)
                 .gesture(
                     DragGesture(minimumDistance: 0, coordinateSpace: .named("game"))
                         .onChanged { g in
-                            if !held { voice.tap(.light); withAnimation(.spring(duration: 0.2)) { held = true } }
+                            if !held { kit.voice.tap(.light); withAnimation(.spring(duration: 0.2)) { held = true } }
                             follow(g.location)
                         }
                         .onEnded { _ in withAnimation(.spring(duration: 0.3)) { held = false } }
@@ -537,12 +707,13 @@ private struct PathGame: View {
                 .allowsHitTesting(progress < 1)
                 .accessibilityElement().accessibilityLabel(traveler).accessibilityHint("Moves along the path")
                 .accessibilityAction { advance(to: progress + 0.25) }
-            if asked, progress == 0, !held { HintHand(from: point(0), to: point(0.5 / bends)) }
+            if kit.asked, progress == 0, !held { HintHand(from: point(0), to: point(hintTo)) }
         }
     }
 
     private func badge(_ name: String, _ side: CGFloat) -> some View {
-        Picture(name: name).clipShape(Circle()).overlay(Circle().strokeBorder(.white, lineWidth: 6))
+        Group { if Picture.load(name) != nil, goal != nil { Picture(name: name) } else { Thing(name).padding(side * 0.12).background(Color.cream) } }
+            .clipShape(Circle()).overlay(Circle().strokeBorder(.white, lineWidth: 6))
             .frame(width: side, height: side).contentShape(Circle())
             .shadow(color: .black.opacity(0.3), radius: 5, y: 3)
     }
@@ -557,12 +728,12 @@ private struct PathGame: View {
 
     private func advance(to u: Double) {
         guard progress < 1, u > progress else { return }
-        if Int(u * 12) > Int(progress * 12) { voice.tap(.light) }
+        if Int(u * 12) > Int(progress * 12) { kit.voice.tap(.light) }
         progress = u
         if u > 0.95 {
             withAnimation(.spring(duration: 0.5, bounce: 0.5)) { progress = 1; held = false }
-            voice.tap(.heavy)
-            line = Line(end, finishes: true)
+            kit.voice.tap(.heavy)
+            kit.finish()
         }
     }
 }
