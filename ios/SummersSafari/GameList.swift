@@ -239,7 +239,7 @@ enum GameList {
         box.removePersistentDomain(forName: "check")
         let lines = Set(Library.lessons.flatMap(\.spokenLines)).count
         let every = Set(Library.lessons.flatMap(\.spokenLines) + [Voice.hello]).sorted()
-        // For recording Pip's voice.
+        // ios/voice/make.py reads these.
         try? JSONEncoder().encode(every).write(to: URL.documentsDirectory.appending(path: "lines.json"))
         let silent = every.filter { Voice.pip($0) == nil }
         if !silent.isEmpty { bad.append("\(silent.count) lines have no voice, like: \(silent[0])") }

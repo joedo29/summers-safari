@@ -107,6 +107,8 @@ These are in `ios/Cute/`, cropped and resized the same way. The baby dinosaur dr
 
 The pictures in `ios/Cutouts/` are the photos listed here (and the dinosaur drawing) with the background removed on this Mac. `ios/Art/shoe.webp` is an original drawing. The tunes in the iPhone app's music games are traditional and in the public domain, played as simple notes by the app.
 
+Pip's voice in the iPhone app (`ios/PipVoice/` and `ios/voice/pip.wav`) was made on this Mac with [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) (Apache 2.0) from a written description. It is not a recording or copy of a real child.
+
 ## Animal sounds
 
 All sounds in `public/sounds/` were made mono, evened out to a gentle volume, faded at both ends and converted to MP3. Longer recordings were also trimmed.

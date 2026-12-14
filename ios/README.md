@@ -14,8 +14,8 @@ Tap **Grown-ups** on the home screen. Pip looks for a voice in this order:
 
 1. **Your recording of that line.** Read each line off the screen. Recordings are saved only on that phone, and deleting the app deletes them.
 2. **Your Personal Voice.** The iPhone learns your voice (Settings > Accessibility > Personal Voice), and Pip uses it for every line, including lessons added later. Turn on "Allow Apps to Request to Use" there. Apple doesn't let an app do the learning itself. It needs an iPhone 12 or newer and doesn't work in the simulator.
-3. **A made-for-Pip recording** in `PipVoice/`, if there is one. The folder is empty for now.
-4. **The phone's built-in voice.**
+3. **Pip's own voice.** A cheerful little-kid voice, recorded for every line and kept in `PipVoice/`. After changing or adding lines, run `voice/make.py`; it explains how.
+4. **The phone's built-in voice**, for a line without a recording.
 
 Changing a line's words means recording it again.
 
