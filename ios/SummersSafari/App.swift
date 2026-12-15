@@ -6,7 +6,8 @@ struct SummersSafariApp: App {
         WindowGroup {
             #if DEBUG
             // Open one page directly: launch with -lesson 0 -page 3
-            if let i = UserDefaults.standard.string(forKey: "lesson").flatMap(Int.init) {
+            // -lesson last opens the newest lesson.
+            if let i = UserDefaults.standard.string(forKey: "lesson").flatMap({ $0 == "last" ? Library.lessons.count - 1 : Int($0) }) {
                 let lesson = Library.lessons[i]
                 // Or one game: -lesson 0 -game 5
                 if let g = UserDefaults.standard.string(forKey: "game").flatMap(Int.init) {

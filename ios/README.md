@@ -2,11 +2,11 @@
 
 The native version, in Swift and SwiftUI. It reads its lessons, photos and sounds straight from the web app's folders (`../curriculum`, `../public`), so there is one copy of each.
 
-Fourteen lessons: Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur and Wolf. The Wolf lesson is in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
+Twenty-four lessons: Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep and Mouse. Wolf, Dog, Cat, Horse, Sheep and Owl are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
 
 ## The games
 
-There are 112 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
+There are 192 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
 
 ## Use your own voice
 
@@ -41,9 +41,12 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 
 ## Add a lesson
 
-1. In `SummersSafari/Lessons.swift`, add the lesson's id to `order` and describe it in `extras`: scene, color, tap line, harder picture choices and video.
-2. In `GameList.swift`, give it eight games of different kinds. The kinds are listed in `Games.swift`. Launch with `-check YES` to look for missing pictures and repeats.
-3. Any picture that is not a file in `../public/photos` or `Art` needs a drawing in `Picture.swift`.
+1. Lesson words go in `../curriculum/age-2-3/lessons.json` (shared with the web app) or `more-lessons.json` (this app only).
+2. In `SummersSafari/Lessons.swift`, add the lesson's id to `order` and describe it in `extras`: scene, color, tap line, harder picture choices and video.
+3. In `GameList.swift`, give it eight games of different kinds. The kinds are listed in `Games.swift`.
+4. Any picture that is not a file in `../public/photos` or `Art` needs a drawing in `Picture.swift`. Animals that games move around need a cutout in `Cutouts`.
+5. Run `./test.sh check`. It lists missing pictures and sounds, repeated games, and lines with no recording in Pip's voice, then record those with `voice/make.py`.
+6. Run `./test.sh pictures 24 24` (the new lesson's number, counting from 0) and look at the screenshots in `build/pictures`.
 
 Use only videos from a show's official channel that allow embedding.
 
@@ -51,7 +54,16 @@ Use only videos from a show's official channel that allow embedding.
 
 Debug builds can open any page directly with the launch arguments `-lesson 0 -page 3`, or one game with `-lesson 0 -game 5`.
 
-`PlayTests` plays one game of every kind to the end with real taps and drags, and goes through one whole lesson. The positions are measured for an iPhone 17e simulator. In Xcode, choose that simulator and press Command-U. It takes about 15 minutes.
+`test.sh` runs the checks from Terminal, fastest first:
+
+| Command | What it does | Time |
+|---|---|---|
+| `./test.sh check` | Every lesson's pictures, sounds, Pip's voice, games and shuffling | Under a minute |
+| `./test.sh pictures 14 23` | A screenshot of every game in lessons 14 to 23, on four simulators at once | About 6 minutes for 10 lessons |
+| `./test.sh games` | `PlayTests`: plays one game of every kind with real taps and drags, a whole lesson and the newest lesson, on six simulators at once | About 7 minutes |
+| `./test.sh games Tapping/testHatch` | One group (`Drawing`, `Dragging`, `Tapping`, `Choosing`, `WholeLesson`, `NewestLesson`) or one game | A minute or more |
+
+New lessons only add words and pictures, so `check`, `pictures` for the new lessons and `games NewestLesson` are enough. Run all of `games` after changing how a kind of game works. The test positions are measured for an iPhone 17e simulator. In Xcode, Command-U runs the same tests one at a time, which takes about 15 minutes.
 
 ## Before the App Store
 

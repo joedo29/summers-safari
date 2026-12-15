@@ -74,6 +74,21 @@ All photos in `public/photos/` were cropped to a square, resized to 560 px and c
 | `wolf-howling.webp` | Howlsnow.jpg | Retron | Public domain | <https://commons.wikimedia.org/wiki/File:Howlsnow.jpg> |
 | `wolf-pack.webp` | Gray wolf (6545954753).jpg | U.S. Fish and Wildlife Service | Public domain | <https://commons.wikimedia.org/wiki/File:Gray_wolf_(6545954753).jpg> |
 | `wolf-running.webp` | Mexican Wolf 2 yfb-edit 1.jpg | Jim Clark, U.S. Fish and Wildlife Service | Public domain | <https://commons.wikimedia.org/wiki/File:Mexican_Wolf_2_yfb-edit_1.jpg> |
+| `dog.webp` | White dog sitting grass | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6025641/photo-image-public-domain-golden-nature> |
+| `dog-running.webp` | Free manchester terrier puppy running | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5908456/image-background-public-domain-green> |
+| `dog-ball.webp` | I Can Haz All Ur Toys | cogdogblog | CC0 1.0 | <https://www.flickr.com/photos/37996646802@N01/3008971388> |
+| `cat.webp` | Project 365 #51: 200210 What's New Pussycat | comedy_nose | Public Domain Mark 1.0 | <https://www.flickr.com/photos/23408922@N07/4373721728> |
+| `cat-playing.webp` | Gray kitten playing with lure toy 9 | D Coetzee | CC0 1.0 | <https://www.flickr.com/photos/29507259@N02/3565603205> |
+| `cat-sleeping.webp` | June 8: Calico Kitten | allisonmeier | Public Domain Mark 1.0 | <https://www.flickr.com/photos/7527891@N04/540833164> |
+| `horse.webp` | Foal | swallowedtail | CC0 1.0 | <https://www.flickr.com/photos/126064386@N03/18404860041> |
+| `horse-running.webp` | Free horse running water image | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5921953/photo-image-public-domain-nature-black> |
+| `horse-eating.webp` | Busy Foal | jeannetteyvonne | Public Domain Mark 1.0 | <https://www.flickr.com/photos/34149402@N02/5614213579> |
+| `sheep.webp` | Silverdale Residents-3/3 | Ian Livesey | Public Domain Mark 1.0 | <https://www.flickr.com/photos/29488979@N06/40989529261> |
+| `sheep-lambs.webp` | Over the garden wall | Ian Livesey | Public Domain Mark 1.0 | <https://www.flickr.com/photos/29488979@N06/49669784573> |
+| `sheep-flock.webp` | Quads | Wildlife Terry | CC0 1.0 | <https://www.flickr.com/photos/44510888@N05/42152294332> |
+| `owl.webp` | A close-up of a juvenile barn owl with a heart-shaped face and round eyes in a woodland setting. | Nilesh Shiragave | CC0 1.0 | <https://wordpress.org/photos/photo/898695ca58/> |
+| `owl-flying.webp` | Barn owl flying close up | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6040960/photo-image-public-domain-nature-bird> |
+| `owl-eyes.webp` | Free owl face image | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5903549/photo-image-face-light-public-domain> |
 
 `same-gorillas.webp` and `gorilla-and-parrot.webp` are made from `gorilla.webp` and `parrot.webp`.
 
@@ -105,7 +120,7 @@ These are in `ios/Cute/`, cropped and resized the same way. The baby dinosaur dr
 | `wolf-howling.webp` | Mexican wolf pup | USFWS Headquarters | Public Domain Mark 1.0 | <https://www.flickr.com/photos/50838842@N06/6411046205> |
 | `wolf-pack.webp` | 3 pups on hill 5 weeks MC 2 | LandBetweentheLakesKYTN | Public Domain Mark 1.0 | <https://www.flickr.com/photos/82242140@N05/52151607588> |
 
-The pictures in `ios/Cutouts/` are the photos listed here (and the dinosaur drawing) with the background removed on this Mac. `ios/Art/shoe.webp` is an original drawing. The tunes in the iPhone app's music games are traditional and in the public domain, played as simple notes by the app.
+The pictures in `ios/Cutouts/` are the photos listed here (and the dinosaur drawing) with the background removed on this Mac. The garden behind some iPhone lessons is drawn by the app. `ios/Art/shoe.webp` is an original drawing. The tunes in the iPhone app's music games are traditional and in the public domain, played as simple notes by the app.
 
 Pip's voice in the iPhone app (`ios/PipVoice/` and `ios/voice/pip.wav`) was made on this Mac with [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) (Apache 2.0) from a written description. It is not a recording or copy of a real child.
 
@@ -126,6 +141,11 @@ All sounds in `public/sounds/` were made mono, evened out to a gentle volume, fa
 | `chicken-cluck.mp3` | Chicken clucking 3 | MBPL | CC0 1.0 | <https://freesound.org/people/MBPL/sounds/668803> |
 | `mouse-squeak.mp3` | Mice Sqeak.wav | adamamazing | CC0 1.0 | <https://freesound.org/people/adamamazing/sounds/557703> |
 | `wolf-howl.mp3` | Wolf howls.ogg | U.S. Fish and Wildlife Service | Public domain | <https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg> |
+| `dog-bark.mp3` | Dog Bark 4.wav | esperri | CC0 1.0 | <https://freesound.org/people/esperri/sounds/118964> |
+| `cat-meow.mp3` | Cat meow | philsapphire | CC0 1.0 | <https://freesound.org/people/philsapphire/sounds/256452> |
+| `horse-neigh.mp3` | G38-15-Perfect Horse Whinny.wav | craigsmith | CC0 1.0 | <https://freesound.org/people/craigsmith/sounds/437110> |
+| `sheep-baa.mp3` | Sheep Baa | emilyws | CC0 1.0 | <https://freesound.org/people/emilyws/sounds/414541> |
+| `owl-hoot.mp3` | owl hoot | gadzooks | CC0 1.0 | <https://freesound.org/people/gadzooks/sounds/326350> |
 
 ## Original work
 

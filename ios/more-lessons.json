@@ -41,5 +41,236 @@
       "instructions": "Crawl around the room together as a wolf pack. Stop, look up at the moon, and howl softly to each other.",
       "say": "\"Awoo! Where is my little wolf? Can you howl back?\""
     }
+  },
+  {
+    "id": "a23-d142",
+    "animal": "Dog",
+    "reviewPrompt": {
+      "prompt": "Can you find the puppy?",
+      "choices": [{ "media": "dog", "correct": true }, { "media": "sheep", "correct": false }],
+      "answer": "There's the puppy!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Woof, woof! Pip hears someone playing in the garden. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a puppy! A baby dog is called a puppy.", "The dog says woof!", "Puppies love to run and play ball."],
+        "media": ["dog", "dog-running", "dog-ball"],
+        "parentPrompt": "Say: \"Let's be puppies!\" Crawl around and wag your tails together.",
+        "soundEffect": "dog-bark"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the puppy?",
+            "choices": [{ "media": "dog", "correct": true }, { "media": "cow", "correct": false }],
+            "correctFeedback": "You found the puppy!",
+            "gentleFeedback": "That's the cow. Here's the puppy!"
+          },
+          {
+            "prompt": "Which puppy has a ball?",
+            "choices": [{ "media": "dog-ball", "correct": true }, { "media": "sheep", "correct": false }],
+            "correctFeedback": "Fetch, puppy, fetch!",
+            "gentleFeedback": "That's the sheep. Here's the puppy!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What does a puppy need?\" Talk about food, water, walks and lots of love."
+      },
+      { "type": "celebrate", "narration": ["You met the puppy!"] }
+    ],
+    "parentActivity": {
+      "title": "Fetch!",
+      "instructions": "Roll a soft ball across the floor and let your little puppy fetch it. Then swap, and you be the puppy.",
+      "say": "\"Woof! Good puppy! Can you bring the ball back?\""
+    }
+  },
+  {
+    "id": "a23-d143",
+    "animal": "Cat",
+    "reviewPrompt": {
+      "prompt": "Can you find the kitten?",
+      "choices": [{ "media": "cat", "correct": true }, { "media": "pig", "correct": false }],
+      "answer": "There's the kitten!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Meow! Someone small is playing in the garden."], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's a kitten! A baby cat is called a kitten.",
+          "The cat says meow!",
+          "Kittens love to play, and then they take a nap."
+        ],
+        "media": ["cat", "cat-playing", "cat-sleeping"],
+        "parentPrompt": "Say: \"Let's be soft kittens!\" Curl up together and purr.",
+        "soundEffect": "cat-meow"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the kitten?",
+            "choices": [{ "media": "cat", "correct": true }, { "media": "duck", "correct": false }],
+            "correctFeedback": "You found the kitten!",
+            "gentleFeedback": "That's the duck. Here's the kitten!"
+          },
+          {
+            "prompt": "Which kitten is sleeping?",
+            "choices": [{ "media": "cat-sleeping", "correct": true }, { "media": "pig", "correct": false }],
+            "correctFeedback": "Shh, the kitten is sleeping.",
+            "gentleFeedback": "That's the pig. Here's the kitten!"
+          }
+        ],
+        "parentPrompt": "Ask: \"How do we touch a kitten?\" Show a slow, gentle pat together."
+      },
+      { "type": "celebrate", "narration": ["You met the kitten!"] }
+    ],
+    "parentActivity": {
+      "title": "Kitten nap",
+      "instructions": "Pretend to be kittens. Stretch, lick your paws, curl up for a nap, then wake up and meow.",
+      "say": "\"Shh, the kitten is sleeping. Wake up, little kitten!\""
+    }
+  },
+  {
+    "id": "a23-d144",
+    "animal": "Horse",
+    "reviewPrompt": {
+      "prompt": "Can you find the foal?",
+      "choices": [{ "media": "horse", "correct": true }, { "media": "cow", "correct": false }],
+      "answer": "There's the foal!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Clip, clop! Pip is at the farm. Who is in the field?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's a foal! A baby horse is called a foal.",
+          "The horse says neigh!",
+          "Horses can run so fast. Clip, clop, clip, clop!"
+        ],
+        "media": ["horse", "horse-eating", "horse-running"],
+        "parentPrompt": "Say: \"Giddy up!\" Gallop around the room together.",
+        "soundEffect": "horse-neigh"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the foal?",
+            "choices": [{ "media": "horse", "correct": true }, { "media": "lion", "correct": false }],
+            "correctFeedback": "You found the foal!",
+            "gentleFeedback": "That's the lion. Here's the foal!"
+          },
+          {
+            "prompt": "Which horse is running?",
+            "choices": [{ "media": "horse-running", "correct": true }, { "media": "cow", "correct": false }],
+            "correctFeedback": "Run, horse, run!",
+            "gentleFeedback": "That's the cow. Here's the horse!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Where does a horse live?\" Talk about farms, fields and barns."
+      },
+      { "type": "celebrate", "narration": ["You met the foal!"] }
+    ],
+    "parentActivity": {
+      "title": "Horsey ride",
+      "instructions": "Let your child ride on your knee like a horse. Walk slowly, then trot, then stop with a big \"Whoa!\"",
+      "say": "\"Clip, clop! Hold on tight! Whoa, horsey!\""
+    }
+  },
+  {
+    "id": "a23-d145",
+    "animal": "Sheep",
+    "reviewPrompt": {
+      "prompt": "Can you find the lamb?",
+      "choices": [{ "media": "sheep", "correct": true }, { "media": "horse", "correct": false }],
+      "answer": "There's the lamb!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Baa! Pip is at the farm. Who has a soft, fluffy coat?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's a lamb! A baby sheep is called a lamb.",
+          "The sheep says baa!",
+          "Sheep have soft, fluffy wool. It keeps them warm."
+        ],
+        "media": ["sheep", "sheep-flock", "sheep-lambs"],
+        "parentPrompt": "Say: \"Baa, baa!\" Take turns being the mommy sheep and the lamb.",
+        "soundEffect": "sheep-baa"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the lamb?",
+            "choices": [{ "media": "sheep", "correct": true }, { "media": "dog", "correct": false }],
+            "correctFeedback": "You found the lamb!",
+            "gentleFeedback": "That's the dog. Here's the lamb!"
+          },
+          {
+            "prompt": "Where is the mommy sheep?",
+            "choices": [{ "media": "sheep-lambs", "correct": true }, { "media": "horse", "correct": false }],
+            "correctFeedback": "There's the mommy sheep!",
+            "gentleFeedback": "That's the horse. Here's the sheep!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What is soft like a lamb?\" Find something fluffy together."
+      },
+      { "type": "celebrate", "narration": ["You met the lamb!"] }
+    ],
+    "parentActivity": {
+      "title": "Fluffy lamb",
+      "instructions": "Find cotton balls or a soft blanket. Feel how fluffy it is, like a lamb's wool. Then baa softly to each other.",
+      "say": "\"So soft and fluffy! Baa, baa, little lamb!\""
+    }
+  },
+  {
+    "id": "a23-d146",
+    "animal": "Owl",
+    "reviewPrompt": {
+      "prompt": "Can you find the owl?",
+      "choices": [{ "media": "owl", "correct": true }, { "media": "parrot", "correct": false }],
+      "answer": "There's the owl!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Hoo, hoo! It's night time in the forest. Someone is awake!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's an owl! A baby owl is called an owlet.",
+          "The owl says hoo, hoo!",
+          "Owls have big, round eyes. They can see in the dark."
+        ],
+        "media": ["owl", "owl-flying", "owl-eyes"],
+        "parentPrompt": "Say: \"Hoo, hoo!\" Make big round owl eyes with your fingers.",
+        "soundEffect": "owl-hoot"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the owl?",
+            "choices": [{ "media": "owl", "correct": true }, { "media": "penguin", "correct": false }],
+            "correctFeedback": "You found the owl!",
+            "gentleFeedback": "That's the penguin. Here's the owl!"
+          },
+          {
+            "prompt": "Which owl is flying?",
+            "choices": [{ "media": "owl-flying", "correct": true }, { "media": "parrot", "correct": false }],
+            "correctFeedback": "Fly, owl, fly!",
+            "gentleFeedback": "That's the parrot. Here's the owl!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Who is awake at night?\" Name the moon, the stars and the owl."
+      },
+      { "type": "celebrate", "narration": ["You met the owl!"] }
+    ],
+    "parentActivity": {
+      "title": "Owl eyes",
+      "instructions": "Turn the lights down low. Make owl eyes with your hands, look around the room, and hoot at everything you see.",
+      "say": "\"Hoo, hoo! What can my little owl see?\""
+    }
   }
 ]

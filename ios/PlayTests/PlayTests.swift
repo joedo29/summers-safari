@@ -2,10 +2,10 @@ import XCTest
 
 /// Opens one game of each kind, plays it to the end with real taps and drags,
 /// and checks that Pip says the last line. Run on an iPhone 17e simulator.
-final class PlayTests: XCTestCase {
-    private var app: XCUIApplication!
+class Play: XCTestCase {
+    var app: XCUIApplication!
 
-    private func open(_ lesson: Int, _ game: Int) {
+    func open(_ lesson: Int, _ game: Int) {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-lesson", "\(lesson)", "-game", "\(game)"]
@@ -13,26 +13,37 @@ final class PlayTests: XCTestCase {
         sleep(8) // Pip asks first.
     }
     /// The game area, from 0 to 1 each way.
-    private let box = CGRect(x: 20, y: 242, width: 350, height: 468)
-    private func at(_ x: Double, _ y: Double) -> XCUICoordinate {
+    let box = CGRect(x: 20, y: 242, width: 350, height: 468)
+    func at(_ x: Double, _ y: Double) -> XCUICoordinate {
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: box.minX + x * box.width, dy: box.minY + y * box.height))
     }
-    private func points(_ x: Double, _ y: Double) -> XCUICoordinate { at(x / box.width, y / box.height) }
-    private func drag(_ a: XCUICoordinate, _ b: XCUICoordinate) { a.press(forDuration: 0.05, thenDragTo: b, withVelocity: 500, thenHoldForDuration: 0.05) }
-    private func said(_ text: String) -> Bool { app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.exists }
-    private func expect(_ text: String, within: TimeInterval = 6) {
+    func points(_ x: Double, _ y: Double) -> XCUICoordinate { at(x / box.width, y / box.height) }
+    func drag(_ a: XCUICoordinate, _ b: XCUICoordinate) { a.press(forDuration: 0.05, thenDragTo: b, withVelocity: 500, thenHoldForDuration: 0.05) }
+    func said(_ text: String) -> Bool { app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.exists }
+    func expect(_ text: String, within: TimeInterval = 6) {
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: within), "never heard: \(text)")
     }
-    private func all(_ label: String) -> [XCUIElement] { app.buttons.matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex }
+    func all(_ label: String) -> [XCUIElement] { app.buttons.matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex }
     /// Where it is right now; things that float or pop up may be gone a moment later.
-    private func middle(_ e: XCUIElement) -> XCUICoordinate { spot(e.frame) }
-    private func spot(_ f: CGRect) -> XCUICoordinate {
+    func middle(_ e: XCUIElement) -> XCUICoordinate { spot(e.frame) }
+    func spot(_ f: CGRect) -> XCUICoordinate {
         let safe = f.midX.isFinite && f.midY.isFinite ? CGVector(dx: f.midX, dy: f.midY) : CGVector(dx: 195, dy: 235)
         return app.coordinate(withNormalizedOffset: .zero).withOffset(safe)
     }
-    private func follow(_ n: Int, _ p: (Double) -> CGPoint) {
+    func follow(_ n: Int, _ p: (Double) -> CGPoint) {
         for i in 0..<n { let a = p(Double(i) / Double(n)), b = p(Double(i + 1) / Double(n)); drag(points(a.x, a.y), points(b.x, b.y)) }
     }
+    func join(_ things: [(String, String)], shadows: Bool) {
+        for (a, b) in things {
+            let found = { (n: String) in self.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", n)).allElementsBoundByIndex.filter { $0.frame.width > 40 } }
+            let from = found(a).max { $0.frame.midX < $1.frame.midX }!, to = found(b).min { $0.frame.midX < $1.frame.midX }!
+            drag(middle(from), middle(to)); sleep(1)
+        }
+    }
+    func dots(_ p: [(Double, Double)]) { for d in p { points(175 + (d.0 - 0.5) * 274, 234 + (d.1 - 0.5) * 274).tap(); usleep(400_000) } }
+}
+
+final class Drawing: Play {
 
     func testPath() {
         open(0, 0)
@@ -49,6 +60,35 @@ final class PlayTests: XCTestCase {
         follow(30) { u in let k = (1 - 0.96 * u).squareRoot(), a = (k * 720 - 90) * .pi / 180; return CGPoint(x: 175 + cos(a) * 123 * k, y: 234 + sin(a) * 123 * k) }
         expect("All curled up")
     }
+    func testDots() {
+        open(8, 7)
+        dots([(1, 0.08)]); expect("Find number one")
+        dots([(0, 0.5), (0.34, 0.12), (0.66, 0.34), (1, 0.08), (1, 0.92), (0.66, 0.66), (0.34, 0.88)]); expect("It's a fish")
+    }
+    func testPaint() {
+        open(7, 6)
+        for i in 0..<14 { if i == 5 { app.buttons["Color 5"].tap() }; let y = 60 + Double(i % 7) * 40; drag(points(40, y), points(310, y + 10)) }
+        expect("never saw a cow like that")
+    }
+    func testWipe() {
+        open(3, 1)
+        for y in stride(from: 0.2, through: 0.8, by: 0.15) { drag(at(0.06, y), at(0.94, y)) }
+        expect("chilly penguin")
+    }
+    func testLight() {
+        open(8, 3)
+        let p = [(0.24, 0.18), (0.76, 0.3), (0.26, 0.8), (0.74, 0.78)]
+        for i in 0..<4 { drag(at(0.5, 0.5), at(p[i].0, p[i].1)); sleep(1) }
+        expect("Hello down there")
+    }
+    func testGather() {
+        open(7, 1)
+        for p in [(0.5, 0.4), (0.2, 0.12), (0.82, 0.2), (0.84, 0.74), (0.16, 0.66)] { drag(at(0.5, 0.95), at(p.0, p.1)); usleep(300_000) }
+        expect("ate all the grass")
+    }
+}
+
+final class Dragging: Play {
     func testFeed() {
         open(6, 1)
         drag(points(70, 406), points(175, 160)); sleep(1)
@@ -68,11 +108,31 @@ final class PlayTests: XCTestCase {
         for x in [0.8, 0.2, 0.8, 0.8] { at(x, 0.8).tap(); sleep(1) }
         expect("You sorted them all")
     }
-    func testListen() {
-        open(4, 2)
-        for n in ["frog", "duck", "mouse"] { let b = app.buttons[n].firstMatch; XCTAssertTrue(b.waitForExistence(timeout: 8)); b.tap(); sleep(6) }
-        expect("Your ears are working")
+    func testShadow() { open(2, 5); join([("elephant", "elephant"), ("duck", "duck"), ("lion", "lion")], shadows: true); expect("Every shadow has a friend") }
+    func testMatch() { open(10, 3); join([("parrot", "🌳"), ("fish", "🌊"), ("rabbit", "🕳️")], shadows: false); expect("Everyone is home") }
+    func testOrder() {
+        open(5, 4)
+        let big = 161.0, gap = (350 - big * 2.1) / 4, sizes = [0.42, 0.68, 1.0]
+        for (i, n) in ["Small", "Medium", "Big"].enumerated() {
+            let e = app.descendants(matching: .any)[n].firstMatch
+            let x = sizes.prefix(i).reduce(0, +) * big + gap * Double(i + 1) + sizes[i] * big / 2
+            drag(middle(e), points(x, 468 * 0.47 - sizes[i] * big / 2)); sleep(1)
+        }
+        expect("all in a row")
     }
+    func testPull() {
+        open(6, 2)
+        drag(at(0.18, 0.6), at(0.18, 0.25)); sleep(1); drag(at(0.5, 0.6), at(0.5, 0.25)); sleep(1); at(0.82, 0.6).tap()
+        expect("Three potatoes for dinner")
+    }
+    func testSticker() {
+        open(5, 3)
+        for i in 0..<5 { let x = 350 * (Double(i) + 0.5) / 5; i % 2 == 0 ? drag(points(x, 406), points(60 + 55 * Double(i), 120)) : points(x, 406).tap(); usleep(500_000) }
+        expect("What a fancy turtle")
+    }
+}
+
+final class Tapping: Play {
     func testPop() {
         open(1, 0)
         for _ in 0..<60 where !said("Pop, pop, pop") {
@@ -96,41 +156,18 @@ final class PlayTests: XCTestCase {
         func spot(_ i: Int) -> XCUICoordinate { let s = 148.0; return points(175 + (i % 2 == 0 ? -1 : 1) * (s / 2 + 6), 234 + Double(i / 2 - 1) * (s + 12)) }
         // Learn the cards two at a time, then match them.
         for k in stride(from: 0, to: 6, by: 2) {
-            for i in [k, k + 1] { spot(i).tap(); usleep(200_000); for n in ["pig", "cow", "chicken"] where all(n).contains(where: { $0.frame.contains(spot(i).screenPoint) }) { names[i] = n } }
+            for i in [k, k + 1] {
+                spot(i).tap()
+                // Wait for the card to turn over; a busy Mac can be slow.
+                for _ in 0..<12 where names[i] == nil {
+                    usleep(150_000)
+                    for n in ["pig", "cow", "chicken"] where all(n).contains(where: { $0.frame.contains(spot(i).screenPoint) }) { names[i] = n }
+                }
+            }
             sleep(2)
         }
         for n in ["pig", "cow", "chicken"] { for i in 0..<6 where names[i] == n { spot(i).tap() }; sleep(1) }
         expect("You found the whole farm")
-    }
-    private func join(_ things: [(String, String)], shadows: Bool) {
-        for (a, b) in things {
-            let found = { (n: String) in self.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", n)).allElementsBoundByIndex.filter { $0.frame.width > 40 } }
-            let from = found(a).max { $0.frame.midX < $1.frame.midX }!, to = found(b).min { $0.frame.midX < $1.frame.midX }!
-            drag(middle(from), middle(to)); sleep(1)
-        }
-    }
-    func testShadow() { open(2, 5); join([("elephant", "elephant"), ("duck", "duck"), ("lion", "lion")], shadows: true); expect("Every shadow has a friend") }
-    func testMatch() { open(10, 3); join([("parrot", "🌳"), ("fish", "🌊"), ("rabbit", "🕳️")], shadows: false); expect("Everyone is home") }
-    func testWipe() {
-        open(3, 1)
-        for y in stride(from: 0.2, through: 0.8, by: 0.15) { drag(at(0.06, y), at(0.94, y)) }
-        expect("chilly penguin")
-    }
-    private func dots(_ p: [(Double, Double)]) { for d in p { points(175 + (d.0 - 0.5) * 274, 234 + (d.1 - 0.5) * 274).tap(); usleep(400_000) } }
-    func testDots() {
-        open(8, 7)
-        dots([(1, 0.08)]); expect("Find number one")
-        dots([(0, 0.5), (0.34, 0.12), (0.66, 0.34), (1, 0.08), (1, 0.92), (0.66, 0.66), (0.34, 0.88)]); expect("It's a fish")
-    }
-    func testOrder() {
-        open(5, 4)
-        let big = 161.0, gap = (350 - big * 2.1) / 4, sizes = [0.42, 0.68, 1.0]
-        for (i, n) in ["Small", "Medium", "Big"].enumerated() {
-            let e = app.descendants(matching: .any)[n].firstMatch
-            let x = sizes.prefix(i).reduce(0, +) * big + gap * Double(i + 1) + sizes[i] * big / 2
-            drag(middle(e), points(x, 468 * 0.47 - sizes[i] * big / 2)); sleep(1)
-        }
-        expect("all in a row")
     }
     func testCount() {
         open(1, 3)
@@ -148,6 +185,29 @@ final class PlayTests: XCTestCase {
         }
         expect("full tummy")
     }
+    func testPeek() {
+        open(0, 3)
+        for _ in 0..<60 where !said("every time") {
+            let e = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'lion'")).firstMatch
+            if e.exists { middle(e).tap() }
+        }
+        expect("every time")
+    }
+    func testHatch() { open(1, 2); for _ in 0..<6 { at(0.5, 0.5).tap(); usleep(300_000) }; expect("Hello, duckling") }
+    func testHop() { open(4, 0); for i in 1...5 { app.buttons["Step \(i)"].tap(); usleep(700_000) }; expect("across the pond") }
+    func testMusic() {
+        open(4, 6)
+        for _ in 0..<13 { app.buttons["Lit drum"].firstMatch.tap(); usleep(300_000) }
+        expect("good frog band")
+    }
+}
+
+final class Choosing: Play {
+    func testListen() {
+        open(4, 2)
+        for n in ["frog", "duck", "mouse"] { let b = app.buttons[n].firstMatch; XCTAssertTrue(b.waitForExistence(timeout: 8)); b.tap(); sleep(6) }
+        expect("Your ears are working")
+    }
     func testOdd() {
         open(6, 6)
         for n in ["chicken", "🌽", "pig"] { app.buttons[n].firstMatch.tap(); sleep(5) }
@@ -157,40 +217,6 @@ final class PlayTests: XCTestCase {
         open(11, 0)
         for n in ["🔴", "🔵", "🔵"] { app.buttons[n].firstMatch.tap(); sleep(5) }
         expect("Just like parrot feathers")
-    }
-    func testMusic() {
-        open(4, 6)
-        for _ in 0..<13 { app.buttons["Lit drum"].firstMatch.tap(); usleep(300_000) }
-        expect("good frog band")
-    }
-    func testSticker() {
-        open(5, 3)
-        for i in 0..<5 { let x = 350 * (Double(i) + 0.5) / 5; i % 2 == 0 ? drag(points(x, 406), points(60 + 55 * Double(i), 120)) : points(x, 406).tap(); usleep(500_000) }
-        expect("What a fancy turtle")
-    }
-    func testHop() { open(4, 0); for i in 1...5 { app.buttons["Step \(i)"].tap(); usleep(700_000) }; expect("across the pond") }
-    func testLight() {
-        open(8, 3)
-        let p = [(0.24, 0.18), (0.76, 0.3), (0.26, 0.8), (0.74, 0.78)]
-        for i in 0..<4 { drag(at(0.5, 0.5), at(p[i].0, p[i].1)); sleep(1) }
-        expect("Hello down there")
-    }
-    func testHatch() { open(1, 2); for _ in 0..<6 { at(0.5, 0.5).tap(); usleep(300_000) }; expect("Hello, duckling") }
-    func testGather() {
-        open(7, 1)
-        for p in [(0.5, 0.4), (0.2, 0.12), (0.82, 0.2), (0.84, 0.74), (0.16, 0.66)] { drag(at(0.5, 0.95), at(p.0, p.1)); usleep(300_000) }
-        expect("ate all the grass")
-    }
-    func testPull() {
-        open(6, 2)
-        drag(at(0.18, 0.6), at(0.18, 0.25)); sleep(1); drag(at(0.5, 0.6), at(0.5, 0.25)); sleep(1); at(0.82, 0.6).tap()
-        expect("Three potatoes for dinner")
-    }
-    func testDoors() {
-        open(7, 3)
-        app.buttons["Door 1"].tap(); expect("Find number two")
-        for n in [2, 4, 1] { app.buttons["Door \(n)"].tap(); sleep(1) }
-        expect("Good night, barn")
     }
     func testMix() {
         open(4, 5)
@@ -211,24 +237,22 @@ final class PlayTests: XCTestCase {
         for b in all("cow").map({ middle($0) }) { b.tap(); usleep(400_000) }
         expect("All the cows are here")
     }
-    func testPaint() {
-        open(7, 6)
-        for i in 0..<14 { if i == 5 { app.buttons["Color 5"].tap() }; let y = 60 + Double(i % 7) * 40; drag(points(40, y), points(310, y + 10)) }
-        expect("never saw a cow like that")
+    func testDoors() {
+        open(7, 3)
+        app.buttons["Door 1"].tap(); expect("Find number two")
+        for n in [2, 4, 1] { app.buttons["Door \(n)"].tap(); sleep(1) }
+        expect("Good night, barn")
     }
-    func testPeek() {
-        open(0, 3)
-        for _ in 0..<60 where !said("every time") {
-            let e = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'lion'")).firstMatch
-            if e.exists { middle(e).tap() }
-        }
-        expect("every time")
-    }
+}
+
+class WholeLesson: Play {
 
     /// A whole lesson, start to finish, using only the arrow.
-    func testWholeLesson() {
+    func testWholeLesson() { playLesson("9") }
+
+    func playLesson(_ number: String) {
         continueAfterFailure = false
-        app = XCUIApplication(); app.launchArguments = ["-lesson", "9"]; app.launch()
+        app = XCUIApplication(); app.launchArguments = ["-lesson", number]; app.launch()
         // Questions wait for an answer; everywhere else the arrow comes by itself in under a minute.
         for _ in 0..<20 {
             let button = app.buttons.matching(NSPredicate(format: "label IN {'Next', 'Finish'}")).firstMatch
@@ -245,4 +269,9 @@ final class PlayTests: XCTestCase {
         }
         XCTFail("never reached the end")
     }
+}
+
+/// The newest lesson, start to finish, so new lessons get a whole run too.
+final class NewestLesson: WholeLesson {
+    override func testWholeLesson() { playLesson("last") }
 }

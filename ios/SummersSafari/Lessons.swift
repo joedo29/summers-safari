@@ -62,7 +62,8 @@ struct LessonExtras {
 enum Library {
     /// To add a lesson: add its id here and describe its scene below.
     /// Its games go in GameList.swift.
-    static let order = ["a23-d001", "a23-d004", "a23-d008", "a23-d015", "a23-d022", "a23-d025", "a23-d029", "a23-d032", "a23-d036", "a23-d039", "a23-d043", "a23-d046", "a23-d050", "a23-d141"]
+    static let order = ["a23-d001", "a23-d004", "a23-d008", "a23-d015", "a23-d022", "a23-d025", "a23-d029", "a23-d032", "a23-d036", "a23-d039", "a23-d043", "a23-d046", "a23-d050", "a23-d141",
+                              "a23-d142", "a23-d011", "a23-d144", "a23-d018", "a23-d143", "a23-d053", "a23-d146", "a23-d057", "a23-d145", "a23-d060"]
     static let extras: [String: LessonExtras] = [
         "a23-d001": LessonExtras(
             scene: .savanna, color: Color(hex: 0xF29A2E), playLine: "Tap the lion! Make the lion roar!",
@@ -120,6 +121,46 @@ enum Library {
             scene: .forest, color: Color(hex: 0x5B5FB0), playLine: "Tap the wolf! Make the wolf howl!",
             video: Video(youtubeID: "7gRO3rq2tBU", title: "One Big Family Song", from: "Sesame Street"),
             distractors: ["lion", "rabbit"]),
+        "a23-d142": LessonExtras(
+            scene: .garden, color: Color(hex: 0xD98E2B), playLine: "Tap the puppy! Make the puppy bark!",
+            video: Video(youtubeID: "7dPm5dLEwwQ", title: "Has Anybody Seen My Dog?", from: "Sesame Street"),
+            distractors: ["cat", "rabbit"]),
+        "a23-d011": LessonExtras(
+            scene: .garden, color: Color(hex: 0xD6453D), playLine: "Tap the ladybug! Make the ladybug fly!",
+            video: Video(youtubeID: "vX9J7WcYtxI", title: "Ladybugs' Picnic", from: "Sesame Street"),
+            distractors: ["frog", "mouse"]),
+        "a23-d144": LessonExtras(
+            scene: .farm, color: Color(hex: 0x9B6B3F), playLine: "Tap the foal! Make the foal neigh!",
+            video: Video(youtubeID: "1wWq48CC9zk", title: "Dance Like a Horse!", from: "Sesame Street"),
+            distractors: ["cow", "dog"]),
+        "a23-d018": LessonExtras(
+            scene: .ocean, color: Color(hex: 0xF28C28), playLine: "Tap the fish! Make the fish swim!",
+            video: Video(youtubeID: "vDG1rg6qCj4", title: "Seven Fish Song with Elmo", from: "Sesame Street"),
+            distractors: ["shark", "turtle-swimming"]),
+        "a23-d143": LessonExtras(
+            scene: .garden, color: Color(hex: 0x8E6FC9), playLine: "Tap the kitten! Make the kitten meow!",
+            video: Video(youtubeID: "ciF2urs5C9g", title: "Cuatro Gatos (Four Cats)", from: "Sesame Street"),
+            distractors: ["dog", "mouse"]),
+        "a23-d053": LessonExtras(
+            scene: .farm, color: Color(hex: 0xE0A030), playLine: "Tap the chicken! Make the chicken cluck!",
+            video: Video(youtubeID: "7o53S5JROfg", title: "Go Chickens", from: "Sesame Street"),
+            distractors: ["duck", "parrot"]),
+        "a23-d146": LessonExtras(
+            scene: .forest, color: Color(hex: 0x6A5BB0), playLine: "Tap the owl! Make the owl hoot!",
+            video: Video(youtubeID: "TpGtSjvDiM0", title: "Good Night, Wake Up with Hoots the Owl", from: "Sesame Street"),
+            distractors: ["parrot", "chicken"]),
+        "a23-d057": LessonExtras(
+            scene: .garden, color: Color(hex: 0xC9824F), playLine: "Tap the bunny! Make the bunny hop!",
+            video: Video(youtubeID: "2lF-NUm1wAc", title: "Cookie Bunny Is Coming to Town", from: "Sesame Street"),
+            distractors: ["mouse", "cat"]),
+        "a23-d145": LessonExtras(
+            scene: .farm, color: Color(hex: 0x6FAF4A), playLine: "Tap the lamb! Make the lamb baa!",
+            video: Video(youtubeID: "xONikEykMaU", title: "Ernie Counts Sheep", from: "Sesame Street"),
+            distractors: ["dog", "cow"]),
+        "a23-d060": LessonExtras(
+            scene: .forest, color: Color(hex: 0x8B7A6A), playLine: "Tap the mouse! Make the mouse squeak!",
+            video: Video(youtubeID: "2Ak-rGivF78", title: "The Farmer in the Dell", from: "Sesame Street"),
+            distractors: ["rabbit", "owl"]),
     ]
     static let lessons: [Lesson] = {
         let all = ["lessons", "more-lessons"].flatMap { file -> [Lesson] in

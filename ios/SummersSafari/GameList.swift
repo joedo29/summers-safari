@@ -171,6 +171,124 @@ enum GameList {
             Game("Snowflakes are falling up! Touch six of them.", .pop(["❄️"], count: 6, bubbles: false), "The snow is all gone!"),
             Game("The moon is tiny. Press and hold to make it big and bright!", .hold(from: "🌙", to: "🌕", button: "🐺"), "Awoo! It's a full moon."),
         ],
+        // Dog
+        "a23-d142": [
+            Game("The puppy wants to play ball. Follow the path!", .path(traveler: "dog", goal: "dog-ball", bends: 2, color: 0xD98E2B), "The puppy found the ball! Good following."),
+            Game("The puppy is hungry! Give the puppy three bones.", .feed(mouth: "dog", food: "🦴", sound: "dog-bark"), "Woof! Thank you, says the puppy."),
+            Game("Bath time! The puppy is covered in bubbles. Rub them away!", .wipe(picture: "dog-running", .suds), "A clean, happy puppy!"),
+            Game("Wag your tail like a puppy! Wiggle side to side.", .move("dog", .sway), "Wiggle, waggle! Good puppy."),
+            Game("Who lives in each little house? Find number one.", .doors(["dog", "cat", "rabbit", "mouse"], order: [1, 3, 2]), "Hello, friends!"),
+            Game("Here come the balls! Slide the puppy to catch them.", .catch("⚽️", with: "dog"), "What a good catch!"),
+            Game("Join the dots to make a heart for the puppy!", .dots(.heart, reveals: "dog"), "We love you, puppy!"),
+            Game("The puppy hid bones in the garden. Find all four!", .findAll("🦴", among: ["⚽️", "🧸", "🌼", "🥎"]), "All four bones! Woof!"),
+        ],
+        // Ladybug
+        "a23-d011": [
+            Game("Ladybugs are flying! Tap six of them.", .pop(["🐞"], count: 6, bubbles: false), "Bye bye, ladybugs!"),
+            Game("How many ladybugs are on the leaf? Touch each one.", .count("ladybug", 3), "Three ladybugs!"),
+            Game("The ladybug goes for a walk. Slide her around the heart!", .trace(.heart, traveler: "ladybug", color: 0xE5484D), "Round the heart! Good walking."),
+            Game("Let's give the ladybug more spots! Put the stickers on.", .sticker(picture: "ladybug", ["⚫️", "⚫️", "❤️", "⭐️", "🌸"]), "What a spotty ladybug!"),
+            Game("Find all four ladybugs in the garden!", .findAll("ladybug", among: ["🐝", "🦋", "🌼", "🍃"]), "You found every ladybug!"),
+            Game("This ladybug lost her color. Can you paint her?", .paint("ladybug"), "A bright, beautiful ladybug!"),
+            Game("Which one is different? Look carefully.", .odd([("ladybug", "🐝"), ("🌼", "🍄"), ("🦋", "ladybug")]), "You have sharp eyes!"),
+            Game("Garden shadows! Who does each one belong to?", .shadow(["ladybug", "rabbit", "dog"]), "Everyone found a shadow!"),
+        ],
+        // Horse
+        "a23-d144": [
+            Game("The foal wants to see mom. Follow the path across the field!", .path(traveler: "horse", goal: "horse-eating", bends: 3, color: 0x9B6B3F), "The foal found mom! Good following."),
+            Game("The horse is hungry. Give the horse three carrots.", .feed(mouth: "horse", food: "🥕", sound: "horse-neigh"), "Neigh! Crunchy carrots!"),
+            Game("Clip, clop! Help the horse jump over the logs.", .hop("horse", on: "🪵", to: "🏡"), "The horse is home!"),
+            Game("Gallop to the music! Tap the drum that lights up.", .music(.hotCrossBuns, drum: "🐴"), "What a galloping song!"),
+            Game("Neigh! Baa! Who is calling on the farm?", .listen([
+                .init(animal: "horse", sound: "horse-neigh", others: ["cow", "pig"]), .init(animal: "sheep", sound: "sheep-baa", others: ["horse", "duck"]),
+                .init(animal: "dog", sound: "dog-bark", others: ["horse", "cat"])]), "You know all the farm friends!"),
+            Game("Three horses! Put them in order: small, medium, big.", .order("horse"), "Small, medium, big! Giddy up!"),
+            Game("The horse wants apples. Lead the horse to each one.", .gather("horse", "🍎"), "Crunch! All the apples are gone."),
+            Game("Gallop over the hills! Slide the horse up and down.", .trace(.wave, traveler: "horse", color: 0x9B6B3F), "Up and down the hills!"),
+        ],
+        // Fish
+        "a23-d018": [
+            Game("Join the dots to make a sparkly diamond!", .dots(.diamond, reveals: "fish"), "A diamond for the fish!"),
+            Game("Food is sinking down! Help the fish catch it.", .catch("🦐", with: "fish"), "Yum! The fish is full."),
+            Game("The fish is hiding in the coral. Where is the fish?", .hide("fish", behind: "🪸"), "There you are, little fish!"),
+            Game("Fish, shell, fish, shell. What comes next?", .pattern([(["🐟", "🐚", "🐟", "🐚"], "🐟"), (["🐠", "⭐️", "🐠", "⭐️"], "🐠"), (["🐟", "🐟", "🐠", "🐟", "🐟"], "🐠")]), "You know the pattern!"),
+            Game("Who lives in the sea, in the flowers, in a house? Take them home.", .match([("fish", "🌊"), ("ladybug", "🌸"), ("dog", "🏠")]), "Everyone is home again!"),
+            Game("Deep, deep down. Move the light to find the sea friends.", .light(["fish", "whale", "penguin-swimming"]), "Hello, sea friends!"),
+            Game("The fish picture broke apart! Can you fix it?", .puzzle(picture: "fish"), "You made a fish!"),
+            Game("The fish blows bubbles. Pop them all!", .pop(["🐟", "🐠"], count: 6, bubbles: true), "Pop! No more bubbles."),
+        ],
+        // Cat
+        "a23-d143": [
+            Game("The kitten is hiding in the flowers. Tap her when she peeks out!", .peek("cat", from: "🌷"), "You found the kitten every time!"),
+            Game("The kitten is hungry. Give the kitten three fish.", .feed(mouth: "cat", food: "🐟", sound: "cat-meow"), "Meow! Thank you!"),
+            Game("The kitten plays with yarn. Slide it round and round!", .trace(.spiral, traveler: "🧶", color: 0xE57FA4), "Round and round! What fun yarn."),
+            Game("Pets are hiding under the cards. Find two the same.", .memory(["cat", "dog", "rabbit"]), "You found all the pets!"),
+            Game("Chase your tail like a kitten! Spin around.", .move("cat", .spin), "Round and round! Silly kitten."),
+            Game("The pets are mixed up! Tap to make a kitten.", .mix(["cat", "dog", "rabbit"], target: "cat"), "There's the kitten!"),
+            Game("The kitten is sleepy. Press and hold for night time.", .hold(from: "☀️", to: "🌙", button: "🐱"), "Good night, kitten."),
+            Game("How many kittens are playing? Touch each one.", .count("cat", 3), "Three kittens!"),
+        ],
+        // Chicken
+        "a23-d053": [
+            Game("Crack, crack! Tap the egg. Who is coming out?", .hatch("🥚", inside: "🐣"), "It's a baby chick! Peep, peep!"),
+            Game("The chicken is hungry. Help her find the corn.", .gather("chicken", "🌽"), "Peck, peck! All the corn is gone."),
+            Game("The chickens have little houses. Find number four.", .doors(["chicken", "🐣", "🥚", "duck"], order: [4, 2]), "Good night, chickens!"),
+            Game("How many eggs are in the nest? Touch each one.", .count("🥚", 4), "Four eggs!"),
+            Game("Cluck! Quack! Who said that?", .listen([
+                .init(animal: "chicken", sound: "chicken-cluck", others: ["duck", "cow"]), .init(animal: "duck", sound: "duck-quack", others: ["chicken", "pig"]),
+                .init(animal: "cow", sound: "cow-moo", others: ["chicken", "sheep"])]), "Super listening!"),
+            Game("Is it soft? Is it hard? Put each one in its place.", .sort(Bin(label: "Soft", color: 0xF29AB8), Bin(label: "Hard", color: 0x7D8A96), [
+                .item("🐣", "chick", "soft", first: true), .item("🥚", "egg", "hard", first: false), .item("🧸", "teddy bear", "soft", first: true),
+                .item("🪨", "rock", "hard", first: false), .item("🪶", "feather", "soft", first: true)]), "The feather is soft. Great sorting!"),
+            Game("This chick lost her color. Can you paint her?", .paint("chicken"), "What a pretty chick!"),
+            Game("Walk like a chicken! Flap your wings and waddle.", .move("chicken", .waddle), "Bawk, bawk! Great chicken walk."),
+        ],
+        // Owl
+        "a23-d146": [
+            Game("Owls can see in the dark. Move the light. Who is in the forest?", .light(["owl", "mouse", "wolf"]), "Hoo, hoo! Good night!"),
+            Game("Join the dots to make the moon!", .dots(.moon, reveals: "owl"), "A moon for the owl!"),
+            Game("The owl picture is in pieces. Can you fix it?", .puzzle(picture: "owl-eyes"), "Look at those big eyes!"),
+            Game("Help the owl hop from branch to branch!", .hop("owl", on: "🌿", to: "🌳"), "The owl made it to the tree!"),
+            Game("Moon, star, moon, star. What comes next?", .pattern([(["🌙", "⭐️", "🌙", "⭐️"], "🌙"), (["🦉", "🌙", "🦉", "🌙"], "🦉"), (["⭐️", "⭐️", "🌙", "⭐️", "⭐️"], "🌙")]), "You know the night sky!"),
+            Game("Night shadows! Match each friend to its shadow.", .shadow(["owl", "wolf", "rabbit"]), "Every friend found a shadow!"),
+            Game("Which one is not the same? Look closely.", .odd([("owl", "mouse"), ("🌙", "☀️"), ("⭐️", "🍎")]), "Hoo! You found them all!"),
+            Game("The forest is foggy. Rub the fog away. Who is there?", .wipe(picture: "owl", .fog), "It's a baby owl!"),
+        ],
+        // Rabbit
+        "a23-d057": [
+            Game("Carrots grow in the ground. Pull them up for the bunny!", .pull("🥕", .soil), "Three carrots for the bunny!"),
+            Game("Hop, bunny, hop! Tap the next stone.", .hop("rabbit", on: "🪨", to: "🕳️"), "The bunny hopped home!"),
+            Game("The bunny wants a treat. Give the bunny three strawberries.", .feed(mouth: "rabbit", food: "🍓", sound: nil), "Nibble, nibble! All gone."),
+            Game("Jump like a bunny! Hop, hop, hop!", .move("rabbit", .jump), "Hop, hop! What a good bunny."),
+            Game("The bunny is hiding behind a tree. Can you find her?", .hide("rabbit", behind: "🌳"), "Peekaboo, bunny!"),
+            Game("Lunch time! Give each friend the food they like.", .match([("🥕", "rabbit"), ("🦴", "dog"), ("🐟", "cat")]), "Yum! Everybody is happy."),
+            Game("Three bunnies! Put them in order: small, medium, big.", .order("rabbit"), "Small, medium, big! Hop along, bunnies."),
+            Game("The bunny dug a hole! Rub away the dirt. Who is there?", .wipe(picture: "rabbit-burrow", .dirt), "Hello, bunny!"),
+        ],
+        // Sheep
+        "a23-d145": [
+            Game("Let's play Mary Had a Little Lamb! Tap the drum that lights up.", .music(.littleLamb, drum: "🐑"), "Baa, baa! What a lovely song."),
+            Game("Let's count the sheep. Touch each one!", .count("sheep", 5), "Five sheep! Time to sleep."),
+            Game("This lamb needs some color. Paint the lamb any way you like!", .paint("sheep"), "A rainbow lamb!"),
+            Game("The lamb is looking for mom. Follow the path!", .path(traveler: "sheep", goal: "sheep-lambs", bends: 2, color: 0x84C45C), "The lamb found mom! Good following."),
+            Game("The farm got mixed up! Tap to make a lamb.", .mix(["sheep", "horse", "cow"], target: "sheep"), "Baa! There's the lamb."),
+            Game("Let's dress up the lamb. Put the stickers on!", .sticker(picture: "sheep", ["🎀", "🌸", "⭐️", "💛", "🌼"]), "What a pretty lamb!"),
+            Game("The sheep are hungry. Press and hold to make the grass grow!", .hold(from: "🌱", to: "🌾", button: "🐑"), "Yum! Tall grass for the sheep."),
+            Game("Fluffy clouds, just like sheep! Tap six of them.", .pop(["☁️"], count: 6, bubbles: false), "The sky is all clear!"),
+        ],
+        // Mouse
+        "a23-d060": [
+            Game("The mouse loves cheese. Help the mouse find it all.", .gather("mouse", "🧀"), "Squeak! All the cheese is gone."),
+            Game("The mouse is hiding behind the cheese! Where is she?", .hide("mouse", behind: "🧀"), "There you are, little mouse!"),
+            Game("The mouse runs zig and zag. Slide the mouse along!", .trace(.zigzag, traveler: "mouse", color: 0xB58B6A), "Zip, zip! What a fast mouse."),
+            Game("Night friends are under the cards. Find two the same.", .memory(["mouse", "owl", "rabbit"]), "You found all the friends!"),
+            Game("Little mouse holes! Find number three.", .doors(["mouse", "🧀", "ladybug", "🐌"], order: [3, 1]), "Squeak! Hello, mouse!"),
+            Game("The mouse is small. Who else is small? Put each one in its place.", .sort(Bin(label: "Small", color: 0xF2A03D), Bin(label: "Big", color: 0x8E6FC9), [
+                .item("mouse", "mouse", "small", first: true), .item("horse", "horse", "big", first: false), .item("ladybug", "ladybug", "small", first: true),
+                .item("whale", "whale", "big", first: false), .item("🐣", "chick", "small", first: true)]), "The chick is small. You sorted them all!"),
+            Game("The mouse peeks out of her hole. Tap the mouse!", .peek("mouse", from: "🕳️"), "So quick! Good tapping."),
+            Game("The mouse is hungry. Give the mouse three nuts.", .feed(mouth: "mouse", food: "🌰", sound: "mouse-squeak"), "Squeak! Yummy nuts."),
+        ],
     ]
 
     // MARK: Choosing what to play
@@ -244,7 +362,7 @@ enum GameList {
         let silent = every.filter { Voice.pip($0) == nil }
         if !silent.isEmpty { bad.append("\(silent.count) lines have no voice, like: \(silent[0])") }
         print("CHECK lessons \(Library.lessons.count), games \(all.count), kinds \(Set(all.map(\.1.kind.name)).count), spoken lines \(lines)")
-        print("CHECK after three visits each lesson has shown \(seen.values.map(\.count).sorted()) of 8; kinds repeated from the lesson before: \(repeats) of 126")
+        print("CHECK after three visits each lesson has shown \(seen.values.map(\.count).sorted()) of 8; kinds repeated from the lesson before: \(repeats) of \(Library.order.count * 9)")
         print("CHECK problems: \(bad.isEmpty ? "none" : bad.joined(separator: "; "))")
     }
     #endif

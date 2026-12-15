@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum SceneKind { case savanna, ocean, longAgo, forest, pond, farm, ice, jungle }
+enum SceneKind { case savanna, ocean, longAgo, forest, pond, farm, ice, jungle, garden }
 
 /// The moving world behind a lesson.
 struct SceneView: View {
@@ -20,6 +20,7 @@ struct SceneView: View {
                 case .farm: farm(g, size, t)
                 case .ice: ice(g, size, t)
                 case .jungle: jungle(g, size, t)
+                case .garden: garden(g, size, t)
                 }
             }
         }
@@ -222,6 +223,45 @@ struct SceneView: View {
             f.fill(Path(CGRect(x: x - 2.5, y: y, width: 5, height: 90)), with: .color(Color(hex: 0x3F7F2E)))
             for k in 0..<10 { f.turned(Double(k) * 36, x, y).fill(Path(ellipseIn: CGRect(x: x - 5, y: y - 22, width: 10, height: 18)), with: .color(Color(hex: 0xFFC629))) }
             f.dot(x, y, 9, Color(hex: 0x7A4A1E))
+        }
+    }
+
+    /// A back garden: a little house, a picket fence, tulips and butterflies.
+    private func garden(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let w = size.width, h = size.height
+        gradient(g, size, [0x9ADCF9, 0xDDF3FC, 0xFFF3D6])
+        g.dot(w * 0.82, h * 0.15, 44 + sin(t) * 3, Color(hex: 0xFFD21F).opacity(0.3)); g.dot(w * 0.82, h * 0.15, 32, Color(hex: 0xFFD21F))
+        for i in 0..<3 { cloud(g, loop(t, 62 + Double(i) * 16, Double(i) * 0.41) * (w + 180) - 90, h * (0.1 + 0.08 * Double(i))) }
+        hill(g, size, y: 0.62, height: 22, waves: 1, shift: 1.1, color: 0xB4DE7C)
+        var house = g
+        house.translateBy(x: w * 0.24, y: h * 0.64)
+        house.fill("M-56 0V-64H56V0Z", 0xFFE3B3)
+        house.fill("M-70-60L0-112L70-60Z", 0xE8644A)
+        house.fill("M-14 0V-36C0-48 0-48 14-36V0Z", 0x8A5A3B)
+        house.fill("M22-50H46V-28H22ZM-46-50H-22V-28H-46Z", 0x9ED9F5)
+        house.stroke("M34-50V-28M22-39H46M-34-50V-28M-46-39H-22", 0xFFFFFF, 3)
+        house.fill("M30-110H44V-86L30-76Z", 0xB0503A)
+        hill(g, size, y: 0.72, height: 16, waves: 1.3, shift: 3.4, color: 0x8CCB57)
+        for i in 0..<12 { // A picket fence.
+            let x = w * (Double(i) + 0.5) / 12
+            g.fill("M\(x - 7) \(h * 0.8)V\(h * 0.725)L\(x) \(h * 0.71)L\(x + 7) \(h * 0.725)V\(h * 0.8)Z", 0xFFFDF5)
+        }
+        for y in [0.738, 0.772] { g.fill(Path(CGRect(x: 0, y: h * y, width: w, height: 6)), with: .color(Color(hex: 0xF1EBDD))) }
+        hill(g, size, y: 0.84, height: 12, waves: 1.5, shift: 0.6, color: 0x6DB544)
+        let petals: [UInt32] = [0xFF6F91, 0xFFC629, 0xB57CF2, 0xFF8A3D]
+        for i in 0..<10 { // Tulips nodding in the breeze.
+            let x = w * (Double(i) + 0.5) / 10, y = h - 46 - Double((i * 29) % 34), f = g.turned(sin(t * 1.2 + Double(i)) * 5, x, h)
+            f.fill(Path(CGRect(x: x - 2.5, y: y, width: 5, height: 90)), with: .color(Color(hex: 0x3F8F2E)))
+            f.fill("M\(x - 11) \(y - 2)C\(x - 13) \(y - 22) \(x - 13) \(y - 22) \(x - 6) \(y - 26)L\(x) \(y - 16)L\(x + 6) \(y - 26)C\(x + 13) \(y - 22) \(x + 13) \(y - 22) \(x + 11) \(y - 2)C\(x) \(y + 6) \(x) \(y + 6) \(x - 11) \(y - 2)Z", petals[i % 4])
+        }
+        for i in 0..<2 { // Butterflies.
+            let x = loop(t, 30 + Double(i) * 9, Double(i) * 0.5) * (w + 80) - 40, y = h * (0.42 + 0.1 * Double(i)) + sin(t * 1.5 + Double(i) * 2) * 22
+            let flap = 0.35 + 0.65 * abs(sin(t * 9 + Double(i)))
+            for side in [-1.0, 1.0] {
+                g.fill(Path(ellipseIn: CGRect(x: x + (side < 0 ? -13 * flap : 0), y: y - 10, width: 13 * flap, height: 12)), with: .color(Color(hex: i == 0 ? 0xFF9A3D : 0x7FA8FF)))
+                g.fill(Path(ellipseIn: CGRect(x: x + (side < 0 ? -9 * flap : 0), y: y, width: 9 * flap, height: 9)), with: .color(Color(hex: i == 0 ? 0xFFC629 : 0xB9A3FF)))
+            }
+            g.fill(Path(roundedRect: CGRect(x: x - 1.5, y: y - 10, width: 3, height: 19), cornerRadius: 1.5), with: .color(Color(hex: 0x3B2E2A)))
         }
     }
 
