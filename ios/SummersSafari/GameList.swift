@@ -289,6 +289,124 @@ enum GameList {
             Game("The mouse peeks out of her hole. Tap the mouse!", .peek("mouse", from: "🕳️"), "So quick! Good tapping."),
             Game("The mouse is hungry. Give the mouse three nuts.", .feed(mouth: "mouse", food: "🌰", sound: "mouse-squeak"), "Squeak! Yummy nuts."),
         ],
+        // Giraffe
+        "a23-d147": [
+            Game("The baby giraffe wants mom. Follow the path!", .path(traveler: "giraffe", goal: "giraffe-family", bends: 2, color: 0xE0A84A), "The giraffe found mom! Good following."),
+            Game("Leaves are falling from the tall tree! Tap six of them.", .pop(["🍃"], count: 6, bubbles: false), "The leaves are all gone!"),
+            Game("Stretch up tall like a giraffe! Reach for the sky!", .move("giraffe", .stretch), "So tall! Great stretching."),
+            Game("Three giraffes! Put them in order: small, medium, big.", .order("giraffe"), "Small, medium, big! So tall!"),
+            Game("Snack time! Who eats leaves, bananas, bones? Give each friend the food they like.", .match([("🍃", "giraffe"), ("🍌", "monkey"), ("🦴", "dog")]), "Yum! Everyone has a snack."),
+            Game("The giraffe picture is in pieces! Can you fix it?", .puzzle(picture: "giraffe"), "You made a giraffe!"),
+            Game("Night on the savanna. Move the light to find the animals.", .light(["giraffe", "zebra", "lion"]), "Good night, savanna friends!"),
+            Game("How many giraffes are there? Touch each one.", .count("giraffe", 4), "Four giraffes!"),
+        ],
+        // Monkey
+        "a23-d148": [
+            Game("Bananas are falling! Slide the monkey to catch them.", .catch("🍌", with: "monkey"), "Yum! So many bananas!"),
+            Game("Help the monkey swing from vine to vine!", .hop("monkey", on: "🌿", to: "🌴"), "The monkey made it to the palm tree!"),
+            Game("Jungle friends are under the cards. Find two the same.", .memory(["monkey", "gorilla", "parrot"]), "You found all the jungle friends!"),
+            Game("The jungle got mixed up! Tap to make a monkey.", .mix(["monkey", "tiger", "parrot"], target: "monkey"), "Ooh ooh! There's the monkey!"),
+            Game("Banana, coconut, banana, coconut. What comes next?", .pattern([(["🍌", "🥥", "🍌", "🥥"], "🍌"), (["🐒", "🌴", "🐒", "🌴"], "🐒"), (["🥥", "🥥", "🍌", "🥥", "🥥"], "🍌")]), "Ooh ooh! You know the pattern!"),
+            Game("Join the dots to make a star for the monkey!", .dots(.star, reveals: "monkey"), "A star for the monkey!"),
+            Game("The monkey is playing in the trees. Tap the monkey when it peeks out!", .peek("monkey", from: "🌴"), "Ooh ooh! You found the monkey!"),
+            Game("Ooh ooh! Squawk! Who is calling in the jungle?", .listen([
+                .init(animal: "monkey", sound: "monkey-ooh", others: ["parrot", "lion"]), .init(animal: "parrot", sound: "parrot-squawk", others: ["monkey", "elephant"]),
+                .init(animal: "elephant", sound: "elephant-trumpet", others: ["monkey", "gorilla"])]), "You know the jungle sounds!"),
+        ],
+        // Bee
+        "a23-d149": [
+            Game("The bee is looking for flowers. Fly to each one!", .gather("bee", "🌸"), "Buzz! The bee visited every flower."),
+            Game("The bee flies round and round. Slide the bee around!", .trace(.circle, traveler: "bee", color: 0xE8B020), "Round and round! Busy bee."),
+            Game("Press and hold to fill the jar with honey!", .hold(from: "🫙", to: "🍯", button: "🐝"), "Sweet, sticky honey!"),
+            Game("Find all four bees in the garden!", .findAll("🐝", among: ["🦋", "🐞", "🌼", "🍃"]), "You found every bee! Buzz!"),
+            Game("Buzz! Match each garden friend to its shadow.", .shadow(["bee", "butterfly", "frog"]), "Every garden friend has a shadow!"),
+            Game("Pop the honey bubbles! Tap six of them.", .pop(["🍯", "🐝"], count: 6, bubbles: true), "Pop, pop! So sweet!"),
+            Game("Bugs live in little houses. Find number two.", .doors(["bee", "ladybug", "butterfly", "🐛"], order: [2, 4]), "Hello, garden bugs!"),
+            Game("Buzz along to the music! Tap the drum that lights up.", .music(.sleepingBrother, drum: "🐝"), "What a buzzy song!"),
+        ],
+        // Zebra
+        "a23-d150": [
+            Game("Let's color the zebra! Paint any way you like.", .paint("zebra"), "A rainbow zebra!"),
+            Game("The zebra rolled in the mud! Rub it away. Who is there?", .wipe(picture: "zebra-walking", .mud), "A clean zebra! Look at those stripes."),
+            Game("Which one is different? Look closely at the stripes.", .odd([("zebra", "giraffe"), ("⚫️", "⚪️"), ("🦓", "🦒")]), "You have zebra eyes!"),
+            Game("The zebra picture broke apart! Can you fix it?", .puzzle(picture: "zebra-family"), "You made a zebra family!"),
+            Game("Let's dress up the zebra. Put the stickers on!", .sticker(picture: "zebra", ["🎀", "⭐️", "🌸", "💛", "🌼"]), "What a fancy zebra!"),
+            Game("How many zebras are running? Touch each one.", .count("zebra", 5), "Five zebras!"),
+            Game("Who lives on the grass, in the sea, in the flowers? Take them home.", .match([("zebra", "🌾"), ("octopus", "🌊"), ("bee", "🌸")]), "Everyone is home!"),
+            Game("The zebra is hiding in the grass. Tap the zebra when it peeks out!", .peek("zebra", from: "🌾"), "Peekaboo, zebra!"),
+        ],
+        // Octopus
+        "a23-d151": [
+            Game("The octopus is hiding behind a rock. Can you find it?", .hide("octopus", behind: "🪨"), "There you are, octopus!"),
+            Game("Deep in the sea. Move the light to find who is there.", .light(["octopus", "shark", "turtle-swimming"]), "Hello, octopus!"),
+            Game("The octopus blew bubbles! Pop them all.", .pop(["🐙", "🐟"], count: 6, bubbles: true), "Pop! The bubbles are gone."),
+            Game("Shells are sinking down! Slide the octopus to catch them.", .catch("🐚", with: "octopus"), "What a lot of shells!"),
+            Game("The octopus curls its arm round and round. Slide along!", .trace(.spiral, traveler: "🐙", color: 0xE0607E), "Curly, swirly arm!"),
+            Game("Wiggle like an octopus! Sway side to side.", .move("octopus", .sway), "Wiggle, wiggle! Great dancing."),
+            Game("Sea shadows! Match each friend to its shadow.", .shadow(["octopus", "fish", "whale"]), "Every sea friend found a shadow!"),
+            Game("Sea friends are hiding under the cards. Find two the same.", .memory(["octopus", "fish", "shark"]), "You found all the sea friends!"),
+        ],
+        // Bear
+        "a23-d152": [
+            Game("The bear is hungry! Give the bear three pots of honey.", .feed(mouth: "bear", food: "🍯", sound: "bear-growl"), "Grrr! Yummy honey!"),
+            Game("Berries are hiding under the leaves. Pull them up for the bear!", .pull("🫐", .leaves), "Three berries for the bear!"),
+            Game("The bear cub wants to climb with the other cub. Follow the path!", .path(traveler: "bear", goal: "bear-climbing", bends: 2, color: 0x7A5240), "The cubs are together! Good following."),
+            Game("Three bears! Put them in order: small, medium, big.", .order("bear"), "Small, medium, big! Just like the three bears."),
+            Game("Join the dots to make a fish for the bear!", .dots(.fish, reveals: "bear"), "A fish for the bear! Yum!"),
+            Game("The bear is fishing! Help the bear get each fish.", .gather("bear", "🐟"), "Splash! The bear got every fish!"),
+            Game("The bear sleeps all winter. Press and hold to make spring come!", .hold(from: "❄️", to: "🌷", button: "🐻"), "Spring is here! Wake up, bear!"),
+            Game("Grrr! Hoo! Who is in the forest?", .listen([
+                .init(animal: "bear", sound: "bear-growl", others: ["owl", "mouse"]), .init(animal: "owl", sound: "owl-hoot", others: ["bear", "rabbit"]),
+                .init(animal: "wolf", sound: "wolf-howl", others: ["bear", "owl"])]), "You know the forest sounds!"),
+        ],
+        // Butterfly
+        "a23-d153": [
+            Game("A tiny egg is on the leaf. Tap, tap, tap!", .hatch("🥚", inside: "🐛"), "It's a little caterpillar!"),
+            Game("Let's color the butterfly's wings! Paint any way you like.", .paint("butterfly"), "What beautiful wings!"),
+            Game("The butterfly flutters up and down. Slide it along!", .trace(.wave, traveler: "butterfly", color: 0xF08A3C), "Flutter, flutter! Lovely flying."),
+            Game("Butterflies are everywhere! Tap six of them.", .pop(["🦋"], count: 6, bubbles: false), "Bye bye, butterflies!"),
+            Game("The bugs got mixed up! Tap to make a butterfly.", .mix(["butterfly", "bee", "ladybug"], target: "butterfly"), "There's the butterfly!"),
+            Game("Find all four caterpillars hiding in the garden!", .findAll("🐛", among: ["🐞", "🌸", "🍃", "🐌"]), "You found every caterpillar!"),
+            Game("Butterfly, flower, butterfly, flower. What comes next?", .pattern([(["🦋", "🌸", "🦋", "🌸"], "🦋"), (["🐛", "🍃", "🐛", "🍃"], "🐛"), (["🌸", "🌸", "🦋", "🌸", "🌸"], "🦋")]), "Clever patterns!"),
+            Game("Twirl like a butterfly! Spin around.", .move("butterfly", .spin), "What a pretty twirl!"),
+        ],
+        // Tiger
+        "a23-d154": [
+            Game("The tiger cub is playing in the leaves. Tap the tiger when it peeks out!", .peek("tiger", from: "🌿"), "Pounce! You found the tiger!"),
+            Game("Oh no, the tiger picture is in pieces! Can you fix it?", .puzzle(picture: "tiger-cubs"), "Two tiger cubs!"),
+            Game("Help the tiger jump across the river on the rocks!", .hop("tiger", on: "🪨", to: "🌴"), "The tiger made it across!"),
+            Game("The tiger is hungry! Give the tiger three pieces of meat.", .feed(mouth: "tiger", food: "🍖", sound: "tiger-roar"), "Roar! Thank you!"),
+            Game("Wild friends are under the cards. Find two the same.", .memory(["tiger", "lion", "monkey"]), "You found all the wild friends!"),
+            Game("The jungle is misty. Rub the mist away. Who is there?", .wipe(picture: "tiger", .fog), "It's a tiger cub!"),
+            Game("How many tiger cubs are playing? Touch each one.", .count("tiger", 3), "Three tiger cubs!"),
+            Game("Which one doesn't belong? Look carefully.", .odd([("tiger", "duck"), ("🍖", "🍓"), ("lion", "tiger")]), "Sharp tiger eyes!"),
+        ],
+        // Goat
+        "a23-d155": [
+            Game("The baby goat wants to play with friends. Follow the path!", .path(traveler: "goat", goal: "goat-friends", bends: 2, color: 0x8FAF5A), "The goats are together! Good following."),
+            Game("Maa! Baa! Moo! Who is calling?", .listen([
+                .init(animal: "goat", sound: "goat-bleat", others: ["sheep", "cow"]), .init(animal: "sheep", sound: "sheep-baa", others: ["goat", "pig"]),
+                .init(animal: "cow", sound: "cow-moo", others: ["goat", "horse"])]), "Great farm listening!"),
+            Game("Jump like a baby goat! Boing, boing!", .move("goat", .jump), "Boing! What a bouncy goat!"),
+            Game("The goat is hungry. Help the goat find the lettuce.", .gather("goat", "🥬"), "Munch! All the lettuce is gone."),
+            Game("Farm animals live in little barns. Find number two.", .doors(["goat", "sheep", "cow", "pig"], order: [2, 3]), "Hello, farm friends!"),
+            Game("Who lives on the farm? Who lives in the sea? Put each one in its place.", .sort(Bin(label: "Farm", color: 0x8FAF5A), Bin(label: "Sea", color: 0x3E9BD6), [
+                .item("goat", "goat", "on the farm", first: true), .item("whale", "whale", "in the sea", first: false), .item("pig", "pig", "on the farm", first: true),
+                .item("fish", "fish", "in the sea", first: false), .item("octopus", "octopus", "in the sea", first: false)]), "The octopus is in the sea. Great sorting!"),
+            Game("Old MacDonald had a goat! Tap the drum that lights up.", .music(.oldMacDonald, drum: "🐐"), "E-I-E-I-O! Great drumming!"),
+            Game("The goat climbs up the mountain and down. Slide the goat along!", .trace(.triangle, traveler: "goat", color: 0x8FAF5A), "Up and down the mountain!"),
+        ],
+        // Panda
+        "a23-d156": [
+            Game("The panda is hungry! Give the panda three bamboo leaves.", .feed(mouth: "panda", food: "🌿", sound: nil), "Munch! The leaves are all gone."),
+            Game("The panda is hiding in the leaves. Can you find the panda?", .hide("panda", behind: "🌿"), "Peekaboo, panda!"),
+            Game("Three pandas! Put them in order: small, medium, big.", .order("panda"), "Small, medium, big! A panda family."),
+            Game("Black and white friends! Match each one to its shadow.", .shadow(["panda", "zebra", "penguin"]), "All the shadows match!"),
+            Game("How many pandas are playing? Touch each one.", .count("panda", 4), "Four pandas!"),
+            Game("Snow fell on the picture. Rub it away. Who is there?", .wipe(picture: "panda", .snow), "It's a fluffy panda!"),
+            Game("Pandas love to climb. Press and hold to grow a big tree!", .hold(from: "🌱", to: "🌳", button: "🐼"), "A big tree for the panda to climb!"),
+            Game("Join the dots to make a big round circle!", .dots(.circle, reveals: "panda"), "Round, just like a panda!"),
+        ],
     ]
 
     // MARK: Choosing what to play

@@ -272,5 +272,454 @@
       "instructions": "Turn the lights down low. Make owl eyes with your hands, look around the room, and hoot at everything you see.",
       "say": "\"Hoo, hoo! What can my little owl see?\""
     }
+  },
+  {
+    "id": "a23-d147",
+    "animal": "Giraffe",
+    "reviewPrompt": {
+      "prompt": "Can you find the giraffe?",
+      "choices": [{ "media": "giraffe", "correct": true }, { "media": "lion", "correct": false }],
+      "answer": "There's the giraffe!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip sees someone very, very tall on the savanna. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's a giraffe! A baby giraffe is called a calf.",
+          "Giraffes have long, long necks.",
+          "The giraffe eats leaves from the tall trees."
+        ],
+        "media": ["giraffe", "giraffe-family", "giraffe-eating"],
+        "parentPrompt": "Say: \"Let's be tall like a giraffe!\" Stretch up on your tiptoes together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the giraffe?",
+            "choices": [{ "media": "giraffe", "correct": true }, { "media": "elephant", "correct": false }],
+            "correctFeedback": "You found the giraffe!",
+            "gentleFeedback": "That's the elephant. Here's the giraffe!"
+          },
+          {
+            "prompt": "Which giraffe is eating leaves?",
+            "choices": [{ "media": "giraffe-eating", "correct": true }, { "media": "lion", "correct": false }],
+            "correctFeedback": "Munch, munch, giraffe!",
+            "gentleFeedback": "That's the lion. Here's the giraffe!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What is tall in our house?\" Look for tall things together."
+      },
+      { "type": "celebrate", "narration": ["You met the giraffe!"] }
+    ],
+    "parentActivity": {
+      "title": "Tall and small",
+      "instructions": "Take turns stretching up tall like a giraffe and curling up small like a mouse.",
+      "say": "\"Tall like a giraffe! Now small like a mouse!\""
+    }
+  },
+  {
+    "id": "a23-d148",
+    "animal": "Monkey",
+    "reviewPrompt": {
+      "prompt": "Can you find the monkey?",
+      "choices": [{ "media": "monkey", "correct": true }, { "media": "cow", "correct": false }],
+      "answer": "There's the monkey!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Ooh ooh, ah ah! Pip hears someone in the jungle trees. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's a monkey! Hello, little monkey.",
+          "The monkey says ooh ooh, ah ah!",
+          "Monkeys love to climb trees and eat bananas."
+        ],
+        "media": ["monkey", "monkey-tree", "monkey-eating"],
+        "parentPrompt": "Say: \"Let's be monkeys!\" Scratch your heads and say ooh ooh, ah ah.",
+        "soundEffect": "monkey-ooh"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the monkey?",
+            "choices": [{ "media": "monkey", "correct": true }, { "media": "pig", "correct": false }],
+            "correctFeedback": "You found the monkey!",
+            "gentleFeedback": "That's the pig. Here's the monkey!"
+          },
+          {
+            "prompt": "Which monkey is in a tree?",
+            "choices": [{ "media": "monkey-tree", "correct": true }, { "media": "duck", "correct": false }],
+            "correctFeedback": "Climb, monkey, climb!",
+            "gentleFeedback": "That's the duck. Here's the monkey!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What do monkeys like to eat?\" Peel a banana together."
+      },
+      { "type": "celebrate", "narration": ["You met the monkey!"] }
+    ],
+    "parentActivity": {
+      "title": "Monkey see, monkey do",
+      "instructions": "Take turns doing a silly move, like touching your nose or clapping. The other one copies it.",
+      "say": "\"Monkey see, monkey do! Can you do what I do?\""
+    }
+  },
+  {
+    "id": "a23-d149",
+    "animal": "Bee",
+    "reviewPrompt": {
+      "prompt": "Can you find the bee?",
+      "choices": [{ "media": "bee", "correct": true }, { "media": "duck", "correct": false }],
+      "answer": "There's the bee!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Bzzz! Pip hears a busy little buzz in the garden. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a bee! Hello, busy bee.", "The bee says buzz, buzz!", "Bees visit flowers and make sweet honey."],
+        "media": ["bee", "bee-flying", "bee-honeycomb"],
+        "parentPrompt": "Say: \"Let's buzz like bees!\" Fly your arms around the room and buzz.",
+        "soundEffect": "bee-buzz"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the bee?",
+            "choices": [{ "media": "bee", "correct": true }, { "media": "frog", "correct": false }],
+            "correctFeedback": "You found the bee!",
+            "gentleFeedback": "That's the frog. Here's the bee!"
+          },
+          {
+            "prompt": "Which bee is flying?",
+            "choices": [{ "media": "bee-flying", "correct": true }, { "media": "cat", "correct": false }],
+            "correctFeedback": "Buzz, buzz, fly away!",
+            "gentleFeedback": "That's the cat. Here's the bee!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What color is a bee?\" Find yellow and black things together."
+      },
+      { "type": "celebrate", "narration": ["You met the bee!"] }
+    ],
+    "parentActivity": {
+      "title": "Flower hop",
+      "instructions": "Put a few pillows on the floor as flowers. Buzz from flower to flower like a bee.",
+      "say": "\"Buzz, buzz! Which flower will you visit next?\""
+    }
+  },
+  {
+    "id": "a23-d150",
+    "animal": "Zebra",
+    "reviewPrompt": {
+      "prompt": "Can you find the zebra?",
+      "choices": [{ "media": "zebra", "correct": true }, { "media": "cow", "correct": false }],
+      "answer": "There's the zebra!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip sees someone with black and white stripes on the savanna. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's a zebra! A baby zebra is called a foal.",
+          "Zebras have black and white stripes.",
+          "Zebras love to run fast together."
+        ],
+        "media": ["zebra", "zebra-family", "zebra-walking"],
+        "parentPrompt": "Say: \"Let's gallop like zebras!\" Gallop around the room together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the zebra?",
+            "choices": [{ "media": "zebra", "correct": true }, { "media": "horse", "correct": false }],
+            "correctFeedback": "You found the zebra!",
+            "gentleFeedback": "That's the horse. Here's the zebra!"
+          },
+          {
+            "prompt": "Which zebra is with mom?",
+            "choices": [{ "media": "zebra-family", "correct": true }, { "media": "elephant", "correct": false }],
+            "correctFeedback": "The little zebra is with mom!",
+            "gentleFeedback": "That's the elephant. Here's the zebra!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Can you find stripes?\" Look for stripes on clothes or toys."
+      },
+      { "type": "celebrate", "narration": ["You met the zebra!"] }
+    ],
+    "parentActivity": {
+      "title": "Stripe hunt",
+      "instructions": "Walk around the house and look for stripes: on socks, towels, books and toys.",
+      "say": "\"Stripes! Just like a zebra!\""
+    }
+  },
+  {
+    "id": "a23-d151",
+    "animal": "Octopus",
+    "reviewPrompt": {
+      "prompt": "Can you find the octopus?",
+      "choices": [{ "media": "octopus", "correct": true }, { "media": "turtle", "correct": false }],
+      "answer": "There's the octopus!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip is swimming in the sea. Someone with lots of arms is waving. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's an octopus! Hello, octopus.",
+          "An octopus has eight long arms.",
+          "The octopus likes to hide in shells and rocks."
+        ],
+        "media": ["octopus", "octopus-reef", "octopus-shell"],
+        "parentPrompt": "Say: \"Let's wiggle like an octopus!\" Wave your arms and wiggle your fingers."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the octopus?",
+            "choices": [{ "media": "octopus", "correct": true }, { "media": "fish", "correct": false }],
+            "correctFeedback": "You found the octopus!",
+            "gentleFeedback": "That's the fish. Here's the octopus!"
+          },
+          {
+            "prompt": "Which octopus is hiding in a shell?",
+            "choices": [{ "media": "octopus-shell", "correct": true }, { "media": "whale", "correct": false }],
+            "correctFeedback": "Peekaboo, octopus!",
+            "gentleFeedback": "That's the whale. Here's the octopus!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Can we count to eight?\" Count eight fingers, just like octopus arms."
+      },
+      { "type": "celebrate", "narration": ["You met the octopus!"] }
+    ],
+    "parentActivity": {
+      "title": "Octopus hide and seek",
+      "instructions": "Hide under a blanket like an octopus in a shell. Let your little one find you, then swap.",
+      "say": "\"Where is the octopus? Peekaboo!\""
+    }
+  },
+  {
+    "id": "a23-d152",
+    "animal": "Bear",
+    "reviewPrompt": {
+      "prompt": "Can you find the bear cub?",
+      "choices": [{ "media": "bear", "correct": true }, { "media": "pig", "correct": false }],
+      "answer": "There's the bear cub!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Grrr! Pip hears a big sound in the forest. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a bear! A baby bear is called a cub.", "The bear says grrr!", "Bears love to climb trees and catch fish."],
+        "media": ["bear", "bear-climbing", "bear-fishing"],
+        "parentPrompt": "Say: \"Let's be bears!\" Walk on your hands and feet and give a soft grrr.",
+        "soundEffect": "bear-growl"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the bear cub?",
+            "choices": [{ "media": "bear", "correct": true }, { "media": "dog", "correct": false }],
+            "correctFeedback": "You found the bear cub!",
+            "gentleFeedback": "That's the dog. Here's the bear!"
+          },
+          {
+            "prompt": "Which bear is catching a fish?",
+            "choices": [{ "media": "bear-fishing", "correct": true }, { "media": "sheep", "correct": false }],
+            "correctFeedback": "Splash! The bear caught a fish!",
+            "gentleFeedback": "That's the sheep. Here's the bear!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Where do bears sleep in winter?\" Make a cozy den with blankets."
+      },
+      { "type": "celebrate", "narration": ["You met the bear cub!"] }
+    ],
+    "parentActivity": {
+      "title": "Bear den",
+      "instructions": "Build a den with blankets and pillows. Crawl inside and take a pretend bear nap together.",
+      "say": "\"Shh... the bears are sleeping. Now wake up, little bear!\""
+    }
+  },
+  {
+    "id": "a23-d153",
+    "animal": "Butterfly",
+    "reviewPrompt": {
+      "prompt": "Can you find the butterfly?",
+      "choices": [{ "media": "butterfly", "correct": true }, { "media": "frog", "correct": false }],
+      "answer": "There's the butterfly!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Flutter, flutter! Pip sees something pretty in the garden. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's a butterfly! Hello, butterfly.",
+          "A butterfly starts out as a little caterpillar.",
+          "Butterflies flutter from flower to flower."
+        ],
+        "media": ["butterfly", "caterpillar", "butterfly-leaf"],
+        "parentPrompt": "Say: \"Let's be butterflies!\" Flap your arms like wings and flutter around."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the butterfly?",
+            "choices": [{ "media": "butterfly", "correct": true }, { "media": "mouse", "correct": false }],
+            "correctFeedback": "You found the butterfly!",
+            "gentleFeedback": "That's the mouse. Here's the butterfly!"
+          },
+          {
+            "prompt": "Which one is the caterpillar?",
+            "choices": [{ "media": "caterpillar", "correct": true }, { "media": "owl", "correct": false }],
+            "correctFeedback": "Wiggle, caterpillar, wiggle!",
+            "gentleFeedback": "That's the owl. Here's the caterpillar!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What colors are on the butterfly?\" Name them together."
+      },
+      { "type": "celebrate", "narration": ["You met the butterfly!"] }
+    ],
+    "parentActivity": {
+      "title": "Caterpillar to butterfly",
+      "instructions": "Curl up small like a caterpillar, wrap up in a blanket cocoon, then pop out and fly like a butterfly.",
+      "say": "\"Wiggle, wiggle, sleep... and flutter away!\""
+    }
+  },
+  {
+    "id": "a23-d154",
+    "animal": "Tiger",
+    "reviewPrompt": {
+      "prompt": "Can you find the tiger cub?",
+      "choices": [{ "media": "tiger", "correct": true }, { "media": "chicken", "correct": false }],
+      "answer": "There's the tiger cub!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip is in the jungle. Someone orange with stripes is hiding. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a tiger! A baby tiger is called a cub.", "The tiger says roar!", "Tiger cubs love to play and nap."],
+        "media": ["tiger", "tiger-cubs", "tiger-sleepy"],
+        "parentPrompt": "Say: \"Let's roar like tigers!\" Give a big roar, then a tiny roar.",
+        "soundEffect": "tiger-roar"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the tiger cub?",
+            "choices": [{ "media": "tiger", "correct": true }, { "media": "sheep", "correct": false }],
+            "correctFeedback": "You found the tiger cub!",
+            "gentleFeedback": "That's the sheep. Here's the tiger!"
+          },
+          {
+            "prompt": "Which tiger is sleepy?",
+            "choices": [{ "media": "tiger-sleepy", "correct": true }, { "media": "horse", "correct": false }],
+            "correctFeedback": "Shh... the tiger is napping.",
+            "gentleFeedback": "That's the horse. Here's the tiger!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Where are the stripes?\" Point to the tiger's stripes together."
+      },
+      { "type": "celebrate", "narration": ["You met the tiger cub!"] }
+    ],
+    "parentActivity": {
+      "title": "Tiger pounce",
+      "instructions": "Crouch low like a tiger in the grass, wiggle, then pounce onto a pillow. Take turns.",
+      "say": "\"Ready, steady... pounce! What a brave tiger!\""
+    }
+  },
+  {
+    "id": "a23-d155",
+    "animal": "Goat",
+    "reviewPrompt": {
+      "prompt": "Can you find the baby goat?",
+      "choices": [{ "media": "goat", "correct": true }, { "media": "sheep", "correct": false }],
+      "answer": "There's the baby goat!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Maa! Pip hears a funny voice on the farm. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a goat! A baby goat is called a kid.", "The goat says maa!", "Goats love to climb and jump."],
+        "media": ["goat", "goat-kid", "goat-friends"],
+        "parentPrompt": "Say: \"Let's jump like baby goats!\" Bounce and hop around together.",
+        "soundEffect": "goat-bleat"
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the baby goat?",
+            "choices": [{ "media": "goat", "correct": true }, { "media": "horse", "correct": false }],
+            "correctFeedback": "You found the baby goat!",
+            "gentleFeedback": "That's the horse. Here's the goat!"
+          },
+          {
+            "prompt": "Which baby goat is walking?",
+            "choices": [{ "media": "goat-kid", "correct": true }, { "media": "pig", "correct": false }],
+            "correctFeedback": "Trot, trot, little goat!",
+            "gentleFeedback": "That's the pig. Here's the goat!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What does a goat say?\" Say maa together, loud and then soft."
+      },
+      { "type": "celebrate", "narration": ["You met the baby goat!"] }
+    ],
+    "parentActivity": {
+      "title": "Goat climb",
+      "instructions": "Make a little mountain of pillows. Climb up like a goat, then hop down carefully.",
+      "say": "\"Up, up, up the mountain! Maa!\""
+    }
+  },
+  {
+    "id": "a23-d156",
+    "animal": "Panda",
+    "reviewPrompt": {
+      "prompt": "Can you find the panda?",
+      "choices": [{ "media": "panda", "correct": true }, { "media": "bear", "correct": false }],
+      "answer": "There's the panda!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip is in the bamboo forest. Someone black and white is munching. Who is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "It's a panda! A baby panda is called a cub.",
+          "Pandas love to eat bamboo. Munch, munch!",
+          "Panda cubs like to tumble and sleep."
+        ],
+        "media": ["panda", "panda-eating", "panda-sleeping"],
+        "parentPrompt": "Say: \"Let's tumble like pandas!\" Roll gently on the floor together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the panda?",
+            "choices": [{ "media": "panda", "correct": true }, { "media": "lion", "correct": false }],
+            "correctFeedback": "You found the panda!",
+            "gentleFeedback": "That's the lion. Here's the panda!"
+          },
+          {
+            "prompt": "Which pandas are sleeping?",
+            "choices": [{ "media": "panda-sleeping", "correct": true }, { "media": "elephant", "correct": false }],
+            "correctFeedback": "Shh... the pandas are sleeping.",
+            "gentleFeedback": "That's the elephant. Here's the panda!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What colors is a panda?\" Find black and white things together."
+      },
+      { "type": "celebrate", "narration": ["You met the panda!"] }
+    ],
+    "parentActivity": {
+      "title": "Panda picnic",
+      "instructions": "Have a pretend bamboo picnic with celery or carrot sticks. Munch slowly like pandas.",
+      "say": "\"Munch, munch! Is your bamboo yummy?\""
+    }
   }
 ]

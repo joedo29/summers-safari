@@ -2,11 +2,11 @@
 
 The native version, in Swift and SwiftUI. It reads its lessons, photos and sounds straight from the web app's folders (`../curriculum`, `../public`), so there is one copy of each.
 
-Twenty-four lessons: Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep and Mouse. Wolf, Dog, Cat, Horse, Sheep and Owl are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
+Thirty-four lessons: Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat and Panda. Wolf, Dog, Cat, Horse, Sheep, Owl and the last ten are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
 
 ## The games
 
-There are 192 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
+There are 272 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
 
 ## Use your own voice
 
@@ -46,7 +46,7 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 3. In `GameList.swift`, give it eight games of different kinds. The kinds are listed in `Games.swift`.
 4. Any picture that is not a file in `../public/photos` or `Art` needs a drawing in `Picture.swift`. Animals that games move around need a cutout in `Cutouts`.
 5. Run `./test.sh check`. It lists missing pictures and sounds, repeated games, and lines with no recording in Pip's voice, then record those with `voice/make.py`.
-6. Run `./test.sh pictures 24 24` (the new lesson's number, counting from 0) and look at the screenshots in `build/pictures`.
+6. Run `./test.sh pictures 34 34` (the new lesson's number, counting from 0) and look at the screenshots in `build/pictures`.
 
 Use only videos from a show's official channel that allow embedding.
 

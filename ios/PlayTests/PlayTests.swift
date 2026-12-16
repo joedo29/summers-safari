@@ -260,7 +260,7 @@ class WholeLesson: Play {
             while !(button.exists && button.isEnabled && button.isHittable) {
                 XCTAssertLessThan(Date().timeIntervalSince(start), 100, "the arrow never came")
                 sleep(3)
-                if app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Can you find' OR label BEGINSWITH 'Where '")).firstMatch.exists, !button.isEnabled {
+                if app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Can you find' OR label BEGINSWITH 'Where ' OR label BEGINSWITH 'Which '")).firstMatch.exists, !button.isEnabled {
                     at(0.5, 0.2).tap(); sleep(2); if !button.isEnabled { at(0.5, 0.75).tap() }
                 }
             }

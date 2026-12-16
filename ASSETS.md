@@ -89,6 +89,36 @@ All photos in `public/photos/` were cropped to a square, resized to 560 px and c
 | `owl.webp` | A close-up of a juvenile barn owl with a heart-shaped face and round eyes in a woodland setting. | Nilesh Shiragave | CC0 1.0 | <https://wordpress.org/photos/photo/898695ca58/> |
 | `owl-flying.webp` | Barn owl flying close up | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6040960/photo-image-public-domain-nature-bird> |
 | `owl-eyes.webp` | Free owl face image | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5903549/photo-image-face-light-public-domain> |
+| `giraffe.webp` | Giraffe Baby | Mathias Appel | CC0 1.0 | <https://www.flickr.com/photos/91501748@N07/18108248936> |
+| `giraffe-family.webp` | One adult one baby giraffe | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/3305667/free-photo-image-animals-kids-game-animal> |
+| `giraffe-eating.webp` | Giraffe eating leaves | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/3286772/free-photo-image-animal-brown-background-cc0> |
+| `monkey.webp` | Free baby rhesus macaque image | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5909623/photo-image-public-domain-tree-nature> |
+| `monkey-tree.webp` | Free curious squirrel monkey tree | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5925592/photo-image-background-public-domain-tree> |
+| `monkey-eating.webp` | A cute baby monkey happily munching on a ripe mango in a calm and natural setting. | Sujan Nagaju | CC0 1.0 | <https://wordpress.org/photos/photo/5916a13de6/> |
+| `bee.webp` | 20120106-OC-AMW-0084 | USDAgov | Public Domain Mark 1.0 | <https://www.flickr.com/photos/41284017@N08/7008313279> |
+| `bee-flying.webp` | A welcome visitor. | Bernard Spragg | CC0 1.0 | <https://www.flickr.com/photos/88123769@N02/23101201893> |
+| `bee-honeycomb.webp` | Close-up of a honeycomb structure with several bees on it, displaying the hexagonal cells with various shades of yellow and brown, some cells filled with honey. | mooyai | CC0 1.0 | <https://wordpress.org/photos/photo/87665e976f/> |
+| `zebra.webp` | Untitled | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6072867/free-public-domain-cc0-photo> |
+| `zebra-family.webp` | 2015_10_04_Mara_Live_JPEG_RESIZED_0019 | makeitkenya | Public Domain Mark 1.0 | <https://www.flickr.com/photos/132740829@N02/21428103303> |
+| `zebra-walking.webp` | Zebra-Kenya | chachasarra | Public Domain Mark 1.0 | <https://www.flickr.com/photos/82995800@N06/49429532133> |
+| `octopus.webp` | A rock octopus floating with curled tentacles on a coral reef | Nahuai Badiola | CC0 1.0 | <https://wordpress.org/photos/photo/8086a2144b/> |
+| `octopus-reef.webp` | Untitled | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/6049802/free-public-domain-cc0-photo> |
+| `octopus-shell.webp` | Coconut Octopus | Cyberminnie | Public Domain Mark 1.0 | <https://www.flickr.com/photos/30686127@N00/2934666574> |
+| `bear.webp` | American Black Bear Cub | U.S. Fish and Wildlife Service - Midwest Region | Public Domain Mark 1.0 | <https://www.flickr.com/photos/49208525@N08/20254986474> |
+| `bear-climbing.webp` | Black Bear Cubs | US Forest Service - Southern Region | Public Domain Mark 1.0 | <https://www.flickr.com/photos/125599739@N06/16549211704> |
+| `bear-fishing.webp` | Brown bear fishing in a river | National Park Service | CC0 1.0 | <https://www.rawpixel.com/image/4031138/photo-image-background-nature-food> |
+| `butterfly.webp` | Monarch butterfly on Cosmos. | Bernard Spragg | CC0 1.0 | <https://www.flickr.com/photos/88123769@N02/13702029713> |
+| `caterpillar.webp` | Caterpillar of Monarch Bufferfly. | Bernard Spragg | CC0 1.0 | <https://www.flickr.com/photos/88123769@N02/9100075792> |
+| `butterfly-leaf.webp` | Monarch butterfly stages of development | U. S. Fish and Wildlife Service - Northeast Region | Public Domain Mark 1.0 | <https://www.flickr.com/photos/43322816@N08/28273604424> |
+| `tiger.webp` | Siberian Tiger Cub | Mathias Appel | CC0 1.0 | <https://www.flickr.com/photos/91501748@N07/30198207126> |
+| `tiger-cubs.webp` | Siberian Tiger Cubs | Mathias Appel | CC0 1.0 | <https://www.flickr.com/photos/91501748@N07/30390260363> |
+| `tiger-sleepy.webp` | Tired Tiger Cub | Mathias Appel | CC0 1.0 | <https://www.flickr.com/photos/91501748@N07/29323748176> |
+| `goat.webp` | Baby Mountain Goat, Grass for Lunch, Bavaria | moonjazz | Public Domain Mark 1.0 | <https://www.flickr.com/photos/8398907@N02/4091733300> |
+| `goat-kid.webp` | Baby goats at the office | sarahstierch | CC0 1.0 | <https://www.flickr.com/photos/7633518@N08/54431496529> |
+| `goat-friends.webp` | Baby Goats Look Like Puppies | cogdogblog | CC0 1.0 | <https://www.flickr.com/photos/37996646802@N01/3475533702> |
+| `panda.webp` | Baby panda having a hard time climbing out of ditch after falling Giant Panda Breeding Center Chengdu China | amanderson2 | Public Domain Mark 1.0 | <https://www.flickr.com/photos/49399018@N00/24046918747> |
+| `panda-eating.webp` | Free panda eating bamboo image | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5914515/photo-image-background-public-domain-green> |
+| `panda-sleeping.webp` | Baby pandas, Chengdu Research Base | Not named by the source | CC0 1.0 | <https://www.rawpixel.com/image/5901061/photo-image-public-domain-baby-cute> |
 
 `same-gorillas.webp` and `gorilla-and-parrot.webp` are made from `gorilla.webp` and `parrot.webp`.
 
@@ -146,6 +176,11 @@ All sounds in `public/sounds/` were made mono, evened out to a gentle volume, fa
 | `horse-neigh.mp3` | G38-15-Perfect Horse Whinny.wav | craigsmith | CC0 1.0 | <https://freesound.org/people/craigsmith/sounds/437110> |
 | `sheep-baa.mp3` | Sheep Baa | emilyws | CC0 1.0 | <https://freesound.org/people/emilyws/sounds/414541> |
 | `owl-hoot.mp3` | owl hoot | gadzooks | CC0 1.0 | <https://freesound.org/people/gadzooks/sounds/326350> |
+| `tiger-roar.mp3` | Tiger Roar (Louisville Zoo) | lauramellis | CC0 1.0 | <https://freesound.org/people/lauramellis/sounds/263115> |
+| `bear-growl.mp3` | Grizzly Bear growl eating | Nivatius | CC0 1.0 | <https://freesound.org/people/Nivatius/sounds/519599> |
+| `bee-buzz.mp3` | Single bumblebee.WAV | VMan533 | CC0 1.0 | <https://freesound.org/people/VMan533/sounds/575899> |
+| `goat-bleat.mp3` | Single Goat Bleating 2x | Kinoton | CC0 1.0 | <https://freesound.org/people/Kinoton/sounds/581240> |
+| `monkey-ooh.mp3` | chimpanzee.wav | Radio_fragola_gorizia | CC0 1.0 | <https://freesound.org/people/Radio_fragola_gorizia/sounds/400085> |
 
 ## Original work
 

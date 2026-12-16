@@ -63,7 +63,8 @@ enum Library {
     /// To add a lesson: add its id here and describe its scene below.
     /// Its games go in GameList.swift.
     static let order = ["a23-d001", "a23-d004", "a23-d008", "a23-d015", "a23-d022", "a23-d025", "a23-d029", "a23-d032", "a23-d036", "a23-d039", "a23-d043", "a23-d046", "a23-d050", "a23-d141",
-                              "a23-d142", "a23-d011", "a23-d144", "a23-d018", "a23-d143", "a23-d053", "a23-d146", "a23-d057", "a23-d145", "a23-d060"]
+                              "a23-d142", "a23-d011", "a23-d144", "a23-d018", "a23-d143", "a23-d053", "a23-d146", "a23-d057", "a23-d145", "a23-d060",
+                              "a23-d147", "a23-d148", "a23-d149", "a23-d150", "a23-d151", "a23-d152", "a23-d153", "a23-d154", "a23-d155", "a23-d156"]
     static let extras: [String: LessonExtras] = [
         "a23-d001": LessonExtras(
             scene: .savanna, color: Color(hex: 0xF29A2E), playLine: "Tap the lion! Make the lion roar!",
@@ -161,6 +162,46 @@ enum Library {
             scene: .forest, color: Color(hex: 0x8B7A6A), playLine: "Tap the mouse! Make the mouse squeak!",
             video: Video(youtubeID: "2Ak-rGivF78", title: "The Farmer in the Dell", from: "Sesame Street"),
             distractors: ["rabbit", "owl"]),
+        "a23-d147": LessonExtras(
+            scene: .savanna, color: Color(hex: 0xE0A84A), playLine: "Tap the giraffe! Make the giraffe munch!",
+            video: Video(youtubeID: "DKoEtcMxySk", title: "Take a Safari!", from: "Sesame Street"),
+            distractors: ["elephant", "zebra"]),
+        "a23-d148": LessonExtras(
+            scene: .jungle, color: Color(hex: 0xB07A4A), playLine: "Tap the monkey! Make the monkey say ooh ooh!",
+            video: Video(youtubeID: "kDt6Awnex0A", title: "Kermit Counts Monkeys", from: "Sesame Street"),
+            distractors: ["gorilla", "parrot"]),
+        "a23-d149": LessonExtras(
+            scene: .garden, color: Color(hex: 0xE8B020), playLine: "Tap the bee! Make the bee buzz!",
+            video: Video(youtubeID: "azBiHYRV2Mw", title: "Honeybee Hullaballoo", from: "Sesame Street"),
+            distractors: ["ladybug", "butterfly"]),
+        "a23-d150": LessonExtras(
+            scene: .savanna, color: Color(hex: 0x4A4A5A), playLine: "Tap the zebra! Make the zebra run!",
+            video: Video(youtubeID: "pQZl9fRCQbo", title: "Z Zebra Song", from: "Sesame Street"),
+            distractors: ["horse", "giraffe"]),
+        "a23-d151": LessonExtras(
+            scene: .ocean, color: Color(hex: 0xE0607E), playLine: "Tap the octopus! Make the octopus wiggle!",
+            video: Video(youtubeID: "WXjbcANwKDw", title: "All Around the Ocean Song", from: "Sesame Street"),
+            distractors: ["fish", "shark"]),
+        "a23-d152": LessonExtras(
+            scene: .forest, color: Color(hex: 0x7A5240), playLine: "Tap the bear! Make the bear growl!",
+            video: Video(youtubeID: "tCkxFH1ZEEY", title: "Dance Like a Bear!", from: "Sesame Street"),
+            distractors: ["dog", "gorilla"]),
+        "a23-d153": LessonExtras(
+            scene: .garden, color: Color(hex: 0xF08A3C), playLine: "Tap the butterfly! Make the butterfly flutter!",
+            video: Video(youtubeID: "g99MjixGoFo", title: "Little Butterfly Friend Song", from: "Sesame Street"),
+            distractors: ["bee", "ladybug"]),
+        "a23-d154": LessonExtras(
+            scene: .jungle, color: Color(hex: 0xF07A2A), playLine: "Tap the tiger! Make the tiger roar!",
+            video: Video(youtubeID: "quO4OFOEwzk", title: "Cookie Monster Tiger Song", from: "Sesame Street"),
+            distractors: ["lion", "zebra"]),
+        "a23-d155": LessonExtras(
+            scene: .farm, color: Color(hex: 0x8FAF5A), playLine: "Tap the goat! Make the goat say maa!",
+            video: Video(youtubeID: "dd-h55lANuQ", title: "Animals on the Farm", from: "Sesame Street"),
+            distractors: ["sheep", "cow"]),
+        "a23-d156": LessonExtras(
+            scene: .jungle, color: Color(hex: 0x4F5B66), playLine: "Tap the panda! Make the panda tumble!",
+            video: Video(youtubeID: "u6yxtKCcO4Y", title: "Do the Bear with Baby Bear", from: "Sesame Street"),
+            distractors: ["bear", "penguin"]),
     ]
     static let lessons: [Lesson] = {
         let all = ["lessons", "more-lessons"].flatMap { file -> [Lesson] in
