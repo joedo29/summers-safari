@@ -1,33 +1,47 @@
 import SwiftUI
 
+/// The home screen: an adventure map. Each place is a band of color with its animals
+/// on one winding trail. Animals she has met have a star, the next one is big with a
+/// Play button, and the ones still to meet are shadows she can tap anyway.
 struct HomeView: View {
     @AppStorage("finished") private var finished = ""
     @State private var playing: Visit?
     @State private var arrived = false
+    @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
-        ZStack {
-            SceneView(kind: .savanna)
-            ScrollView(showsIndicators: false) { VStack(spacing: 18) {
-                Text("Summer's Safari")
-                    .font(.system(size: 40, weight: .black, design: .rounded))
-                    .foregroundStyle(Color.ink)
-                    .minimumScaleFactor(0.7).lineLimit(1)
-                    .padding(.top, 12)
-                Pip().frame(height: 170)
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 16) {
-                    ForEach(Array(Library.lessons.enumerated()), id: \.element.id) { i, lesson in
-                        Button { playing = Visit(lesson) } label: { card(lesson) }
-                            .buttonStyle(Squish())
-                            .offset(x: arrived ? 0 : (i % 2 == 0 ? -500 : 500))
-                            .animation(.spring(duration: 0.8, bounce: 0.35).delay(0.12 * Double(min(i, 5))), value: arrived)
+        GeometryReader { screen in
+            let map = MapLayout(width: screen.size.width, top: screen.safeAreaInsets.top + 86)
+            ScrollViewReader { scroller in
+                ScrollView(showsIndicators: false) {
+                    ZStack(alignment: .topLeading) {
+                        MapBackground(map: map).frame(width: map.width, height: map.height)
+                        ForEach(map.places, id: \.place.name) { band in
+                            Text(band.place.name)
+                                .font(.system(size: 30, weight: .heavy, design: .rounded))
+                                .foregroundStyle(Color(hex: band.place.label))
+                                .frame(width: 200, height: 44)
+                                .place(CGPoint(x: band.labelX, y: band.top + 44), 200, 44)
+                                .accessibilityAddTraits(.isHeader)
+                        }
+                        ForEach(map.stops, id: \.lesson.id) { stop in
+                            stopView(stop).frame(width: 190, height: 200).place(stop.point, 190, 200).id(stop.lesson.id)
+                        }
                     }
+                    .frame(width: map.width, height: map.height)
                 }
-                GrownUpsButton().padding(.top, 8)
+                .ignoresSafeArea(edges: .top)
+                .onAppear {
+                    arrived = true
+                    if let next = nextLesson { scroller.scrollTo(next, anchor: .center) }
+                }
+                .onChange(of: finished) { _, _ in
+                    if let next = nextLesson { withAnimation(.easeInOut(duration: 0.8).delay(0.6)) { scroller.scrollTo(next, anchor: .center) } }
+                }
             }
-            .padding(.horizontal, 20).padding(.bottom, 20) }
+            .overlay(alignment: .top) { topBar.padding(.horizontal, 16).padding(.top, 6) }
         }
-        .onAppear { arrived = true }
+        .background(Color.cream)
         .fullScreenCover(item: $playing) { visit in
             LessonView(visit) { done in
                 if done, !finished.contains(visit.lesson.id) { finished += visit.lesson.id + " " }
@@ -36,29 +50,278 @@ struct HomeView: View {
         }
     }
 
-    private func card(_ lesson: Lesson) -> some View {
-        let color = Library.extras[lesson.id]!.color
-        return Picture(name: lesson.animal.lowercased())
-            .aspectRatio(1, contentMode: .fit)
-            .overlay(alignment: .bottomLeading) {
-                Text(lesson.animal)
-                    .font(.system(size: 23, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+    /// The first lesson, in teaching order, that she hasn't finished.
+    private var nextLesson: String? { Library.order.first { !finished.contains($0) } }
+
+    private var topBar: some View {
+        HStack {
+            HStack(spacing: 8) {
+                Pip().frame(width: 40, height: 50)
+                Text("Hello, explorer!")
+                    .font(.system(size: 21, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
                     .lineLimit(1).minimumScaleFactor(0.7)
-                    .padding(.horizontal, 14).padding(.vertical, 5)
-                    .background(color, in: Capsule()).padding(12)
             }
-            .overlay(alignment: .topTrailing) {
-                if finished.contains(lesson.id) {
-                    Image(systemName: "pawprint.fill").font(.system(size: 24)).foregroundStyle(.white)
-                        .padding(10).background(Color(hex: 0x2F9B46), in: Circle()).padding(12)
-                        .accessibilityLabel("Played")
+            .padding(.leading, 8).padding(.trailing, 18).frame(height: 58)
+            .background(.white, in: Capsule())
+            .shadow(color: Color.ink.opacity(0.15), radius: 0, y: 3)
+            .accessibilityElement(children: .combine)
+            Spacer(minLength: 12)
+            GrownUpsButton(compact: true)
+        }
+    }
+
+    @ViewBuilder private func stopView(_ stop: MapLayout.Stop) -> some View {
+        let lesson = stop.lesson
+        let met = finished.contains(lesson.id)
+        let next = lesson.id == nextLesson
+        let delay = still ? 0 : 0.05 * Double(min(stop.index, 12))
+        Button { playing = Visit(lesson) } label: {
+            VStack(spacing: -10) {
+                Stop(animal: lesson.animal.lowercased(), kind: next ? .next : met ? .met : .waiting, tint: Color(hex: Place.of(Library.extras[lesson.id]!.scene).label))
+                if next {
+                    Label("Play", systemImage: "play.fill")
+                        .font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                        .padding(.horizontal, 22).frame(height: 50)
+                        .background(Color(hex: 0xF28C28), in: Capsule())
+                        .shadow(color: Color(hex: 0xB85F0F), radius: 0, y: 4)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 32))
-            .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(.white, lineWidth: 6))
-            .shadow(color: .black.opacity(0.2), radius: 8, y: 5)
-            .contentShape(Rectangle())
-            .accessibilityElement(children: .combine)
+        }
+        .buttonStyle(Squish())
+        .accessibilityLabel(lesson.animal)
+        .accessibilityValue(next ? "Play next" : met ? "Played" : "Not played yet")
+        .scaleEffect(arrived ? 1 : 0.2).opacity(arrived ? 1 : 0)
+        .animation(.spring(duration: 0.6, bounce: 0.45).delay(delay), value: arrived)
+    }
+}
+
+/// One animal on the trail.
+private struct Stop: View {
+    enum Kind { case met, next, waiting }
+    let animal: String
+    let kind: Kind
+    let tint: Color
+    @State private var pulse = false
+    @Environment(\.accessibilityReduceMotion) private var still
+
+    var body: some View {
+        let size: CGFloat = kind == .next ? 136 : kind == .met ? 96 : 84
+        ZStack {
+            if kind == .next {
+                Circle().fill(Color(hex: 0xF28C28).opacity(0.25))
+                    .frame(width: size + 26, height: size + 26)
+                    .scaleEffect(pulse ? 1.12 : 0.96)
+                    .animation(still ? nil : .easeInOut(duration: 1.1).repeatForever(autoreverses: true), value: pulse)
+            }
+            Circle().fill(kind == .waiting ? Color(hex: 0xFFFDF6) : .white)
+            if kind == .waiting {
+                Circle().strokeBorder(tint.opacity(0.45), style: StrokeStyle(lineWidth: 4, dash: [8, 7]))
+            } else {
+                Circle().strokeBorder(kind == .next ? Color(hex: 0xF28C28) : Color.sun, lineWidth: kind == .next ? 7 : 5)
+            }
+            picture.padding(size * 0.13)
+        }
+        .frame(width: size, height: size)
+        .shadow(color: Color.ink.opacity(kind == .waiting ? 0 : 0.15), radius: 0, y: 5)
+        .overlay(alignment: .topTrailing) {
+            if kind == .met {
+                Image(systemName: "star.fill").font(.system(size: 17, weight: .bold)).foregroundStyle(.white)
+                    .frame(width: 34, height: 34).background(Color.sun, in: Circle())
+                    .overlay(Circle().strokeBorder(.white, lineWidth: 3))
+                    .offset(x: 6, y: -4)
+                    .transition(.scale.animation(.spring(bounce: 0.6)))
+            }
+        }
+        .onAppear { pulse = true }
+    }
+
+    @ViewBuilder private var picture: some View {
+        if let cut = Picture.load(animal, from: ["Cutouts"]) {
+            if kind == .waiting {
+                Image(uiImage: cut).resizable().renderingMode(.template).scaledToFit().foregroundStyle(tint.opacity(0.35))
+            } else {
+                Image(uiImage: cut).resizable().scaledToFit()
+            }
+        } else {
+            Picture(name: animal).clipShape(Circle()).saturation(kind == .waiting ? 0 : 1).opacity(kind == .waiting ? 0.4 : 1)
+        }
+    }
+}
+
+/// A place on the map, with its colors.
+struct Place {
+    let name: String
+    let ground: UInt32
+    let label: UInt32
+
+    static func of(_ scene: SceneKind) -> Place {
+        switch scene {
+        case .savanna: Place(name: "Savanna", ground: 0xFBE3A6, label: 0x7A4D0C)
+        case .pond: Place(name: "Pond", ground: 0xC4E6CF, label: 0x23603F)
+        case .ice: Place(name: "Snow and Ice", ground: 0xE2F1FA, label: 0x245C82)
+        case .farm: Place(name: "Farm", ground: 0xE6EDB6, label: 0x4E5E14)
+        case .ocean: Place(name: "Ocean", ground: 0xA9D8F2, label: 0x15527D)
+        case .jungle: Place(name: "Jungle", ground: 0xBFE3A1, label: 0x285E23)
+        case .longAgo: Place(name: "Long Ago", ground: 0xF6CFB3, label: 0x823717)
+        case .forest: Place(name: "Forest", ground: 0xD3CDEE, label: 0x433B78)
+        case .garden: Place(name: "Garden", ground: 0xF8D9E5, label: 0x8E2C57)
+        }
+    }
+}
+
+/// Where everything goes on the map. Places come in the order she first meets them;
+/// inside a place, animals keep their teaching order.
+struct MapLayout {
+    struct Band { let place: Place; let scene: SceneKind; let top, height, labelX: CGFloat }
+    struct Stop { let lesson: Lesson; let point: CGPoint; let index: Int }
+
+    let width: CGFloat
+    private(set) var height: CGFloat = 0
+    private(set) var places: [Band] = []
+    private(set) var stops: [Stop] = []
+
+    private static let header: CGFloat = 96, step: CGFloat = 150, footer: CGFloat = 40
+    private static let lanes: [CGFloat] = [0.32, 0.68, 0.44, 0.72, 0.28, 0.6]
+
+    init(width: CGFloat, top: CGFloat) {
+        self.width = width
+        var scenes: [SceneKind] = []
+        var groups: [SceneKind: [Lesson]] = [:]
+        for lesson in Library.lessons {
+            let scene = Library.extras[lesson.id]!.scene
+            if groups[scene] == nil { scenes.append(scene) }
+            groups[scene, default: []].append(lesson)
+        }
+        var y = top, lane = 0
+        for (b, scene) in scenes.enumerated() {
+            let lessons = groups[scene]!
+            let bandTop = b == 0 ? 0 : y
+            let start = b == 0 ? top : y
+            for (k, lesson) in lessons.enumerated() {
+                let x = width * Self.lanes[lane % Self.lanes.count]
+                stops.append(Stop(lesson: lesson, point: CGPoint(x: x, y: start + Self.header + Self.step * CGFloat(k) + 30), index: stops.count))
+                lane += 1
+            }
+            let bottom = start + Self.header + Self.step * CGFloat(lessons.count) + Self.footer
+            // The label sits on the side the first animal isn't on.
+            let first = stops[stops.count - lessons.count].point.x
+            places.append(Band(place: .of(scene), scene: scene, top: start, height: bottom - bandTop, labelX: first < width / 2 ? width * 0.7 : width * 0.3))
+            y = bottom
+        }
+        height = y + 60
+    }
+}
+
+/// The colored bands, a few things drawn in each place, and the dotted trail.
+private struct MapBackground: View {
+    let map: MapLayout
+
+    var body: some View {
+        Canvas { g, size in
+            for (i, band) in map.places.enumerated() {
+                let top = i == 0 ? 0 : band.top
+                var shape = Path()
+                if i == 0 {
+                    shape.addRect(CGRect(x: 0, y: 0, width: size.width, height: band.top + band.height))
+                } else {
+                    // A wavy edge where one place meets the next.
+                    shape.move(to: CGPoint(x: 0, y: top + 10))
+                    shape.addCurve(to: CGPoint(x: size.width, y: top + 6),
+                                   control1: CGPoint(x: size.width * 0.3, y: top - 22), control2: CGPoint(x: size.width * 0.65, y: top + 34))
+                    shape.addLine(to: CGPoint(x: size.width, y: size.height))
+                    shape.addLine(to: CGPoint(x: 0, y: size.height))
+                    shape.closeSubpath()
+                }
+                g.fill(shape, with: .color(Color(hex: band.place.ground)))
+                decorate(g, band, size.width)
+            }
+            // The trail joins every animal, from place to place.
+            let points = map.stops.map(\.point)
+            guard let first = points.first else { return }
+            var trail = Path()
+            trail.move(to: first)
+            for (a, b) in zip(points, points.dropFirst()) {
+                let mid = (a.y + b.y) / 2
+                trail.addCurve(to: b, control1: CGPoint(x: a.x, y: mid), control2: CGPoint(x: b.x, y: mid))
+            }
+            g.stroke(trail, with: .color(.white.opacity(0.75)), style: StrokeStyle(lineWidth: 18, lineCap: .round))
+            g.stroke(trail, with: .color(Color.ink.opacity(0.3)), style: StrokeStyle(lineWidth: 5, lineCap: .round, dash: [2, 16]))
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// One or two simple things, at the edges, so the trail stays clear.
+    private func decorate(_ g: GraphicsContext, _ band: MapLayout.Band, _ w: CGFloat) {
+        let left = band.labelX > w / 2 ? 0.08 : 0.92
+        let x = w * left, y = band.top + band.height * 0.62
+        switch band.scene {
+        case .savanna:
+            g.fill(Path(ellipseIn: CGRect(x: -22, y: band.top + band.height * 0.08 + 60, width: 70, height: 70)), with: .color(.sun))
+            g.stroke(path { $0.move(to: CGPoint(x: x, y: y + 50)); $0.addLine(to: CGPoint(x: x + 4, y: y)) }, with: .color(Color(hex: 0x8A5A12)), lineWidth: 6)
+            g.fill(Path(ellipseIn: CGRect(x: x - 34, y: y - 12, width: 76, height: 22)), with: .color(Color(hex: 0x7E9B3E)))
+        case .jungle:
+            palm(g, x, y)
+        case .ocean:
+            for k in 0..<3 { wave(g, x - 30, y + CGFloat(k) * 26) }
+        case .pond:
+            g.fill(Path(ellipseIn: CGRect(x: x - 34, y: y, width: 68, height: 24)), with: .color(Color(hex: 0x5FAF6B)))
+            g.fill(Path(ellipseIn: CGRect(x: x - 20, y: y + 40, width: 44, height: 16)), with: .color(Color(hex: 0x5FAF6B)))
+        case .ice:
+            snowflake(g, x, y)
+        case .farm:
+            for k in 0..<3 { g.fill(Path(roundedRect: CGRect(x: x - 34 + CGFloat(k) * 26, y: y, width: 12, height: 50), cornerRadius: 4), with: .color(.white)) }
+            g.fill(Path(CGRect(x: x - 40, y: y + 14, width: 80, height: 9)), with: .color(.white))
+        case .longAgo:
+            g.fill(path { $0.move(to: CGPoint(x: x - 46, y: y + 50)); $0.addLine(to: CGPoint(x: x - 12, y: y - 10)); $0.addLine(to: CGPoint(x: x + 12, y: y - 10)); $0.addLine(to: CGPoint(x: x + 46, y: y + 50)) }, with: .color(Color(hex: 0xA0654A)))
+            g.fill(Path(ellipseIn: CGRect(x: x - 14, y: y - 30, width: 28, height: 22)), with: .color(Color(hex: 0xF28C28)))
+        case .forest:
+            for k in 0..<2 {
+                let px = x + CGFloat(k) * 30 - 15, py = y + CGFloat(k) * 18
+                g.fill(path { $0.move(to: CGPoint(x: px, y: py - 40)); $0.addLine(to: CGPoint(x: px + 22, y: py + 20)); $0.addLine(to: CGPoint(x: px - 22, y: py + 20)) }, with: .color(Color(hex: 0x3E6B52)))
+            }
+        case .garden:
+            for k in 0..<3 { flower(g, x - 24 + CGFloat(k) * 24, y + CGFloat(k % 2) * 22) }
+        }
+    }
+
+    private func path(_ build: (inout Path) -> Void) -> Path { var p = Path(); build(&p); return p }
+
+    private func palm(_ g: GraphicsContext, _ x: CGFloat, _ y: CGFloat) {
+        let green = GraphicsContext.Shading.color(Color(hex: 0x3F7D3A))
+        let style = StrokeStyle(lineWidth: 7, lineCap: .round)
+        g.stroke(path { $0.move(to: CGPoint(x: x, y: y + 60)); $0.addQuadCurve(to: CGPoint(x: x + 6, y: y - 20), control: CGPoint(x: x - 8, y: y + 20)) }, with: green, style: style)
+        for dx: CGFloat in [-34, 34] {
+            g.stroke(path { $0.move(to: CGPoint(x: x + 6, y: y - 20)); $0.addQuadCurve(to: CGPoint(x: x + 6 + dx, y: y - 6), control: CGPoint(x: x + 6 + dx / 2, y: y - 40)) }, with: green, style: style)
+        }
+    }
+
+    private func wave(_ g: GraphicsContext, _ x: CGFloat, _ y: CGFloat) {
+        g.stroke(path { $0.move(to: CGPoint(x: x, y: y)); $0.addQuadCurve(to: CGPoint(x: x + 30, y: y), control: CGPoint(x: x + 15, y: y - 14)); $0.addQuadCurve(to: CGPoint(x: x + 60, y: y), control: CGPoint(x: x + 45, y: y + 14)) },
+                 with: .color(Color(hex: 0x6CB4E2)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+    }
+
+    private func snowflake(_ g: GraphicsContext, _ x: CGFloat, _ y: CGFloat) {
+        for k in 0..<3 {
+            let a = Double(k) * .pi / 3
+            g.stroke(path { $0.move(to: CGPoint(x: x - 26 * cos(a), y: y - 26 * sin(a))); $0.addLine(to: CGPoint(x: x + 26 * cos(a), y: y + 26 * sin(a))) },
+                     with: .color(Color(hex: 0x8CC3E6)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+        }
+    }
+
+    private func flower(_ g: GraphicsContext, _ x: CGFloat, _ y: CGFloat) {
+        g.stroke(path { $0.move(to: CGPoint(x: x, y: y + 8)); $0.addLine(to: CGPoint(x: x, y: y + 40)) }, with: .color(Color(hex: 0x4F9A4A)), lineWidth: 4)
+        for k in 0..<5 {
+            let a = Double(k) * 2 * .pi / 5
+            g.fill(Path(ellipseIn: CGRect(x: x + 9 * cos(a) - 7, y: y + 9 * sin(a) - 7, width: 14, height: 14)), with: .color(Color(hex: 0xE57FA4)))
+        }
+        g.fill(Path(ellipseIn: CGRect(x: x - 5, y: y - 5, width: 10, height: 10)), with: .color(.sun))
+    }
+}
+
+extension View {
+    /// Puts a view of this size with its center at a point on the map, in a way scrolling understands.
+    func place(_ point: CGPoint, _ width: CGFloat, _ height: CGFloat) -> some View {
+        alignmentGuide(.leading) { _ in -(point.x - width / 2) }.alignmentGuide(.top) { _ in -(point.y - height / 2) }
     }
 }
 

@@ -275,3 +275,18 @@ class WholeLesson: Play {
 final class NewestLesson: WholeLesson {
     override func testWholeLesson() { playLesson("last") }
 }
+
+/// The map at home: what she has played, what's next, and that tapping an animal starts its lesson.
+final class Home: Play {
+    func testMap() {
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-finished", "a23-d001 a23-d004 "]; app.launch()
+        let elephant = app.buttons["Elephant"]
+        XCTAssertTrue(elephant.waitForExistence(timeout: 10))
+        XCTAssertEqual(elephant.value as? String, "Play next")
+        XCTAssertEqual(app.buttons["Lion"].value as? String, "Played")
+        XCTAssertEqual(app.buttons["Giraffe"].value as? String, "Not played yet")
+        elephant.tap()
+        expect("Pip feels the ground shake", within: 10)
+    }
+}

@@ -4,7 +4,7 @@
 #   ./test.sh check              Every lesson: pictures, sounds, Pip's voice, games and shuffling. About a minute.
 #   ./test.sh pictures 14 23     A screenshot of every game in lessons 14 to 23 (counting from 0), in build/pictures.
 #   ./test.sh games              Plays one game of every kind, a whole lesson and the newest lesson, on six simulators at once. About 7 minutes.
-#   ./test.sh games Tapping      Just one group (Drawing, Dragging, Tapping, Choosing, WholeLesson, NewestLesson),
+#   ./test.sh games Tapping      Just one group (Drawing, Dragging, Tapping, Choosing, WholeLesson, NewestLesson, Home),
 #   ./test.sh games Tapping/testHatch   or just one game.
 #
 # Adding lessons only adds words and pictures, so `check` and `pictures` for the new lessons are

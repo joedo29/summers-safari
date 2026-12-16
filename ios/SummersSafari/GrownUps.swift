@@ -7,13 +7,22 @@ struct GrownUpsButton: View {
     @State private var open = false
     @State private var sum = (3, 4)
     @State private var offsets = [-2, 0, 3]
+    /// A small round lock, for the top of the map.
+    var compact = false
 
     var body: some View {
         Button { sum = (Int.random(in: 3...6), Int.random(in: 4...8)); offsets.shuffle(); asking = true } label: {
-            Label("Grown-ups", systemImage: "gearshape.fill")
-                .font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
-                .padding(.horizontal, 16).frame(height: 46)
-                .background(.white.opacity(0.85), in: Capsule())
+            if compact {
+                Image(systemName: "lock.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(Color.ink)
+                    .frame(width: 52, height: 52).background(.white, in: Circle())
+                    .shadow(color: Color.ink.opacity(0.15), radius: 0, y: 3)
+                    .accessibilityLabel("Grown-ups")
+            } else {
+                Label("Grown-ups", systemImage: "gearshape.fill")
+                    .font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
+                    .padding(.horizontal, 16).frame(height: 46)
+                    .background(.white.opacity(0.85), in: Capsule())
+            }
         }
         .buttonStyle(Squish())
         .alert("For grown-ups: what is \(sum.0) + \(sum.1)?", isPresented: $asking) {
