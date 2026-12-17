@@ -14,8 +14,7 @@ struct GrownUpsButton: View {
         Button { sum = (Int.random(in: 3...6), Int.random(in: 4...8)); offsets.shuffle(); asking = true } label: {
             if compact {
                 Image(systemName: "lock.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(Color.ink)
-                    .frame(width: 52, height: 52).background(.white, in: Circle())
-                    .shadow(color: Color.ink.opacity(0.15), radius: 0, y: 3)
+                    .frame(width: 52, height: 52).chunky(Circle(), fill: .white, edge: Color(hex: 0xE4DCCB))
                     .accessibilityLabel("Grown-ups")
             } else {
                 Label("Grown-ups", systemImage: "gearshape.fill")

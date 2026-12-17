@@ -72,16 +72,16 @@ struct HomeView: View {
                     }
                     .foregroundStyle(on ? .white : Color(hex: s.color))
                     .frame(maxWidth: .infinity).frame(height: 66)
-                    .background(on ? Color(hex: s.color) : Color(hex: 0xF3EEE2), in: RoundedRectangle(cornerRadius: 20))
+                    .chunky(RoundedRectangle(cornerRadius: 20), fill: on ? Color(hex: s.color) : Color(hex: 0xF6F1E6),
+                            edge: on ? Color(hex: s.color).mix(.black, 0.25) : Color(hex: 0xE4DCCB))
                 }
                 .buttonStyle(Squish())
                 .accessibilityLabel(s.title)
                 .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
-        .padding(8)
-        .background(.white, in: RoundedRectangle(cornerRadius: 30))
-        .shadow(color: Color.ink.opacity(0.15), radius: 0, y: 3)
+        .padding(.horizontal, 8).padding(.top, 8).padding(.bottom, 12)
+        .chunky(RoundedRectangle(cornerRadius: 30), fill: .white, edge: Color(hex: 0xE4DCCB))
     }
 
     private var topBar: some View {
@@ -93,8 +93,7 @@ struct HomeView: View {
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
             .padding(.leading, 8).padding(.trailing, 18).frame(height: 58)
-            .background(.white, in: Capsule())
-            .shadow(color: Color.ink.opacity(0.15), radius: 0, y: 3)
+            .chunky(Capsule(), fill: .white, edge: Color(hex: 0xE4DCCB))
             .accessibilityElement(children: .combine)
             Spacer(minLength: 12)
             GrownUpsButton(compact: true)
@@ -113,8 +112,7 @@ struct HomeView: View {
                     Label("Play", systemImage: "play.fill")
                         .font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(.white)
                         .padding(.horizontal, 22).frame(height: 50)
-                        .background(Color(hex: 0xF28C28), in: Capsule())
-                        .shadow(color: Color(hex: 0xB85F0F), radius: 0, y: 4)
+                        .chunky(Capsule(), fill: Color(hex: 0xF28C28), edge: Color(hex: 0xB85F0F), depth: 5)
                 }
             }
         }
@@ -144,6 +142,7 @@ private struct Stop: View {
                     .scaleEffect(pulse ? 1.12 : 0.96)
                     .animation(still ? nil : .easeInOut(duration: 1.1).repeatForever(autoreverses: true), value: pulse)
             }
+            if kind != .waiting { Circle().fill(Color(hex: 0xE4DCCB)).offset(y: 5) }
             Circle().fill(kind == .waiting ? Color(hex: 0xFFFDF6) : .white)
             if kind == .waiting {
                 Circle().strokeBorder(tint.opacity(0.45), style: StrokeStyle(lineWidth: 4, dash: [8, 7]))
@@ -153,7 +152,6 @@ private struct Stop: View {
             picture.padding(size * 0.13)
         }
         .frame(width: size, height: size)
-        .shadow(color: Color.ink.opacity(kind == .waiting ? 0 : 0.15), radius: 0, y: 5)
         .overlay(alignment: .topTrailing) {
             if kind == .met {
                 Image(systemName: "star.fill").font(.system(size: 17, weight: .bold)).foregroundStyle(.white)
@@ -373,6 +371,25 @@ extension View {
     /// Puts a view of this size with its center at a point on the map, in a way scrolling understands.
     func place(_ point: CGPoint, _ width: CGFloat, _ height: CGFloat) -> some View {
         alignmentGuide(.leading) { _ in -(point.x - width / 2) }.alignmentGuide(.top) { _ in -(point.y - height / 2) }
+    }
+}
+
+extension View {
+    /// A flat button face with a solid darker edge underneath, drawn as its own shape so
+    /// the words and pictures on top stay crisp (a SwiftUI shadow would copy them too).
+    func chunky<S: Shape>(_ shape: S, fill: Color, edge: Color, depth: CGFloat = 4) -> some View {
+        background { ZStack { shape.fill(edge).offset(y: depth); shape.fill(fill) } }
+    }
+}
+
+extension Color {
+    /// This color blended toward another by `amount` (0...1).
+    func mix(_ other: Color, _ amount: Double) -> Color {
+        let a = UIColor(self), b = UIColor(other)
+        var (r1, g1, b1, a1, r2, g2, b2, a2): (CGFloat, CGFloat, CGFloat, CGFloat, CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0, 0, 0, 0, 0)
+        a.getRed(&r1, green: &g1, blue: &b1, alpha: &a1); b.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        let t = CGFloat(amount)
+        return Color(red: r1 + (r2 - r1) * t, green: g1 + (g2 - g1) * t, blue: b1 + (b2 - b1) * t)
     }
 }
 
