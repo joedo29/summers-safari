@@ -8,6 +8,8 @@ Thirty-four lessons: Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shar
 
 The home screen is an adventure map: each place (Savanna, Pond, Farm, Ocean and so on) is a band of color with its animals on one winding trail, in the order she first meets them. Animals she has played have a star, the next one is big with a Play button and the map scrolls to it, and the rest are shadows she can still tap. A new lesson's place comes from its `scene` in `Lessons.swift`.
 
+Along the bottom are four subjects: Animals, Colors, Numbers and Shapes. Each has its own trail and its own next lesson. A lesson's subject comes from its id: `col-`, `num-` and `shp-` lessons are colors, numbers and shapes, and everything else is an animal. Those lessons use the `playroom` scene, have no video, and draw their pictures in `Picture.swift` (colors, shapes and numbers by name, and any emoji, like `🦆🦆🦆` for three ducks), so they need no photos.
+
 There are 272 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
 
 ## Use your own voice
@@ -48,7 +50,7 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 3. In `GameList.swift`, give it eight games of different kinds. The kinds are listed in `Games.swift`.
 4. Any picture that is not a file in `../public/photos` or `Art` needs a drawing in `Picture.swift`. Animals that games move around need a cutout in `Cutouts`.
 5. Run `./test.sh check`. It lists missing pictures and sounds, repeated games, and lines with no recording in Pip's voice, then record those with `voice/make.py`.
-6. Run `./test.sh pictures 34 34` (the new lesson's number, counting from 0) and look at the screenshots in `build/pictures`.
+6. Run `./test.sh pictures 45 45` (the new lesson's number, counting from 0) and look at the screenshots in `build/pictures`.
 
 Use only videos from a show's official channel that allow embedding.
 

@@ -43,9 +43,9 @@ extension Lesson {
             }
         }
         // A look back at the lesson before this one.
-        if let i = Library.order.firstIndex(of: id), i > 0, let old = Library.lessons.first(where: { $0.id == Library.order[i - 1] })?.reviewPrompt { pages.append(.ask(old, extra: nil, parent: nil)) }
+        if let i = Library.order.firstIndex(of: id), i > 0, Subject.of(Library.order[i - 1]) == Subject.of(id), let old = Library.lessons.first(where: { $0.id == Library.order[i - 1] })?.reviewPrompt { pages.append(.ask(old, extra: nil, parent: nil)) }
         if let line = step("celebrate")?.narration?.first { pages.append(.celebrate(line)) }
-        pages.append(.video(extras.video))
+        if let video = extras.video { pages.append(.video(video)) }
         pages.append(.together(parentActivity))
         return pages
     }

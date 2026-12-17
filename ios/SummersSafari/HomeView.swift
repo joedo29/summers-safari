@@ -5,13 +5,14 @@ import SwiftUI
 /// Play button, and the ones still to meet are shadows she can tap anyway.
 struct HomeView: View {
     @AppStorage("finished") private var finished = ""
+    @AppStorage("subject") private var subject = Subject.animals
     @State private var playing: Visit?
     @State private var arrived = false
     @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
         GeometryReader { screen in
-            let map = MapLayout(width: screen.size.width, top: screen.safeAreaInsets.top + 86)
+            let map = MapLayout(width: screen.size.width, top: screen.safeAreaInsets.top + 86, subject: subject, least: screen.size.height + screen.safeAreaInsets.top)
             ScrollViewReader { scroller in
                 ScrollView(showsIndicators: false) {
                     ZStack(alignment: .topLeading) {
@@ -38,8 +39,14 @@ struct HomeView: View {
                 .onChange(of: finished) { _, _ in
                     if let next = nextLesson { withAnimation(.easeInOut(duration: 0.8).delay(0.6)) { scroller.scrollTo(next, anchor: .center) } }
                 }
+                .onChange(of: subject) { _, _ in
+                    arrived = false
+                    withAnimation(nil) { scroller.scrollTo(nextLesson ?? map.stops.first?.lesson.id, anchor: .center) }
+                    DispatchQueue.main.async { arrived = true }
+                }
             }
             .overlay(alignment: .top) { topBar.padding(.horizontal, 16).padding(.top, 6) }
+            .overlay(alignment: .bottom) { dock.padding(.horizontal, 14).padding(.bottom, 4) }
         }
         .background(Color.cream)
         .fullScreenCover(item: $playing) { visit in
@@ -50,8 +57,32 @@ struct HomeView: View {
         }
     }
 
-    /// The first lesson, in teaching order, that she hasn't finished.
-    private var nextLesson: String? { Library.order.first { !finished.contains($0) } }
+    /// The first lesson of this subject, in teaching order, that she hasn't finished.
+    private var nextLesson: String? { Library.order.first { Subject.of($0) == subject && !finished.contains($0) } }
+
+    /// Animals, Colors, Numbers, Shapes: each has its own trail.
+    private var dock: some View {
+        HStack(spacing: 6) {
+            ForEach(Subject.allCases, id: \.self) { s in
+                let on = s == subject
+                Button { if !on { withAnimation(.spring(duration: 0.35)) { subject = s } } } label: {
+                    VStack(spacing: 3) {
+                        Image(systemName: s.icon).font(.system(size: 24, weight: .bold))
+                        Text(s.title).font(.system(size: 14, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    .foregroundStyle(on ? .white : Color(hex: s.color))
+                    .frame(maxWidth: .infinity).frame(height: 66)
+                    .background(on ? Color(hex: s.color) : Color(hex: 0xF3EEE2), in: RoundedRectangle(cornerRadius: 20))
+                }
+                .buttonStyle(Squish())
+                .accessibilityLabel(s.title)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(8)
+        .background(.white, in: RoundedRectangle(cornerRadius: 30))
+        .shadow(color: Color.ink.opacity(0.15), radius: 0, y: 3)
+    }
 
     private var topBar: some View {
         HStack {
@@ -165,6 +196,16 @@ struct Place {
         case .longAgo: Place(name: "Long Ago", ground: 0xF6CFB3, label: 0x823717)
         case .forest: Place(name: "Forest", ground: 0xD3CDEE, label: 0x433B78)
         case .garden: Place(name: "Garden", ground: 0xF8D9E5, label: 0x8E2C57)
+        case .playroom: Place(name: "Playroom", ground: 0xFFE4EF, label: 0x8E2C57)
+        }
+    }
+
+    static func of(_ subject: Subject) -> Place {
+        switch subject {
+        case .animals: of(.savanna)
+        case .colors: Place(name: "Colors", ground: 0xFFE1E4, label: 0xA3242A)
+        case .numbers: Place(name: "Numbers", ground: 0xD8EEF5, label: 0x175A6E)
+        case .shapes: Place(name: "Shapes", ground: 0xDDF0D3, label: 0x2A6B32)
         }
     }
 }
@@ -183,11 +224,11 @@ struct MapLayout {
     private static let header: CGFloat = 96, step: CGFloat = 150, footer: CGFloat = 40
     private static let lanes: [CGFloat] = [0.32, 0.68, 0.44, 0.72, 0.28, 0.6]
 
-    init(width: CGFloat, top: CGFloat) {
+    init(width: CGFloat, top: CGFloat, subject: Subject = .animals, least: CGFloat = 0) {
         self.width = width
         var scenes: [SceneKind] = []
         var groups: [SceneKind: [Lesson]] = [:]
-        for lesson in Library.lessons {
+        for lesson in Library.lessons where Subject.of(lesson.id) == subject {
             let scene = Library.extras[lesson.id]!.scene
             if groups[scene] == nil { scenes.append(scene) }
             groups[scene, default: []].append(lesson)
@@ -205,10 +246,11 @@ struct MapLayout {
             let bottom = start + Self.header + Self.step * CGFloat(lessons.count) + Self.footer
             // The label sits on the side the first animal isn't on.
             let first = stops[stops.count - lessons.count].point.x
-            places.append(Band(place: .of(scene), scene: scene, top: start, height: bottom - bandTop, labelX: first < width / 2 ? width * 0.7 : width * 0.3))
+            places.append(Band(place: subject == .animals ? .of(scene) : .of(subject), scene: scene, top: start, height: bottom - bandTop, labelX: first < width / 2 ? width * 0.7 : width * 0.3))
             y = bottom
         }
-        height = y + 60
+        // Room for the subject buttons at the bottom.
+        height = max(y + 120, least)
     }
 }
 
@@ -222,7 +264,7 @@ private struct MapBackground: View {
                 let top = i == 0 ? 0 : band.top
                 var shape = Path()
                 if i == 0 {
-                    shape.addRect(CGRect(x: 0, y: 0, width: size.width, height: band.top + band.height))
+                    shape.addRect(CGRect(x: 0, y: 0, width: size.width, height: size.height))
                 } else {
                     // A wavy edge where one place meets the next.
                     shape.move(to: CGPoint(x: 0, y: top + 10))
@@ -281,6 +323,15 @@ private struct MapBackground: View {
             }
         case .garden:
             for k in 0..<3 { flower(g, x - 24 + CGFloat(k) * 24, y + CGFloat(k % 2) * 22) }
+        case .playroom:
+            // Balloons up top and toy blocks lower down, on the side away from the trail.
+            for (k, c) in [UInt32(0xE5383B), 0x2F7FE0, 0xFFC629].enumerated() {
+                let bx = x - 22 + CGFloat(k) * 22, by = band.top + 150 + CGFloat(k % 2) * 16
+                g.stroke(path { $0.move(to: CGPoint(x: bx, y: by + 22)); $0.addLine(to: CGPoint(x: x, y: by + 80)) }, with: .color(Color(hex: 0x9A8F86)), lineWidth: 2)
+                g.fill(Path(ellipseIn: CGRect(x: bx - 16, y: by - 20, width: 32, height: 42)), with: .color(Color(hex: c)))
+            }
+            g.fill(Path(roundedRect: CGRect(x: x - 26, y: y + 40, width: 40, height: 40), cornerRadius: 6), with: .color(Color(hex: 0x3FA34D)))
+            g.fill(Path { $0.move(to: CGPoint(x: x - 26, y: y + 40)); $0.addLine(to: CGPoint(x: x - 6, y: y + 6)); $0.addLine(to: CGPoint(x: x + 14, y: y + 40)) }, with: .color(Color(hex: 0xFFC629)))
         }
     }
 

@@ -281,6 +281,8 @@ final class Home: Play {
     func testMap() {
         continueAfterFailure = false
         app = XCUIApplication(); app.launchArguments = ["-finished", "a23-d001 a23-d004 "]; app.launch()
+        XCTAssertTrue(app.buttons["Animals"].waitForExistence(timeout: 10))
+        app.buttons["Animals"].tap()
         let elephant = app.buttons["Elephant"]
         XCTAssertTrue(elephant.waitForExistence(timeout: 10))
         XCTAssertEqual(elephant.value as? String, "Play next")
@@ -288,5 +290,22 @@ final class Home: Play {
         XCTAssertEqual(app.buttons["Giraffe"].value as? String, "Not played yet")
         elephant.tap()
         expect("Pip feels the ground shake", within: 10)
+    }
+
+    /// Each subject has its own trail, and its own next lesson.
+    func testSubjects() {
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-finished", "a23-d001 col-red "]; app.launch()
+        XCTAssertTrue(app.buttons["Colors"].waitForExistence(timeout: 10))
+        app.buttons["Colors"].tap()
+        let blue = app.buttons["Blue"]
+        XCTAssertTrue(blue.waitForExistence(timeout: 5))
+        XCTAssertEqual(blue.value as? String, "Play next")
+        XCTAssertEqual(app.buttons["Red"].value as? String, "Played")
+        XCTAssertFalse(app.buttons["Elephant"].exists)
+        app.buttons["Shapes"].tap()
+        XCTAssertEqual(app.buttons["Circle"].value as? String, "Play next")
+        app.buttons["Circle"].tap()
+        expect("Pip is rolling a ball", within: 10)
     }
 }

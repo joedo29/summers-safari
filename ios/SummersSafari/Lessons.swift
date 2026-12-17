@@ -52,11 +52,26 @@ struct LessonExtras {
     let color: Color
     /// A second thing to try on the animal's own picture.
     let playLine: String
-    let video: Video
+    var video: Video?
     /// A third, trickier picture for each question.
     let distractors: [String]
     /// For an animal whose sound isn't in the curriculum.
     var playSound: String?
+}
+
+/// What a lesson teaches. Each subject has its own trail on the home map.
+enum Subject: String, CaseIterable {
+    case animals, colors, numbers, shapes
+    static func of(_ id: String) -> Subject {
+        id.hasPrefix("col-") ? .colors : id.hasPrefix("num-") ? .numbers : id.hasPrefix("shp-") ? .shapes : .animals
+    }
+    var title: String { rawValue.capitalized }
+    var icon: String {
+        switch self { case .animals: "pawprint.fill"; case .colors: "paintpalette.fill"; case .numbers: "textformat.123"; case .shapes: "triangle.fill" }
+    }
+    var color: UInt32 {
+        switch self { case .animals: 0xF28C28; case .colors: 0xD6453D; case .numbers: 0x2E8FA8; case .shapes: 0x3FA34D }
+    }
 }
 
 enum Library {
@@ -64,7 +79,8 @@ enum Library {
     /// Its games go in GameList.swift.
     static let order = ["a23-d001", "a23-d004", "a23-d008", "a23-d015", "a23-d022", "a23-d025", "a23-d029", "a23-d032", "a23-d036", "a23-d039", "a23-d043", "a23-d046", "a23-d050", "a23-d141",
                               "a23-d142", "a23-d011", "a23-d144", "a23-d018", "a23-d143", "a23-d053", "a23-d146", "a23-d057", "a23-d145", "a23-d060",
-                              "a23-d147", "a23-d148", "a23-d149", "a23-d150", "a23-d151", "a23-d152", "a23-d153", "a23-d154", "a23-d155", "a23-d156"]
+                              "a23-d147", "a23-d148", "a23-d149", "a23-d150", "a23-d151", "a23-d152", "a23-d153", "a23-d154", "a23-d155", "a23-d156",
+                              "col-red", "col-blue", "col-yellow", "col-green", "num-1", "num-2", "num-3", "num-4", "shp-circle", "shp-square", "shp-triangle", "shp-star"]
     static let extras: [String: LessonExtras] = [
         "a23-d001": LessonExtras(
             scene: .savanna, color: Color(hex: 0xF29A2E), playLine: "Tap the lion! Make the lion roar!",
@@ -202,6 +218,18 @@ enum Library {
             scene: .jungle, color: Color(hex: 0x4F5B66), playLine: "Tap the panda! Make the panda tumble!",
             video: Video(youtubeID: "u6yxtKCcO4Y", title: "Do the Bear with Baby Bear", from: "Sesame Street"),
             distractors: ["bear", "penguin"]),
+        "col-red": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the red paint! Say red with Pip!", video: nil, distractors: []),
+        "col-blue": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the blue paint! Say blue with Pip!", video: nil, distractors: []),
+        "col-yellow": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the yellow paint! Say yellow with Pip!", video: nil, distractors: []),
+        "col-green": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the green paint! Say green with Pip!", video: nil, distractors: []),
+        "num-1": LessonExtras(scene: .playroom, color: Color(hex: 0xF28C28), playLine: "Tap the number one! Say one with Pip!", video: nil, distractors: []),
+        "num-2": LessonExtras(scene: .playroom, color: Color(hex: 0xD6453D), playLine: "Tap the number two! Say two with Pip!", video: nil, distractors: []),
+        "num-3": LessonExtras(scene: .playroom, color: Color(hex: 0x8268B8), playLine: "Tap the number three! Say three with Pip!", video: nil, distractors: []),
+        "num-4": LessonExtras(scene: .playroom, color: Color(hex: 0x2E8FA8), playLine: "Tap the number four! Say four with Pip!", video: nil, distractors: []),
+        "shp-circle": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the circle! Round and round!", video: nil, distractors: []),
+        "shp-square": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the square! Count the sides!", video: nil, distractors: []),
+        "shp-triangle": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the triangle! Pointy, pointy!", video: nil, distractors: []),
+        "shp-star": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the star! Make it twinkle!", video: nil, distractors: []),
     ]
     static let lessons: [Lesson] = {
         let all = ["lessons", "more-lessons"].flatMap { file -> [Lesson] in

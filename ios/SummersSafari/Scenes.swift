@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum SceneKind { case savanna, ocean, longAgo, forest, pond, farm, ice, jungle, garden }
+enum SceneKind { case savanna, ocean, longAgo, forest, pond, farm, ice, jungle, garden, playroom }
 
 /// The moving world behind a lesson.
 struct SceneView: View {
@@ -21,6 +21,7 @@ struct SceneView: View {
                 case .ice: ice(g, size, t)
                 case .jungle: jungle(g, size, t)
                 case .garden: garden(g, size, t)
+                case .playroom: playroom(g, size, t)
                 }
             }
         }
@@ -227,6 +228,22 @@ struct SceneView: View {
     }
 
     /// A back garden: a little house, a picket fence, tulips and butterflies.
+    /// For colors, numbers and shapes: a soft rainbow over a wooden floor, with nothing colorful to mix up with the games.
+    private func playroom(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let w = size.width, h = size.height
+        gradient(g, size, [0xFFE4EF, 0xFFF4E0, 0xFFF9EE])
+        let bands: [UInt32] = [0xFF8A80, 0xFFC27A, 0xFFE27A, 0x9EDB8F, 0x8EC5F2, 0xC3A6F0]
+        for (i, c) in bands.enumerated() {
+            let r = w * 0.62 - Double(i) * 16
+            var arc = Path()
+            arc.addArc(center: CGPoint(x: w * 0.5, y: h * 0.42), radius: r, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+            g.stroke(arc, with: .color(Color(hex: c).opacity(0.4)), lineWidth: 16)
+        }
+        for i in 0..<2 { cloud(g, loop(t, 70 + Double(i) * 20, Double(i) * 0.5) * (w + 180) - 90, h * (0.08 + 0.1 * Double(i))) }
+        g.fill(Path(CGRect(x: 0, y: h * 0.82, width: w, height: h * 0.18)), with: .color(Color(hex: 0xE9C99B)))
+        for k in 0..<8 { g.fill(Path(CGRect(x: 0, y: h * 0.82 + Double(k) * 26, width: w, height: 2)), with: .color(Color(hex: 0xD9B582))) }
+    }
+
     private func garden(_ g: GraphicsContext, _ size: CGSize, _ t: Double) {
         let w = size.width, h = size.height
         gradient(g, size, [0x9ADCF9, 0xDDF3FC, 0xFFF3D6])

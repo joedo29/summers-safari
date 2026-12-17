@@ -721,5 +721,509 @@
       "instructions": "Have a pretend bamboo picnic with celery or carrot sticks. Munch slowly like pandas.",
       "say": "\"Munch, munch! Is your bamboo yummy?\""
     }
+  },
+  {
+    "id": "col-red",
+    "animal": "Red",
+    "reviewPrompt": {
+      "prompt": "Can you find red?",
+      "choices": [{ "media": "red", "correct": true }, { "media": "blue", "correct": false }],
+      "answer": "There's red!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip found a pot of paint. Splash! What color is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's red! Red, red, red.", "An apple can be red. Crunch!", "A fire truck is red. Nee-naw!"],
+        "media": ["red", "🍎", "🚒"],
+        "parentPrompt": "Say: \"Point to something red!\" Look around the room together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the red one?",
+            "choices": [{ "media": "🍓", "correct": true }, { "media": "🫐", "correct": false }],
+            "correctFeedback": "Yes! The strawberry is red.",
+            "gentleFeedback": "That one is blue. Here's the red strawberry!"
+          },
+          {
+            "prompt": "Which heart is red?",
+            "choices": [{ "media": "❤️", "correct": true }, { "media": "💛", "correct": false }],
+            "correctFeedback": "A red heart!",
+            "gentleFeedback": "That one is yellow. Here's the red heart!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else is red?\" Name red foods at snack time."
+      },
+      { "type": "celebrate", "narration": ["You know red!"] }
+    ],
+    "parentActivity": {
+      "title": "Red hunt",
+      "instructions": "Walk around your home and find three red things together. Touch each one and say its name.",
+      "say": "\"Red! You found red!\""
+    }
+  },
+  {
+    "id": "col-blue",
+    "animal": "Blue",
+    "reviewPrompt": {
+      "prompt": "Can you find blue?",
+      "choices": [{ "media": "blue", "correct": true }, { "media": "yellow", "correct": false }],
+      "answer": "There's blue!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip is swimming in the sea. What color is the water?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's blue! Blue, blue, blue.", "Blueberries are blue. Yum!", "A whale can be blue. Splash!"],
+        "media": ["blue", "🫐", "🐳"],
+        "parentPrompt": "Say: \"Can you find something blue?\" Point to it together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the blue one?",
+            "choices": [{ "media": "🫐", "correct": true }, { "media": "🍎", "correct": false }],
+            "correctFeedback": "Yes! Blueberries are blue.",
+            "gentleFeedback": "That one is red. Here are the blue berries!"
+          },
+          {
+            "prompt": "Which heart is blue?",
+            "choices": [{ "media": "💙", "correct": true }, { "media": "❤️", "correct": false }],
+            "correctFeedback": "A blue heart!",
+            "gentleFeedback": "That one is red. Here's the blue heart!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Is the sky blue today?\" Look out of the window together."
+      },
+      { "type": "celebrate", "narration": ["You know blue!"] }
+    ],
+    "parentActivity": {
+      "title": "Blue water",
+      "instructions": "Add a drop of blue food coloring to a bowl of water. Swirl it with a spoon and splash your fingers.",
+      "say": "\"Blue water! Splash, splash!\""
+    }
+  },
+  {
+    "id": "col-yellow",
+    "animal": "Yellow",
+    "reviewPrompt": {
+      "prompt": "Can you find yellow?",
+      "choices": [{ "media": "yellow", "correct": true }, { "media": "green", "correct": false }],
+      "answer": "There's yellow!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip looks up at the sky. Something is shining bright. What color is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's yellow! Yellow, yellow, yellow.", "A banana is yellow. Peel it!", "Baby chicks are yellow. Peep, peep!"],
+        "media": ["yellow", "🍌", "🐥"],
+        "parentPrompt": "Say: \"Yellow like the sun!\" Find something yellow together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the yellow one?",
+            "choices": [{ "media": "🍌", "correct": true }, { "media": "🍇", "correct": false }],
+            "correctFeedback": "Yes! The banana is yellow.",
+            "gentleFeedback": "That one is purple. Here's the yellow banana!"
+          },
+          {
+            "prompt": "Which flower is yellow?",
+            "choices": [{ "media": "🌻", "correct": true }, { "media": "🌷", "correct": false }],
+            "correctFeedback": "A yellow sunflower!",
+            "gentleFeedback": "That one is pink. Here's the yellow sunflower!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What yellow food do you like?\" Talk about it at snack time."
+      },
+      { "type": "celebrate", "narration": ["You know yellow!"] }
+    ],
+    "parentActivity": {
+      "title": "Sunshine walk",
+      "instructions": "Go outside or look out of the window. Find yellow things: flowers, cars, signs, the sun.",
+      "say": "\"Yellow! Like the sunshine!\""
+    }
+  },
+  {
+    "id": "col-green",
+    "animal": "Green",
+    "reviewPrompt": {
+      "prompt": "Can you find green?",
+      "choices": [{ "media": "green", "correct": true }, { "media": "red", "correct": false }],
+      "answer": "There's green!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip is walking on the soft grass. What color is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's green! Green, green, green.", "A frog is green. Ribbit!", "Leaves on trees are green."],
+        "media": ["green", "🐸", "🌳"],
+        "parentPrompt": "Say: \"Let's find green!\" Look at plants together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the green one?",
+            "choices": [{ "media": "🥦", "correct": true }, { "media": "🥕", "correct": false }],
+            "correctFeedback": "Yes! Broccoli is green.",
+            "gentleFeedback": "That one is orange. Here's the green broccoli!"
+          },
+          {
+            "prompt": "Which apple is green?",
+            "choices": [{ "media": "🍏", "correct": true }, { "media": "🍎", "correct": false }],
+            "correctFeedback": "A green apple! Crunch!",
+            "gentleFeedback": "That apple is red. Here's the green apple!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What is green outside?\" Name grass, leaves and trees."
+      },
+      { "type": "celebrate", "narration": ["You know green!"] }
+    ],
+    "parentActivity": {
+      "title": "Leaf collecting",
+      "instructions": "Collect a few green leaves outside. Put them in a row and count them together.",
+      "say": "\"Green leaves! One, two, three!\""
+    }
+  },
+  {
+    "id": "num-1",
+    "animal": "One",
+    "reviewPrompt": {
+      "prompt": "Can you find one?",
+      "choices": [{ "media": "one", "correct": true }, { "media": "three", "correct": false }],
+      "answer": "There's one!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip has a surprise. How many suns are in the sky? Let's look!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["One! Hold up one finger.", "One big sun in the sky.", "One little bunny. Hop!"],
+        "media": ["one", "☀️", "🐰"],
+        "parentPrompt": "Say: \"Show me one finger!\" Hold up one finger together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Where is one duck?",
+            "choices": [{ "media": "🦆", "correct": true }, { "media": "🦆🦆🦆", "correct": false }],
+            "correctFeedback": "Yes! One duck.",
+            "gentleFeedback": "That's three ducks. Here is one duck!"
+          },
+          {
+            "prompt": "Can you find one star?",
+            "choices": [{ "media": "⭐", "correct": true }, { "media": "⭐⭐", "correct": false }],
+            "correctFeedback": "One star!",
+            "gentleFeedback": "That's two stars. Here is one star!"
+          }
+        ],
+        "parentPrompt": "Ask: \"How many noses do you have?\" Touch your nose: one!"
+      },
+      { "type": "celebrate", "narration": ["You know one!"] }
+    ],
+    "parentActivity": {
+      "title": "One at a time",
+      "instructions": "At snack time, hand over one cracker at a time. Say \"one\" each time.",
+      "say": "\"One cracker! Do you want one more?\""
+    }
+  },
+  {
+    "id": "num-2",
+    "animal": "Two",
+    "reviewPrompt": {
+      "prompt": "Can you find two?",
+      "choices": [{ "media": "two", "correct": true }, { "media": "four", "correct": false }],
+      "answer": "There's two!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip looks at your feet. How many shoes do you need?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["Two! Hold up two fingers.", "Two shoes for two feet.", "Two eyes to see. Blink, blink!"],
+        "media": ["two", "👟👟", "👀"],
+        "parentPrompt": "Say: \"Show me two fingers!\" Count them: one, two."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Where are two ducks?",
+            "choices": [{ "media": "🦆🦆", "correct": true }, { "media": "🦆", "correct": false }],
+            "correctFeedback": "Yes! Two ducks.",
+            "gentleFeedback": "That's one duck. Here are two ducks!"
+          },
+          {
+            "prompt": "Can you find two cars?",
+            "choices": [{ "media": "🚗🚗", "correct": true }, { "media": "🚗🚗🚗", "correct": false }],
+            "correctFeedback": "Two cars! Beep, beep!",
+            "gentleFeedback": "That's three cars. Here are two cars!"
+          }
+        ],
+        "parentPrompt": "Ask: \"How many hands do you have?\" Clap them: one, two!"
+      },
+      { "type": "celebrate", "narration": ["You know two!"] }
+    ],
+    "parentActivity": {
+      "title": "Pairs",
+      "instructions": "Find things that come in twos: socks, shoes, mittens. Count \"one, two\" each time.",
+      "say": "\"One, two! Two socks!\""
+    }
+  },
+  {
+    "id": "num-3",
+    "animal": "Three",
+    "reviewPrompt": {
+      "prompt": "Can you find three?",
+      "choices": [{ "media": "three", "correct": true }, { "media": "one", "correct": false }],
+      "answer": "There's three!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip found a nest. How many eggs are inside?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["Three! Hold up three fingers.", "Three little eggs in a nest.", "Three bears. Small, medium and big!"],
+        "media": ["three", "🥚🥚🥚", "🐻🐻🐻"],
+        "parentPrompt": "Say: \"Show me three fingers!\" Count them: one, two, three."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Where are three fish?",
+            "choices": [{ "media": "🐟🐟🐟", "correct": true }, { "media": "🐟🐟", "correct": false }],
+            "correctFeedback": "Yes! Three fish.",
+            "gentleFeedback": "That's two fish. Here are three fish!"
+          },
+          {
+            "prompt": "Can you find three apples?",
+            "choices": [{ "media": "🍎🍎🍎", "correct": true }, { "media": "🍎", "correct": false }],
+            "correctFeedback": "Three apples!",
+            "gentleFeedback": "That's one apple. Here are three apples!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Can you jump three times?\" Count each jump."
+      },
+      { "type": "celebrate", "narration": ["You know three!"] }
+    ],
+    "parentActivity": {
+      "title": "Three jumps",
+      "instructions": "Jump together and count out loud: one, two, three! Then try three claps and three stomps.",
+      "say": "\"One, two, three! Jump!\""
+    }
+  },
+  {
+    "id": "num-4",
+    "animal": "Four",
+    "reviewPrompt": {
+      "prompt": "Can you find four?",
+      "choices": [{ "media": "four", "correct": true }, { "media": "two", "correct": false }],
+      "answer": "There's four!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip sees a puppy run by. How many paws does it have?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["Four! Hold up four fingers.", "A puppy has four paws. Run, run!", "A car has four wheels. Vroom!"],
+        "media": ["four", "🐾🐾🐾🐾", "🛞🛞🛞🛞"],
+        "parentPrompt": "Say: \"Show me four fingers!\" Count them slowly together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Where are four ladybugs?",
+            "choices": [{ "media": "🐞🐞🐞🐞", "correct": true }, { "media": "🐞🐞", "correct": false }],
+            "correctFeedback": "Yes! Four ladybugs.",
+            "gentleFeedback": "That's two ladybugs. Here are four ladybugs!"
+          },
+          {
+            "prompt": "Can you find four flowers?",
+            "choices": [{ "media": "🌸🌸🌸🌸", "correct": true }, { "media": "🌸🌸🌸", "correct": false }],
+            "correctFeedback": "Four flowers!",
+            "gentleFeedback": "That's three flowers. Here are four flowers!"
+          }
+        ],
+        "parentPrompt": "Ask: \"How many legs does a chair have?\" Count them together."
+      },
+      { "type": "celebrate", "narration": ["You know four!"] }
+    ],
+    "parentActivity": {
+      "title": "Four blocks",
+      "instructions": "Build a tower of four blocks together. Count each block as it goes on. Then knock it down!",
+      "say": "\"One, two, three, four! Crash!\""
+    }
+  },
+  {
+    "id": "shp-circle",
+    "animal": "Circle",
+    "reviewPrompt": {
+      "prompt": "Can you find the circle?",
+      "choices": [{ "media": "circle", "correct": true }, { "media": "triangle", "correct": false }],
+      "answer": "There's the circle!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip is rolling a ball. Round and round! What shape is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a circle! Round, round, round.", "A ball is round like a circle. Bounce!", "The full moon is a circle too."],
+        "media": ["circle", "⚽", "🌕"],
+        "parentPrompt": "Say: \"Let's draw a circle in the air!\" Turn your finger round and round."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the circle?",
+            "choices": [{ "media": "circle", "correct": true }, { "media": "square", "correct": false }],
+            "correctFeedback": "Yes! That's a circle.",
+            "gentleFeedback": "That's a square. Here's the circle!"
+          },
+          {
+            "prompt": "Which one is round?",
+            "choices": [{ "media": "🍪", "correct": true }, { "media": "📦", "correct": false }],
+            "correctFeedback": "A round cookie!",
+            "gentleFeedback": "That's a box. Here's the round cookie!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What is round?\" Look for plates, clocks and buttons."
+      },
+      { "type": "celebrate", "narration": ["You know circles!"] }
+    ],
+    "parentActivity": {
+      "title": "Circle hunt",
+      "instructions": "Look for round things at home: plates, cups, clocks, buttons. Trace each one with a finger.",
+      "say": "\"Round and round! A circle!\""
+    }
+  },
+  {
+    "id": "shp-square",
+    "animal": "Square",
+    "reviewPrompt": {
+      "prompt": "Can you find the square?",
+      "choices": [{ "media": "square", "correct": true }, { "media": "star", "correct": false }],
+      "answer": "There's the square!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip found a present. It has four sides. What shape is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a square! Four sides, all the same.", "A present can be a square box.", "A window can be a square. Peek!"],
+        "media": ["square", "🎁", "🪟"],
+        "parentPrompt": "Say: \"Let's count the sides: one, two, three, four!\" Touch each side."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the square?",
+            "choices": [{ "media": "square", "correct": true }, { "media": "circle", "correct": false }],
+            "correctFeedback": "Yes! That's a square.",
+            "gentleFeedback": "That's a circle. Here's the square!"
+          },
+          {
+            "prompt": "Which one is a square?",
+            "choices": [{ "media": "🎁", "correct": true }, { "media": "⚽", "correct": false }],
+            "correctFeedback": "A square present!",
+            "gentleFeedback": "That's a round ball. Here's the square present!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Can you find a square in this room?\" Look at windows, books and tiles."
+      },
+      { "type": "celebrate", "narration": ["You know squares!"] }
+    ],
+    "parentActivity": {
+      "title": "Block tower",
+      "instructions": "Stack square blocks or boxes into a tower. Count the sides of one block together.",
+      "say": "\"Four sides! It's a square!\""
+    }
+  },
+  {
+    "id": "shp-triangle",
+    "animal": "Triangle",
+    "reviewPrompt": {
+      "prompt": "Can you find the triangle?",
+      "choices": [{ "media": "triangle", "correct": true }, { "media": "square", "correct": false }],
+      "answer": "There's the triangle!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip sees a slice of pizza. Yum! What shape is it?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a triangle! One, two, three sides.", "A slice of pizza is a triangle.", "A tent is a triangle. Let's camp!"],
+        "media": ["triangle", "🍕", "⛺"],
+        "parentPrompt": "Say: \"A triangle has three points!\" Make a triangle with your fingers."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the triangle?",
+            "choices": [{ "media": "triangle", "correct": true }, { "media": "circle", "correct": false }],
+            "correctFeedback": "Yes! That's a triangle.",
+            "gentleFeedback": "That's a circle. Here's the triangle!"
+          },
+          {
+            "prompt": "Which one is a triangle?",
+            "choices": [{ "media": "🍕", "correct": true }, { "media": "🍩", "correct": false }],
+            "correctFeedback": "A triangle pizza slice!",
+            "gentleFeedback": "That's a round donut. Here's the triangle pizza!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Can you make a triangle with your arms?\" Put your hands together over your head."
+      },
+      { "type": "celebrate", "narration": ["You know triangles!"] }
+    ],
+    "parentActivity": {
+      "title": "Sandwich triangles",
+      "instructions": "Cut a sandwich or a slice of toast into triangles. Count the corners before each bite.",
+      "say": "\"One, two, three corners! Munch!\""
+    }
+  },
+  {
+    "id": "shp-star",
+    "animal": "Star",
+    "reviewPrompt": {
+      "prompt": "Can you find the star?",
+      "choices": [{ "media": "star", "correct": true }, { "media": "square", "correct": false }],
+      "answer": "There's the star!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["It's night time. Pip looks up. Twinkle, twinkle! What shape is that?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": ["It's a star! A star has five points.", "Stars twinkle in the night sky.", "A magic wand has a star. Ta-da!"],
+        "media": ["star", "🌟", "🪄"],
+        "parentPrompt": "Say: \"Twinkle, twinkle!\" Open and close your hands like stars."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the star?",
+            "choices": [{ "media": "star", "correct": true }, { "media": "circle", "correct": false }],
+            "correctFeedback": "Yes! That's a star.",
+            "gentleFeedback": "That's a circle. Here's the star!"
+          },
+          {
+            "prompt": "Which one is a star?",
+            "choices": [{ "media": "🌟", "correct": true }, { "media": "🌙", "correct": false }],
+            "correctFeedback": "A twinkly star!",
+            "gentleFeedback": "That's the moon. Here's the star!"
+          }
+        ],
+        "parentPrompt": "Ask: \"Can you make a star with your body?\" Spread your arms and legs wide."
+      },
+      { "type": "celebrate", "narration": ["You know stars!"] }
+    ],
+    "parentActivity": {
+      "title": "Twinkle song",
+      "instructions": "Sing \"Twinkle, Twinkle, Little Star\" together. Open and close your hands like twinkling stars.",
+      "say": "\"Twinkle, twinkle, little star!\""
+    }
   }
 ]

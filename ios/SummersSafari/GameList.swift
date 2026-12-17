@@ -406,6 +406,145 @@ enum GameList {
             Game("Snow fell on the picture. Rub it away. Who is there?", .wipe(picture: "panda", .snow), "It's a fluffy panda!"),
             Game("Pandas love to climb. Press and hold to grow a big tree!", .hold(from: "🌱", to: "🌳", button: "🐼"), "A big tree for the panda to climb!"),
             Game("Join the dots to make a big round circle!", .dots(.circle, reveals: "panda"), "Round, just like a panda!"),
+        ],        // Red
+        "col-red": [
+            Game("Red balloons are floating up! Pop six of them.", .pop(["🎈"], count: 6, bubbles: false), "Pop, pop! Red balloons!"),
+            Game("Find all four red strawberries!", .findAll("🍓", among: ["🫐", "🍌", "🥦", "🍇"]), "You found every red strawberry!"),
+            Game("Red things go here, blue things go there. Can you sort them?", .sort(Bin(label: "Red", color: 0xE5383B), Bin(label: "Blue", color: 0x2F7FE0), [
+                .item("🍎", "apple", "red", first: true), .item("🫐", "blueberry", "blue", first: false), .item("🍓", "strawberry", "red", first: true),
+                .item("🐳", "whale", "blue", first: false), .item("🚒", "fire truck", "red", first: true)]), "The fire truck is red. Great sorting!"),
+            Game("Red, blue, red, blue. What comes next?", .pattern([(["🍎", "🫐", "🍎", "🫐"], "🍎"), (["❤️", "💙", "❤️", "💙"], "❤️"), (["🍓", "🍓", "🫐", "🍓", "🍓"], "🫐")]), "You know color patterns!"),
+            Game("Red apples are falling! Slide the basket to catch them.", .catch("🍎", with: "🧺"), "A basket full of red apples!"),
+            Game("The ladybug walks around a big red heart. Slide along!", .trace(.heart, traveler: "🐞", color: 0xE5383B), "A big red heart!"),
+            Game("Which one is not red? Look closely.", .odd([("🍎", "🫐"), ("❤️", "💚"), ("🍓", "🍌")]), "Clever! You know what's red."),
+            Game("Press and hold to make the green apple turn red!", .hold(from: "🍏", to: "🍎", button: "☀️"), "A shiny red apple!"),
+        ],
+        // Blue
+        "col-blue": [
+            Game("Blue bubbles! Pop six of them.", .pop(["💙", "🫐"], count: 6, bubbles: true), "Pop! All the blue bubbles are gone."),
+            Game("Find all four blueberries!", .findAll("🫐", among: ["🍓", "🍌", "🍏", "🍊"]), "You found every blueberry!"),
+            Game("Blue things are under the cards. Find two the same.", .memory(["🐳", "🫐", "💙"]), "You found all the blue pairs!"),
+            Game("The blue whale is hiding behind a wave. Can you find it?", .hide("whale", behind: "🌊"), "There you are, blue whale!"),
+            Game("The fish swims up and down in the blue sea. Slide along!", .trace(.wave, traveler: "🐟", color: 0x2F7FE0), "Swish, swish! Blue waves."),
+            Game("Match each fruit to the heart of the same color.", .match([("🫐", "💙"), ("🍓", "❤️"), ("🍌", "💛")]), "Every fruit found its color!"),
+            Game("Help the duck hop on the blue puddles to the pond!", .hop("duck", on: "💧", to: "🌊"), "Splash! The duck made it!"),
+            Game("Row, row, row your boat on the blue sea! Tap the drum that lights up.", .music(.rowYourBoat, drum: "🐳"), "What a splashy song!"),
+        ],
+        // Yellow
+        "col-yellow": [
+            Game("Yellow bananas are falling! Slide the monkey to catch them.", .catch("🍌", with: "monkey"), "Yum! Yellow bananas!"),
+            Game("A little egg! Tap, tap, tap. What's inside?", .hatch("🥚", inside: "🐥"), "A yellow chick! Peep, peep!"),
+            Game("The bee loves yellow flowers. Fly to each one!", .gather("bee", "🌼"), "Buzz! Every yellow flower!"),
+            Game("Find all four yellow chicks!", .findAll("🐥", among: ["🐸", "🐞", "🐟", "🫐"]), "Peep! You found every chick!"),
+            Game("Yellow, purple, yellow, purple. What comes next?", .pattern([(["🍌", "🍇", "🍌", "🍇"], "🍌"), (["💛", "💚", "💛", "💚"], "💛"), (["🌻", "🌻", "🌷", "🌻", "🌻"], "🌷")]), "Sunny patterns!"),
+            Game("Press and hold to make the yellow sun come up!", .hold(from: "🌙", to: "☀️", button: "🐓"), "Good morning, sunshine!"),
+            Game("Join the dots to make a yellow star!", .dots(.star, reveals: "⭐"), "A shiny yellow star!"),
+            Game("Which one is not yellow? Look closely.", .odd([("🍌", "🍎"), ("💛", "💙"), ("🐥", "🐸")]), "Yes! You know yellow."),
+        ],
+        // Green
+        "col-green": [
+            Game("Hop the green frog across the green leaves!", .hop("frog", on: "🍃", to: "🌿"), "Ribbit! The frog made it!"),
+            Game("Green lettuce is growing! Pull it up.", .pull("🥬", .soil), "Three green lettuces!"),
+            Game("Find all four green frogs!", .findAll("🐸", among: ["🐞", "🦆", "🐟", "🍓"]), "Ribbit! You found every frog!"),
+            Game("The turtle is hungry. Help it find the green leaves.", .gather("turtle", "🍃"), "Munch! All the green leaves are gone."),
+            Game("Green things go here, red things go there. Can you sort them?", .sort(Bin(label: "Green", color: 0x3FA34D), Bin(label: "Red", color: 0xE5383B), [
+                .item("🍏", "apple", "green", first: true), .item("🍓", "strawberry", "red", first: false), .item("🥦", "broccoli", "green", first: true),
+                .item("🍒", "cherry", "red", first: false), .item("🐸", "frog", "green", first: true)]), "The frog is green. Great sorting!"),
+            Game("Green friends are under the cards. Find two the same.", .memory(["🐸", "🥦", "🍏"]), "You found all the green pairs!"),
+            Game("The green caterpillar wiggles zig and zag. Slide along!", .trace(.zigzag, traveler: "🐛", color: 0x3FA34D), "Wiggle, wiggle! Clever caterpillar."),
+            Game("The frog is hiding in the green leaves. Tap the frog when it peeks out!", .peek("frog", from: "🍃"), "Ribbit! Peekaboo!"),
+        ],
+        // One
+        "num-1": [
+            Game("Animals live in little houses. Find number one.", .doors(["lion", "duck", "cow", "pig"], order: [1]), "Number one!"),
+            Game("One teddy bear is hiding in a box. Can you find it?", .hide("🧸", behind: "📦"), "There's one teddy bear!"),
+            Game("One egg! Tap, tap, tap until it opens.", .hatch("🥚", inside: "🦕"), "One baby dinosaur!"),
+            Game("Join the dots to make one big sun!", .dots(.circle, reveals: "☀️"), "One big sunny sun!"),
+            Game("Jump one big jump like a bunny!", .move("rabbit", .jump), "One big bunny jump!"),
+            Game("One-a-penny, two-a-penny! Tap the drum that lights up.", .music(.hotCrossBuns, drum: "🥁"), "Hot cross buns! Great drumming!"),
+            Game("One bunny is playing peekaboo. Tap the bunny when it peeks out!", .peek("rabbit", from: "🌳"), "Peekaboo, little bunny!"),
+            Game("Let's decorate the number one. Put the stickers on!", .sticker(picture: "one", ["⭐", "🎀", "🌸", "💛", "🌼"]), "What a fancy number one!"),
+        ],
+        // Two
+        "num-2": [
+            Game("Let's knock on the doors. Find number two.", .doors(["cow", "pig", "sheep", "horse"], order: [2]), "Number two!"),
+            Game("Things that come in twos are under the cards. Find two the same.", .memory(["👟", "🧦", "🧤"]), "Two and two and two! Great matching!"),
+            Game("Pop two bubbles! One, two!", .pop(["🫧"], count: 2, bubbles: true), "Two bubbles! Pop, pop!"),
+            Game("How many bunnies are hopping? Touch each one.", .count("rabbit", 2), "Two bunnies!"),
+            Game("Waddle on your two feet like a penguin!", .move("penguin", .waddle), "Waddle, waddle! Two happy feet."),
+            Game("One, two, one, two. What comes next?", .pattern([(["1️⃣", "2️⃣", "1️⃣", "2️⃣"], "1️⃣"), (["🐶", "🐱", "🐶", "🐱"], "🐶"), (["👟", "👟", "🧦", "👟", "👟"], "🧦")]), "One, two! Great patterns!"),
+            Game("A sock is missing! Can you find where it's hiding?", .hide("🧦", behind: "🛏️"), "Now we have two socks!"),
+            Game("The kitten is playing peekaboo in a box. Tap the kitten when it peeks out!", .peek("cat", from: "📦"), "Peekaboo, kitty! Two pointy ears!"),
+        ],
+        // Three
+        "num-3": [
+            Game("Pip found some eggs. Touch each one and count to three!", .count("🥚", 3), "Three eggs!"),
+            Game("Little, middle, big! Put the three ducks in order.", .order("duck"), "Three ducks in a row!"),
+            Game("The piglet is hungry! Give it three apples.", .feed(mouth: "pig", food: "🍎", sound: nil), "Oink! Three apples, all gone!"),
+            Game("Three carrots are growing! Pull them up.", .pull("🥕", .soil), "One, two, three carrots!"),
+            Game("Count the corners: one, two, three! Slide around the triangle.", .trace(.triangle, traveler: "🐭", color: 0x8268B8), "Three corners! Well done."),
+            Game("Knock, knock! Find door number three.", .doors(["horse", "chicken", "goat", "sheep"], order: [3, 1]), "Hello, farm friends!"),
+            Game("Three balloons are floating up! Pop them: one, two, three.", .pop(["🎈"], count: 3, bubbles: false), "Pop, pop, pop! Three balloons!"),
+            Game("Jump three times like a frog! Jump, jump, jump!", .move("frog", .jump), "Three big frog jumps!"),
+        ],
+        // Four
+        "num-4": [
+            Game("Let's count the ladybugs. Touch each one: one, two, three, four!", .count("ladybug", 4), "Four ladybugs!"),
+            Game("Find all four puppies!", .findAll("🐶", among: ["🐱", "🐰", "🐭", "🐹"]), "Woof! Four puppies!"),
+            Game("Four little houses! Find number four.", .doors(["dog", "cat", "rabbit", "mouse"], order: [4, 2]), "Hello, friends!"),
+            Game("A square has four sides. Drive the car around the square!", .trace(.square, traveler: "🚗", color: 0x2E8FA8), "Vroom! Four sides!"),
+            Game("Blue, red, blue, red. What comes next?", .pattern([(["🔵", "🔴", "🔵", "🔴"], "🔵"), (["🐶", "🐶", "🐱", "🐶", "🐶"], "🐱"), (["🚗", "🚕", "🚗", "🚕"], "🚗")]), "You're great at patterns!"),
+            Game("Pop four bubbles! One, two, three, four.", .pop(["🫧"], count: 4, bubbles: true), "Four bubbles popped!"),
+            Game("Spin around like a happy puppy! Not too fast.", .move("dog", .spin), "Wheee! Dizzy puppy!"),
+            Game("Bones are falling! Slide the puppy to catch them.", .catch("🦴", with: "dog"), "Woof! So many bones!"),
+        ],
+        // Circle
+        "shp-circle": [
+            Game("Roll the ball around the circle!", .trace(.circle, traveler: "⚽", color: 0x2F7FE0), "Round and round! A circle!"),
+            Game("Join the dots to make a round moon!", .dots(.circle, reveals: "🌕"), "A big round moon!"),
+            Game("Bubbles are round like circles! Pop six of them.", .pop(["🫧"], count: 6, bubbles: true), "Pop! Round bubbles, all gone."),
+            Game("Find all four round cookies!", .findAll("🍪", among: ["📦", "🍕", "⭐", "🎁"]), "Yum! Four round cookies!"),
+            Game("Which one is not round? Look closely.", .odd([("⚽", "📦"), ("🌕", "⭐"), ("🍩", "🍕")]), "Clever! You know what's round."),
+            Game("Balls are bouncing down! Slide the puppy to catch them.", .catch("⚽", with: "dog"), "Woof! So many balls!"),
+            Game("Bang the round drum! Tap the drum that lights up.", .music(.littleLamb, drum: "🥁"), "Boom, boom! Round drum music!"),
+            Game("Round things go here. Things that aren't round go there. Can you sort them?", .sort(Bin(label: "Round", color: 0x2F7FE0), Bin(label: "Not round", color: 0xF28C28), [
+                .item("⚽", "ball", "round", first: true), .item("📦", "box", "not round", first: false), .item("🍪", "cookie", "round", first: true),
+                .item("🍕", "pizza slice", "not round", first: false), .item("🌕", "moon", "round", first: true)]), "The moon is round. Great sorting!"),
+        ],
+        // Square
+        "shp-square": [
+            Game("Slide the mouse around the square: one side, two, three, four!", .trace(.square, traveler: "🐭", color: 0xE5383B), "Around the square! Clever mouse."),
+            Game("Join the dots to make a square!", .dots(.square, reveals: "🎁"), "A square present! Surprise!"),
+            Game("The kitten is hiding behind a square present. Can you find it?", .hide("cat", behind: "🎁"), "Surprise! It's the kitten!"),
+            Game("Find all four square presents!", .findAll("🎁", among: ["⚽", "🍕", "🍩", "🌙"]), "Four presents! Surprise!"),
+            Game("Square, circle, square, circle. What comes next?", .pattern([(["🟥", "🔵", "🟥", "🔵"], "🟥"), (["🟦", "🟦", "🔺", "🟦", "🟦"], "🔺"), (["🎁", "⚽", "🎁", "⚽"], "🎁")]), "Shape patterns! Clever!"),
+            Game("Shapes are hiding under the cards. Find two the same.", .memory(["🟥", "🔵", "🔺"]), "You matched all the shapes!"),
+            Game("Which one is not a square? Look closely.", .odd([("🟦", "🔵"), ("🎁", "⚽"), ("🟥", "🔺")]), "Yes! You know squares."),
+            Game("Press and hold to build a house with square windows!", .hold(from: "🧱", to: "🏠", button: "🔨"), "A house with square windows!"),
+        ],
+        // Triangle
+        "shp-triangle": [
+            Game("Help the ant walk around the triangle!", .trace(.triangle, traveler: "🐜", color: 0x3FA34D), "Three sides! Busy ant."),
+            Game("Join the dots to make a triangle!", .dots(.triangle, reveals: "⛺"), "A triangle tent! Let's camp!"),
+            Game("Find all four triangle pizza slices!", .findAll("🍕", among: ["🍩", "🍪", "🎁", "⚽"]), "Yum! Four pizza slices!"),
+            Game("Which one is not a triangle? Look closely.", .odd([("🔺", "🔵"), ("🍕", "🍩"), ("⛺", "🎁")]), "Yes! You know triangles."),
+            Game("Triangles go here, circles go there. Can you sort them?", .sort(Bin(label: "Triangle", color: 0x3FA34D), Bin(label: "Circle", color: 0x2F7FE0), [
+                .item("🍕", "pizza slice", "a triangle", first: true), .item("⚽", "ball", "a circle", first: false), .item("⛺", "tent", "a triangle", first: true),
+                .item("🍩", "donut", "a circle", first: false), .item("🔺", "red shape", "a triangle", first: true)]), "The red shape is a triangle. Great sorting!"),
+            Game("Help the goat hop across the triangles to the mountain!", .hop("goat", on: "🔺", to: "⛰️"), "The goat climbed the mountain!"),
+            Game("Make a triangle roof! Stretch your arms up high.", .move("giraffe", .stretch), "A big triangle roof!"),
+            Game("Ding! Tap the triangle that lights up to play music.", .music(.sleepingBrother, drum: "🔺"), "Ding, ding! Triangle music!"),
+        ],
+        // Star
+        "shp-star": [
+            Game("Slide the sparkle around the star!", .trace(.star, traveler: "✨", color: 0xE8A800), "A twinkly star!"),
+            Game("Join the dots to make a shining star!", .dots(.star, reveals: "🌟"), "Twinkle, twinkle!"),
+            Game("Stars are floating up! Tap six of them.", .pop(["⭐"], count: 6, bubbles: false), "Pop! What sparkly stars!"),
+            Game("Find all four stars in the night sky!", .findAll("⭐", among: ["🌙", "☁️", "🪐", "🌕"]), "Four twinkly stars!"),
+            Game("It's dark! Move the light to find who is looking at the stars.", .light(["owl", "bear", "mouse"]), "Good night, star friends!"),
+            Game("Stars are falling! Slide the basket to catch them.", .catch("⭐", with: "🧺"), "A basket full of stars!"),
+            Game("Let's decorate the star. Put the stickers on!", .sticker(picture: "star", ["✨", "💛", "🌈", "🎀", "🌟"]), "What a sparkly star!"),
+            Game("Press and hold to make night come. Then the stars come out!", .hold(from: "☀️", to: "🌙", button: "🦉"), "Good night! Twinkle, twinkle."),
         ],
     ]
 
@@ -433,7 +572,7 @@ enum GameList {
         var bad: [String] = []
         let all = Library.lessons.flatMap { l in games[l.id, default: []].map { (l, $0) } }
         func thing(_ n: String) { if n != "meat", n != "leaf", Picture.load(n, from: ["Cutouts"]) == nil, n.allSatisfy(\.isASCII) { bad.append("no cutout: \(n)") } }
-        func photo(_ n: String) { if Picture.load(n) == nil, n != "ball", n != "cup" { bad.append("no photo: \(n)") } }
+        func photo(_ n: String) { if Picture.load(n) == nil, !Picture.drawn(n) { bad.append("no photo: \(n)") } }
         func sound(_ n: String) { if Bundle.main.url(forResource: n, withExtension: "mp3", subdirectory: "sounds") == nil { bad.append("no sound: \(n)") } }
         if Set(all.map(\.1.ask)).count != all.count { bad.append("two games share the same words") }
         if Library.lessons.count != Library.order.count { bad.append("a lesson is missing") }

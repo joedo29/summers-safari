@@ -14,6 +14,8 @@ struct Picture: View {
                 let side = max(box.size.width, box.size.height)
                 Image(uiImage: image).resizable().frame(width: side, height: side)
                     .offset(x: (box.size.width - side) / 2, y: (box.size.height - side) * (Self.focus[name] ?? 0.5))
+            } else if !name.allSatisfy(\.isASCII) {
+                Emoji(text: name, size: box.size)
             } else { Canvas { g, size in Self.draw(name, g, size) } }
         }
         .clipped()
@@ -32,6 +34,12 @@ struct Picture: View {
         return image
     }
 
+    /// Colors, shapes and numbers are drawn, not photographed.
+    static let paints: [String: UInt32] = ["red": 0xE5383B, "blue": 0x2F7FE0, "yellow": 0xFFC629, "green": 0x3FA34D]
+    static let shapes: [String: (Game.Shape, UInt32)] = ["circle": (.circle, 0x2F7FE0), "square": (.square, 0xE5383B), "triangle": (.triangle, 0x3FA34D), "star": (.star, 0xFFB000)]
+    static let numbers = ["one", "two", "three", "four", "five"]
+    static func drawn(_ name: String) -> Bool { ["ball", "cup"].contains(name) || paints[name] != nil || shapes[name] != nil || numbers.contains(name) || !name.allSatisfy(\.isASCII) }
+
     /// Copied from the web app's drawings.tsx, on its 200 x 200 grid.
     private static func draw(_ name: String, _ context: GraphicsContext, _ size: CGSize) {
         var g = context
@@ -39,6 +47,33 @@ struct Picture: View {
         g.translateBy(x: (size.width - 200 * s) / 2, y: (size.height - 200 * s) / 2)
         g.scaleBy(x: s, y: s)
         context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: name == "cup" ? 0xFFF1C9 : 0xE4F5FB)))
+        if let paint = paints[name] {
+            // A splash of paint.
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0xFFF8E7)))
+            g.fill("M100 22C128 20 140 44 160 52C186 62 184 96 176 116C168 140 180 160 156 176C132 190 112 172 94 180C70 190 40 178 34 152C28 128 14 112 26 86C38 60 48 50 68 36C78 28 88 22 100 22Z", paint)
+            for (x, y, r) in [(176.0, 40.0, 10.0), (22.0, 172.0, 12.0), (186.0, 160.0, 7.0), (30.0, 40.0, 7.0)] { g.dot(x, y, r, Color(hex: paint)) }
+            g.dot(76, 66, 14, .white.opacity(0.55)); g.dot(98, 56, 7, .white.opacity(0.45))
+            return
+        }
+        if let (shape, color) = shapes[name] {
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0xFFF8E7)))
+            let points = shape == .star
+                ? (0..<10).map { k in let a = (-90 + 36 * Double(k)) * .pi / 180, r = k % 2 == 0 ? 80.0 : 34.0; return CGPoint(x: 100 + cos(a) * r, y: 108 + sin(a) * r) }
+                : shape.corners.map { CGPoint(x: 100 + ($0.x - 0.5) * 150, y: 104 + ($0.y - 0.5) * 150) }
+            let outline: Path = shape == .circle ? Path(ellipseIn: CGRect(x: 28, y: 32, width: 144, height: 144)) : Path { p in p.addLines(points); p.closeSubpath() }
+            g.fill(outline, with: .color(Color(hex: color)))
+            g.stroke(outline, with: .color(.white.opacity(0.9)), style: StrokeStyle(lineWidth: 6, lineJoin: .round))
+            g.dot(70, 70, 10, .white.opacity(0.5))
+            return
+        }
+        if let n = numbers.firstIndex(of: name) {
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0xFFF8E7)))
+            let colors: [UInt32] = [0xF28C28, 0xD6453D, 0x8268B8, 0x2E8FA8, 0x3FA34D]
+            g.draw(Text("\(n + 1)").font(.system(size: 130, weight: .heavy, design: .rounded)).foregroundStyle(Color(hex: colors[n])), at: CGPoint(x: 100, y: 84))
+            let gap = 30.0, start = 100 - gap * Double(n) / 2
+            for k in 0...n { g.dot(start + gap * Double(k), 172, 11, Color(hex: colors[n])) }
+            return
+        }
         switch name {
         case "ball":
             g.translateBy(x: 100, y: 104); g.scaleBy(x: 1.32, y: 1.32)
@@ -52,5 +87,26 @@ struct Picture: View {
             g.fill(Path(ellipseIn: CGRect(x: 44, y: 42, width: 102, height: 24)), with: .color(Color(hex: 0x0F6E56)))
         default: assertionFailure("No picture called \(name)")
         }
+    }
+}
+
+/// One emoji, or a few in a row, as a picture: "🦆🦆🦆" is three ducks.
+private struct Emoji: View {
+    let text: String
+    let size: CGSize
+    var body: some View {
+        let things = text.map(String.init)
+        let rows = things.count <= 2 ? [things] : [Array(things.prefix((things.count + 1) / 2)), Array(things.dropFirst((things.count + 1) / 2))]
+        let across = CGFloat(rows.map(\.count).max() ?? 1), side = min(size.width, size.height)
+        ZStack {
+            Color(hex: 0xFFF8E7)
+            VStack(spacing: side * 0.02) {
+                ForEach(rows.indices, id: \.self) { r in
+                    HStack(spacing: side * 0.02) { ForEach(rows[r].indices, id: \.self) { Text(rows[r][$0]) } }
+                }
+            }
+            .font(.system(size: side * 0.62 / max(across, CGFloat(rows.count)) ))
+        }
+        .frame(width: size.width, height: size.height)
     }
 }
