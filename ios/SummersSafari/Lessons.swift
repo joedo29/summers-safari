@@ -97,7 +97,7 @@ enum Library {
         "a23-d015": LessonExtras(
             scene: .ice, color: Color(hex: 0x3A8FD0), playLine: "Tap the penguin! Make the penguin slide!",
             video: Video(youtubeID: "ifTDDvEqU-0", title: "Zero Penguins at the Movies", from: "Sesame Street"),
-            distractors: ["parrot", "whale"]),
+            distractors: ["parrot", "whale"], playSound: "penguin-slide"),
         "a23-d022": LessonExtras(
             scene: .pond, color: Color(hex: 0x3E9B57), playLine: "Tap the frog! Make the frog croak!",
             video: Video(youtubeID: "pI5QX13eluQ", title: "Do-op Hop with Kermit", from: "Sesame Street"),
@@ -105,7 +105,7 @@ enum Library {
         "a23-d025": LessonExtras(
             scene: .pond, color: Color(hex: 0x7A8F2E), playLine: "Tap the turtle! Make the turtle wiggle!",
             video: Video(youtubeID: "Ck_D9Zh8zAA", title: "12 Tiny Turtles", from: "Sesame Street"),
-            distractors: ["rabbit", "fish"]),
+            distractors: ["rabbit", "fish"], playSound: "turtle-wiggle"),
         "a23-d029": LessonExtras(
             scene: .farm, color: Color(hex: 0xD9688A), playLine: "Tap the pig! Make the pig oink!",
             video: Video(youtubeID: "AZwskb8_2H8", title: "Old MacDonald Had a Farm", from: "Sesame Street"),
@@ -117,7 +117,7 @@ enum Library {
         "a23-d036": LessonExtras(
             scene: .ocean, color: Color(hex: 0x1F86C9), playLine: "Tap the shark! Make the shark swish!",
             video: Video(youtubeID: "0IDLVs2gJDk", title: "Cookie Shark", from: "Sesame Street"),
-            distractors: ["whale", "turtle-swimming"]),
+            distractors: ["whale", "turtle-swimming"], playSound: "shark-swish"),
         "a23-d039": LessonExtras(
             scene: .ocean, color: Color(hex: 0x2E5FA8), playLine: "Tap the whale! Make the whale sing!",
             video: Video(youtubeID: "FV5-N1wykfU", title: "Elmo and Whale", from: "Sesame Street"),
@@ -125,7 +125,7 @@ enum Library {
         "a23-d043": LessonExtras(
             scene: .jungle, color: Color(hex: 0x5A6470), playLine: "Tap the gorilla! Make the gorilla dance!",
             video: Video(youtubeID: "Mk3BUMHjOSU", title: "5 Little Monkeys", from: "Sesame Street"),
-            distractors: ["lion", "elephant"]),
+            distractors: ["lion", "elephant"], playSound: "gorilla-drum"),
         "a23-d046": LessonExtras(
             scene: .jungle, color: Color(hex: 0xD6453D), playLine: "Tap the parrot! Make the parrot squawk!",
             video: Video(youtubeID: "4EZcsZbluFE", title: "You Can Be a Birdketeer", from: "Sesame Street"),
@@ -145,7 +145,7 @@ enum Library {
         "a23-d011": LessonExtras(
             scene: .garden, color: Color(hex: 0xD6453D), playLine: "Tap the ladybug! Make the ladybug fly!",
             video: Video(youtubeID: "vX9J7WcYtxI", title: "Ladybugs' Picnic", from: "Sesame Street"),
-            distractors: ["frog", "mouse"]),
+            distractors: ["frog", "mouse"], playSound: "ladybug-buzz"),
         "a23-d144": LessonExtras(
             scene: .farm, color: Color(hex: 0x9B6B3F), playLine: "Tap the foal! Make the foal neigh!",
             video: Video(youtubeID: "1wWq48CC9zk", title: "Dance Like a Horse!", from: "Sesame Street"),
@@ -153,7 +153,7 @@ enum Library {
         "a23-d018": LessonExtras(
             scene: .ocean, color: Color(hex: 0xF28C28), playLine: "Tap the fish! Make the fish swim!",
             video: Video(youtubeID: "vDG1rg6qCj4", title: "Seven Fish Song with Elmo", from: "Sesame Street"),
-            distractors: ["shark", "turtle-swimming"]),
+            distractors: ["shark", "turtle-swimming"], playSound: "fish-bubbles"),
         "a23-d143": LessonExtras(
             scene: .garden, color: Color(hex: 0x8E6FC9), playLine: "Tap the kitten! Make the kitten meow!",
             video: Video(youtubeID: "ciF2urs5C9g", title: "Cuatro Gatos (Four Cats)", from: "Sesame Street"),
@@ -169,7 +169,7 @@ enum Library {
         "a23-d057": LessonExtras(
             scene: .garden, color: Color(hex: 0xC9824F), playLine: "Tap the bunny! Make the bunny hop!",
             video: Video(youtubeID: "2lF-NUm1wAc", title: "Cookie Bunny Is Coming to Town", from: "Sesame Street"),
-            distractors: ["mouse", "cat"]),
+            distractors: ["mouse", "cat"], playSound: "rabbit-boing"),
         "a23-d145": LessonExtras(
             scene: .farm, color: Color(hex: 0x6FAF4A), playLine: "Tap the lamb! Make the lamb baa!",
             video: Video(youtubeID: "xONikEykMaU", title: "Ernie Counts Sheep", from: "Sesame Street"),
@@ -181,7 +181,7 @@ enum Library {
         "a23-d147": LessonExtras(
             scene: .savanna, color: Color(hex: 0xE0A84A), playLine: "Tap the giraffe! Make the giraffe munch!",
             video: Video(youtubeID: "DKoEtcMxySk", title: "Take a Safari!", from: "Sesame Street"),
-            distractors: ["elephant", "zebra"]),
+            distractors: ["elephant", "zebra"], playSound: "giraffe-munch"),
         "a23-d148": LessonExtras(
             scene: .jungle, color: Color(hex: 0xB07A4A), playLine: "Tap the monkey! Make the monkey say ooh ooh!",
             video: Video(youtubeID: "kDt6Awnex0A", title: "Kermit Counts Monkeys", from: "Sesame Street"),
@@ -193,11 +193,11 @@ enum Library {
         "a23-d150": LessonExtras(
             scene: .savanna, color: Color(hex: 0x4A4A5A), playLine: "Tap the zebra! Make the zebra run!",
             video: Video(youtubeID: "pQZl9fRCQbo", title: "Z Zebra Song", from: "Sesame Street"),
-            distractors: ["horse", "giraffe"]),
+            distractors: ["horse", "giraffe"], playSound: "zebra-gallop"),
         "a23-d151": LessonExtras(
             scene: .ocean, color: Color(hex: 0xE0607E), playLine: "Tap the octopus! Make the octopus wiggle!",
             video: Video(youtubeID: "WXjbcANwKDw", title: "All Around the Ocean Song", from: "Sesame Street"),
-            distractors: ["fish", "shark"]),
+            distractors: ["fish", "shark"], playSound: "octopus-bloop"),
         "a23-d152": LessonExtras(
             scene: .forest, color: Color(hex: 0x7A5240), playLine: "Tap the bear! Make the bear growl!",
             video: Video(youtubeID: "tCkxFH1ZEEY", title: "Dance Like a Bear!", from: "Sesame Street"),
@@ -205,7 +205,7 @@ enum Library {
         "a23-d153": LessonExtras(
             scene: .garden, color: Color(hex: 0xF08A3C), playLine: "Tap the butterfly! Make the butterfly flutter!",
             video: Video(youtubeID: "g99MjixGoFo", title: "Little Butterfly Friend Song", from: "Sesame Street"),
-            distractors: ["bee", "ladybug"]),
+            distractors: ["bee", "ladybug"], playSound: "butterfly-flutter"),
         "a23-d154": LessonExtras(
             scene: .jungle, color: Color(hex: 0xF07A2A), playLine: "Tap the tiger! Make the tiger roar!",
             video: Video(youtubeID: "quO4OFOEwzk", title: "Cookie Monster Tiger Song", from: "Sesame Street"),
@@ -217,7 +217,7 @@ enum Library {
         "a23-d156": LessonExtras(
             scene: .jungle, color: Color(hex: 0x4F5B66), playLine: "Tap the panda! Make the panda tumble!",
             video: Video(youtubeID: "u6yxtKCcO4Y", title: "Do the Bear with Baby Bear", from: "Sesame Street"),
-            distractors: ["bear", "penguin"]),
+            distractors: ["bear", "penguin"], playSound: "panda-tumble"),
         "col-red": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the red paint! Say red with Pip!", video: nil, distractors: []),
         "col-blue": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the blue paint! Say blue with Pip!", video: nil, distractors: []),
         "col-yellow": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the yellow paint! Say yellow with Pip!", video: nil, distractors: []),

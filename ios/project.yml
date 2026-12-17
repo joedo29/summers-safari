@@ -30,6 +30,18 @@ targets:
       - { path: Cute, type: folder, buildPhase: resources }
       - { path: Cutouts, type: folder, buildPhase: resources }
       - { path: Sounds/dinosaur-stomp.mp3, buildPhase: resources }
+      - { path: Sounds/butterfly-flutter.mp3, buildPhase: resources }
+      - { path: Sounds/fish-bubbles.mp3, buildPhase: resources }
+      - { path: Sounds/giraffe-munch.mp3, buildPhase: resources }
+      - { path: Sounds/gorilla-drum.mp3, buildPhase: resources }
+      - { path: Sounds/ladybug-buzz.mp3, buildPhase: resources }
+      - { path: Sounds/octopus-bloop.mp3, buildPhase: resources }
+      - { path: Sounds/panda-tumble.mp3, buildPhase: resources }
+      - { path: Sounds/penguin-slide.mp3, buildPhase: resources }
+      - { path: Sounds/rabbit-boing.mp3, buildPhase: resources }
+      - { path: Sounds/shark-swish.mp3, buildPhase: resources }
+      - { path: Sounds/turtle-wiggle.mp3, buildPhase: resources }
+      - { path: Sounds/zebra-gallop.mp3, buildPhase: resources }
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.summerssafari

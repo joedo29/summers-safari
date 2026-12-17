@@ -581,7 +581,9 @@ enum GameList {
             if Picture.load(n) == nil, !Picture.drawn(n) { bad.append("no photo: \(n)") }
         }
         defer { try? JSONEncoder().encode(used.mapValues { $0.sorted() }).write(to: URL.documentsDirectory.appending(path: "pictures.json")) }
-        func sound(_ n: String) { if Bundle.main.url(forResource: n, withExtension: "mp3", subdirectory: "sounds") == nil { bad.append("no sound: \(n)") } }
+        func sound(_ n: String) {
+            if Bundle.main.url(forResource: n, withExtension: "mp3", subdirectory: "sounds") ?? Bundle.main.url(forResource: n, withExtension: "mp3") == nil { bad.append("no sound: \(n)") }
+        }
         if Set(all.map(\.1.ask)).count != all.count { bad.append("two games share the same words") }
         if Library.lessons.count != Library.order.count { bad.append("a lesson is missing") }
         for l in Library.lessons {
@@ -590,6 +592,9 @@ enum GameList {
             for r in l.step("interact")?.rounds ?? [] { r.choices.forEach { photo($0.media) } }
             l.step("learn")?.media?.forEach(photo); Library.extras[l.id]!.distractors.forEach(photo); photo(l.animal.lowercased())
             l.step("learn")?.soundEffect.map(sound)
+            // Every animal makes a sound when she taps it on the play page.
+            let tapSound = Library.extras[l.id]!.playSound ?? l.step("learn")?.soundEffect
+            if Subject.of(l.id) == .animals { if let t = tapSound { sound(t) } else { bad.append("\(l.animal) has no tap sound") } }
         }
         for (_, g) in all {
             switch g.kind {
