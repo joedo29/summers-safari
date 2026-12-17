@@ -13,7 +13,7 @@ struct Picture: View {
                 // Photos are square. In a wide frame, keep the part with the face.
                 let side = max(box.size.width, box.size.height)
                 Image(uiImage: image).resizable().frame(width: side, height: side)
-                    .offset(x: (box.size.width - side) / 2, y: (box.size.height - side) * (Self.focus[name] ?? 0.5))
+                    .offset(x: (box.size.width - side) / 2, y: (box.size.height - side) * (Self.isCartoon(name) ? 0.4 : Self.focus[name] ?? 0.5))
             } else if !name.allSatisfy(\.isASCII) {
                 Emoji(text: name, size: box.size)
             } else { Canvas { g, size in Self.draw(name, g, size) } }
@@ -24,8 +24,8 @@ struct Picture: View {
         .accessibilityAddTraits(.isImage)
     }
 
-    /// "Cute" comes first: baby animals that stand in for the web app's photos of the same name.
-    static func load(_ name: String, from folders: [String] = ["Cute", "photos", "Art"]) -> UIImage? {
+    /// Cartoons come first, then "Cute": baby animal photos that stand in for the web app's photos of the same name.
+    static func load(_ name: String, from folders: [String] = ["Cartoon", "Cute", "photos", "Art"]) -> UIImage? {
         let key = (folders[0] + name) as NSString
         if let hit = cache.object(forKey: key) { return hit }
         guard let path = folders.lazy.compactMap({ Bundle.main.path(forResource: name, ofType: "webp", inDirectory: $0) }).first,
@@ -33,6 +33,9 @@ struct Picture: View {
         cache.setObject(image, forKey: key)
         return image
     }
+
+    /// Cartoons are centered, so they don't need the photos' focus points.
+    static func isCartoon(_ name: String) -> Bool { Bundle.main.path(forResource: name, ofType: "webp", inDirectory: "Cartoon") != nil }
 
     /// Colors, shapes and numbers are drawn, not photographed.
     static let paints: [String: UInt32] = ["red": 0xE5383B, "blue": 0x2F7FE0, "yellow": 0xFFC629, "green": 0x3FA34D]

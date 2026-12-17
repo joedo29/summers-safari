@@ -25,6 +25,8 @@ targets:
       - { path: more-lessons.json, buildPhase: resources }
       - { path: Art, type: folder, buildPhase: resources }
       - { path: PipVoice, type: folder, buildPhase: resources }
+      # Drawn in one 3D toy style; the app looks here first.
+      - { path: Cartoon, type: folder, buildPhase: resources }
       - { path: Cute, type: folder, buildPhase: resources }
       - { path: Cutouts, type: folder, buildPhase: resources }
       - { path: Sounds/dinosaur-stomp.mp3, buildPhase: resources }

@@ -571,8 +571,16 @@ enum GameList {
     static func check() {
         var bad: [String] = []
         let all = Library.lessons.flatMap { l in games[l.id, default: []].map { (l, $0) } }
-        func thing(_ n: String) { if n != "meat", n != "leaf", Picture.load(n, from: ["Cutouts"]) == nil, n.allSatisfy(\.isASCII) { bad.append("no cutout: \(n)") } }
-        func photo(_ n: String) { if Picture.load(n) == nil, !Picture.drawn(n) { bad.append("no photo: \(n)") } }
+        var used: [String: Set<String>] = ["photos": [], "cutouts": []]
+        func thing(_ n: String) {
+            if n.allSatisfy(\.isASCII), n != "meat", n != "leaf" { used["cutouts"]!.insert(n) }
+            if n != "meat", n != "leaf", Picture.load(n, from: ["Cutouts"]) == nil, n.allSatisfy(\.isASCII) { bad.append("no cutout: \(n)") }
+        }
+        func photo(_ n: String) {
+            if !Picture.drawn(n) { used["photos"]!.insert(n) }
+            if Picture.load(n) == nil, !Picture.drawn(n) { bad.append("no photo: \(n)") }
+        }
+        defer { try? JSONEncoder().encode(used.mapValues { $0.sorted() }).write(to: URL.documentsDirectory.appending(path: "pictures.json")) }
         func sound(_ n: String) { if Bundle.main.url(forResource: n, withExtension: "mp3", subdirectory: "sounds") == nil { bad.append("no sound: \(n)") } }
         if Set(all.map(\.1.ask)).count != all.count { bad.append("two games share the same words") }
         if Library.lessons.count != Library.order.count { bad.append("a lesson is missing") }
