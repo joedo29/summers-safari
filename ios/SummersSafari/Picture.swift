@@ -38,9 +38,12 @@ struct Picture: View {
     static func isCartoon(_ name: String) -> Bool { Bundle.main.path(forResource: name, ofType: "webp", inDirectory: "Cartoon") != nil }
 
     /// Colors, shapes and numbers are drawn, not photographed.
-    static let paints: [String: UInt32] = ["red": 0xE5383B, "blue": 0x2F7FE0, "yellow": 0xFFC629, "green": 0x3FA34D]
-    static let shapes: [String: (Game.Shape, UInt32)] = ["circle": (.circle, 0x2F7FE0), "square": (.square, 0xE5383B), "triangle": (.triangle, 0x3FA34D), "star": (.star, 0xFFB000)]
-    static let numbers = ["one", "two", "three", "four", "five"]
+    static let paints: [String: UInt32] = ["red": 0xE5383B, "blue": 0x2F7FE0, "yellow": 0xFFC629, "green": 0x3FA34D, "orange": 0xF5871F,
+                                           "purple": 0x8E5BC8, "pink": 0xF47EB4, "brown": 0x8B5A2B, "black": 0x2B2B33, "white": 0xFFFFFF]
+    static let shapes: [String: (Game.Shape, UInt32)] = ["circle": (.circle, 0x2F7FE0), "square": (.square, 0xE5383B), "triangle": (.triangle, 0x3FA34D), "star": (.star, 0xFFB000),
+                                                          "heart": (.heart, 0xF2557F), "oval": (.oval, 0x8E5BC8), "rectangle": (.rectangle, 0xF5871F),
+                                                          "diamond": (.diamond, 0x2E8FA8), "moon": (.moon, 0xF2C230), "hexagon": (.hexagon, 0x3FA34D)]
+    static let numbers = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
     static func drawn(_ name: String) -> Bool { ["ball", "cup"].contains(name) || paints[name] != nil || shapes[name] != nil || numbers.contains(name) || !name.allSatisfy(\.isASCII) }
 
     /// Copied from the web app's drawings.tsx, on its 200 x 200 grid.
@@ -55,6 +58,14 @@ struct Picture: View {
             context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0xFFF8E7)))
             g.fill("M100 22C128 20 140 44 160 52C186 62 184 96 176 116C168 140 180 160 156 176C132 190 112 172 94 180C70 190 40 178 34 152C28 128 14 112 26 86C38 60 48 50 68 36C78 28 88 22 100 22Z", paint)
             for (x, y, r) in [(176.0, 40.0, 10.0), (22.0, 172.0, 12.0), (186.0, 160.0, 7.0), (30.0, 40.0, 7.0)] { g.dot(x, y, r, Color(hex: paint)) }
+            if name == "white" {
+                // White on cream needs an outline to be seen.
+                g.stroke(svgPath("M100 22C128 20 140 44 160 52C186 62 184 96 176 116C168 140 180 160 156 176C132 190 112 172 94 180C70 190 40 178 34 152C28 128 14 112 26 86C38 60 48 50 68 36C78 28 88 22 100 22Z"),
+                         with: .color(Color(hex: 0xC9C2B4)), lineWidth: 4)
+                for (x, y, r) in [(176.0, 40.0, 10.0), (22.0, 172.0, 12.0), (186.0, 160.0, 7.0), (30.0, 40.0, 7.0)] {
+                    g.stroke(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r)), with: .color(Color(hex: 0xC9C2B4)), lineWidth: 3)
+                }
+            }
             g.dot(76, 66, 14, .white.opacity(0.55)); g.dot(98, 56, 7, .white.opacity(0.45))
             return
         }
@@ -63,18 +74,32 @@ struct Picture: View {
             let points = shape == .star
                 ? (0..<10).map { k in let a = (-90 + 36 * Double(k)) * .pi / 180, r = k % 2 == 0 ? 80.0 : 34.0; return CGPoint(x: 100 + cos(a) * r, y: 108 + sin(a) * r) }
                 : shape.corners.map { CGPoint(x: 100 + ($0.x - 0.5) * 150, y: 104 + ($0.y - 0.5) * 150) }
-            let outline: Path = shape == .circle ? Path(ellipseIn: CGRect(x: 28, y: 32, width: 144, height: 144)) : Path { p in p.addLines(points); p.closeSubpath() }
-            g.fill(outline, with: .color(Color(hex: color)))
+            let outline: Path = switch shape {
+            case .circle: Path(ellipseIn: CGRect(x: 28, y: 32, width: 144, height: 144))
+            case .oval: Path(ellipseIn: CGRect(x: 22, y: 56, width: 156, height: 104))
+            case .heart: Path { p in p.addLines((0...60).map { let q = shape.point(Double($0) / 60); return CGPoint(x: 100 + (q.x - 0.5) * 156, y: 108 + (q.y - 0.5) * 150) }); p.closeSubpath() }
+            case .moon: Path { p in
+                p.addEllipse(in: CGRect(x: 30, y: 34, width: 140, height: 140))
+                p.addEllipse(in: CGRect(x: 72, y: 18, width: 128, height: 128))
+            }
+            default: Path { p in p.addLines(points); p.closeSubpath() }
+            }
+            g.fill(outline, with: .color(Color(hex: color)), style: FillStyle(eoFill: shape == .moon))
             g.stroke(outline, with: .color(.white.opacity(0.9)), style: StrokeStyle(lineWidth: 6, lineJoin: .round))
             g.dot(70, 70, 10, .white.opacity(0.5))
             return
         }
         if let n = numbers.firstIndex(of: name) {
             context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0xFFF8E7)))
-            let colors: [UInt32] = [0xF28C28, 0xD6453D, 0x8268B8, 0x2E8FA8, 0x3FA34D]
-            g.draw(Text("\(n + 1)").font(.system(size: 130, weight: .heavy, design: .rounded)).foregroundStyle(Color(hex: colors[n])), at: CGPoint(x: 100, y: 84))
-            let gap = 30.0, start = 100 - gap * Double(n) / 2
-            for k in 0...n { g.dot(start + gap * Double(k), 172, 11, Color(hex: colors[n])) }
+            let colors: [UInt32] = [0xF28C28, 0xD6453D, 0x8268B8, 0x2E8FA8, 0x3FA34D, 0xE0559A, 0xD98A00, 0x5A6BD6, 0x1F9E8F, 0xC0392B]
+            let ink = Color(hex: colors[n]), rows = n < 5 ? [n + 1] : [5, n - 4]
+            g.draw(Text("\(n + 1)").font(.system(size: rows.count == 1 ? 130 : 112, weight: .heavy, design: .rounded)).foregroundStyle(ink),
+                   at: CGPoint(x: 100, y: rows.count == 1 ? 84 : 74))
+            // One dot for each: five in a row, then the rest below.
+            for (r, count) in rows.enumerated() {
+                let gap = 30.0, start = 100 - gap * Double(count - 1) / 2, y = rows.count == 1 ? 172.0 : 150 + 28 * Double(r)
+                for k in 0..<count { g.dot(start + gap * Double(k), y, rows.count == 1 ? 11 : 10, ink) }
+            }
             return
         }
         switch name {

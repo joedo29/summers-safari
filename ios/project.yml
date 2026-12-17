@@ -42,6 +42,16 @@ targets:
       - { path: Sounds/shark-swish.mp3, buildPhase: resources }
       - { path: Sounds/turtle-wiggle.mp3, buildPhase: resources }
       - { path: Sounds/zebra-gallop.mp3, buildPhase: resources }
+      - { path: Sounds/crab-click.mp3, buildPhase: resources }
+      - { path: Sounds/crocodile-snap.mp3, buildPhase: resources }
+      - { path: Sounds/dolphin-whistle.mp3, buildPhase: resources }
+      - { path: Sounds/flamingo-honk.mp3, buildPhase: resources }
+      - { path: Sounds/hippo-splash.mp3, buildPhase: resources }
+      - { path: Sounds/kangaroo-hop.mp3, buildPhase: resources }
+      - { path: Sounds/koala-snore.mp3, buildPhase: resources }
+      - { path: Sounds/seal-clap.mp3, buildPhase: resources }
+      - { path: Sounds/snail-slide.mp3, buildPhase: resources }
+      - { path: Sounds/squirrel-crunch.mp3, buildPhase: resources }
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.summerssafari

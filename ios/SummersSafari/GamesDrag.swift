@@ -12,6 +12,9 @@ extension Game.Shape {
         func list(_ v: [(Double, Double)]) -> [CGPoint] { v.map { CGPoint(x: $0.0, y: $0.1) } }
         return switch self {
         case .circle, .spiral: ring(6)
+        case .oval: ring(8).map { CGPoint(x: $0.x, y: 0.5 + ($0.y - 0.5) * 0.66) }
+        case .rectangle: list([(0.02, 0.2), (0.98, 0.2), (0.98, 0.8), (0.02, 0.8)])
+        case .hexagon: ring(6, from: -60)
         case .square: list([(0.05, 0.05), (0.95, 0.05), (0.95, 0.95), (0.05, 0.95)])
         case .triangle: list([(0.5, 0.05), (1, 0.95), (0, 0.95)])
         case .star: ring(5, step: 2)
@@ -20,7 +23,7 @@ extension Game.Shape {
         case .house: list([(0.5, 0), (1, 0.42), (0.9, 1), (0.1, 1), (0, 0.42)])
         case .diamond: list([(0.5, 0), (0.95, 0.5), (0.5, 1), (0.05, 0.5)])
         case .fish: list([(0, 0.5), (0.34, 0.12), (0.66, 0.34), (1, 0.08), (1, 0.92), (0.66, 0.66), (0.34, 0.88)])
-        case .moon: list([(0.65, 0), (0.15, 0.25), (0.15, 0.75), (0.65, 1), (0.45, 0.5)])
+        case .moon: [0, 0.17, 0.33, 0.5, 0.75].map { Game.Shape.moon.point($0) }
         }
     }
 
@@ -33,6 +36,17 @@ extension Game.Shape {
         case .spiral:
             let a = (sqrt(1 - 0.96 * u) * 720 - 90) * .pi / 180, r = 0.5 * sqrt(1 - 0.96 * u)
             return CGPoint(x: 0.5 + cos(a) * r, y: 0.5 + sin(a) * r)
+        case .moon:
+            // Around the outside from the top tip to the bottom tip, then back up the inside curve.
+            if u < 0.5 {
+                let a = (-60 - 240 * u * 2) * .pi / 180
+                return CGPoint(x: 0.5 + cos(a) / 2, y: 0.5 + sin(a) / 2)
+            }
+            let a = (114.8 + 130.4 * (u - 0.5) * 2) * .pi / 180
+            return CGPoint(x: 0.95 + cos(a) * 0.477, y: 0.5 + sin(a) * 0.477)
+        case .oval:
+            let a = (u * 360 - 90) * .pi / 180
+            return CGPoint(x: 0.5 + cos(a) / 2, y: 0.5 + sin(a) * 0.33)
         case .heart:
             let a = u * 2 * .pi
             return CGPoint(x: 0.5 + 0.5 * pow(sin(a), 3), y: 0.47 - (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)) / 32)

@@ -219,10 +219,13 @@ struct CountGame: View {
     @State private var counted: [Int] = []
     @State private var wrong: Set<Int> = []
     @State private var won = false
-    private let spots: [(Double, Double)] = [(0.2, 0.16), (0.78, 0.2), (0.5, 0.45), (0.18, 0.76), (0.8, 0.78)]
+    private var spots: [(Double, Double)] {
+        total <= 5 ? [(0.2, 0.16), (0.78, 0.2), (0.5, 0.45), (0.18, 0.76), (0.8, 0.78)]
+            : [(0.17, 0.1), (0.5, 0.08), (0.83, 0.1), (0.3, 0.31), (0.7, 0.31), (0.15, 0.53), (0.5, 0.53), (0.85, 0.53), (0.3, 0.76), (0.7, 0.76)]
+    }
 
     var body: some View {
-        let w = kit.size.width, h = kit.size.height - 100, all = counted.count == total, side = min(w, h) * 0.32
+        let w = kit.size.width, h = kit.size.height - 100, all = counted.count == total, side = min(w, h) * (total <= 5 ? 0.32 : 0.2)
         ZStack {
             ForEach(0..<total, id: \.self) { i in
                 let number = counted.firstIndex(of: i)

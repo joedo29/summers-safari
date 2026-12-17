@@ -80,7 +80,10 @@ enum Library {
     static let order = ["a23-d001", "a23-d004", "a23-d008", "a23-d015", "a23-d022", "a23-d025", "a23-d029", "a23-d032", "a23-d036", "a23-d039", "a23-d043", "a23-d046", "a23-d050", "a23-d141",
                               "a23-d142", "a23-d011", "a23-d144", "a23-d018", "a23-d143", "a23-d053", "a23-d146", "a23-d057", "a23-d145", "a23-d060",
                               "a23-d147", "a23-d148", "a23-d149", "a23-d150", "a23-d151", "a23-d152", "a23-d153", "a23-d154", "a23-d155", "a23-d156",
-                              "col-red", "col-blue", "col-yellow", "col-green", "num-1", "num-2", "num-3", "num-4", "shp-circle", "shp-square", "shp-triangle", "shp-star"]
+                              "a23-d157", "a23-d158", "a23-d159", "a23-d160", "a23-d161", "a23-d162", "a23-d163", "a23-d164", "a23-d165", "a23-d166",
+                              "col-red", "col-blue", "col-yellow", "col-green", "col-orange", "col-purple", "col-pink", "col-brown", "col-black", "col-white",
+                              "num-1", "num-2", "num-3", "num-4", "num-5", "num-6", "num-7", "num-8", "num-9", "num-10",
+                              "shp-circle", "shp-square", "shp-triangle", "shp-star", "shp-heart", "shp-oval", "shp-rectangle", "shp-diamond", "shp-moon", "shp-hexagon"]
     static let extras: [String: LessonExtras] = [
         "a23-d001": LessonExtras(
             scene: .savanna, color: Color(hex: 0xF29A2E), playLine: "Tap the lion! Make the lion roar!",
@@ -218,6 +221,64 @@ enum Library {
             scene: .jungle, color: Color(hex: 0x4F5B66), playLine: "Tap the panda! Make the panda tumble!",
             video: Video(youtubeID: "u6yxtKCcO4Y", title: "Do the Bear with Baby Bear", from: "Sesame Street"),
             distractors: ["bear", "penguin"], playSound: "panda-tumble"),
+        "a23-d157": LessonExtras(
+            scene: .savanna, color: Color(hex: 0xC8783C), playLine: "Tap the kangaroo! Make the kangaroo hop!",
+            video: nil,
+            distractors: ["rabbit", "giraffe"], playSound: "kangaroo-hop"),
+        "a23-d158": LessonExtras(
+            scene: .pond, color: Color(hex: 0x3E9B57), playLine: "Tap the crocodile! Make the crocodile snap!",
+            video: nil,
+            distractors: ["frog", "turtle"], playSound: "crocodile-snap"),
+        "a23-d159": LessonExtras(
+            scene: .ocean, color: Color(hex: 0x3A8FD0), playLine: "Tap the dolphin! Make the dolphin whistle!",
+            video: nil,
+            distractors: ["shark", "whale"], playSound: "dolphin-whistle"),
+        "a23-d160": LessonExtras(
+            scene: .pond, color: Color(hex: 0x8268B8), playLine: "Tap the hippo! Make the hippo splash!",
+            video: nil,
+            distractors: ["elephant", "pig"], playSound: "hippo-splash"),
+        "a23-d161": LessonExtras(
+            scene: .jungle, color: Color(hex: 0x8A8F99), playLine: "Tap the koala! Make the koala snore!",
+            video: nil,
+            distractors: ["bear", "monkey"], playSound: "koala-snore"),
+        "a23-d162": LessonExtras(
+            scene: .garden, color: Color(hex: 0xC8783C), playLine: "Tap the snail! Make the snail slide!",
+            video: nil,
+            distractors: ["ladybug", "turtle"], playSound: "snail-slide"),
+        "a23-d163": LessonExtras(
+            scene: .ocean, color: Color(hex: 0xE5383B), playLine: "Tap the crab! Make the crab click its claws!",
+            video: nil,
+            distractors: ["octopus", "fish"], playSound: "crab-click"),
+        "a23-d164": LessonExtras(
+            scene: .forest, color: Color(hex: 0xC0602A), playLine: "Tap the squirrel! Make the squirrel crack a nut!",
+            video: nil,
+            distractors: ["mouse", "rabbit"], playSound: "squirrel-crunch"),
+        "a23-d165": LessonExtras(
+            scene: .pond, color: Color(hex: 0xF47EB4), playLine: "Tap the flamingo! Make the flamingo honk!",
+            video: nil,
+            distractors: ["duck", "chicken"], playSound: "flamingo-honk"),
+        "a23-d166": LessonExtras(
+            scene: .ice, color: Color(hex: 0x5A8FB8), playLine: "Tap the seal! Make the seal clap!",
+            video: nil,
+            distractors: ["penguin", "whale"], playSound: "seal-clap"),
+        "col-orange": LessonExtras(scene: .playroom, color: Color(hex: 0xF5871F), playLine: "Tap the orange paint! Say orange with Pip!", video: nil, distractors: []),
+        "col-purple": LessonExtras(scene: .playroom, color: Color(hex: 0x8E5BC8), playLine: "Tap the purple paint! Say purple with Pip!", video: nil, distractors: []),
+        "col-pink": LessonExtras(scene: .playroom, color: Color(hex: 0xF47EB4), playLine: "Tap the pink paint! Say pink with Pip!", video: nil, distractors: []),
+        "col-brown": LessonExtras(scene: .playroom, color: Color(hex: 0x8B5A2B), playLine: "Tap the brown paint! Say brown with Pip!", video: nil, distractors: []),
+        "col-black": LessonExtras(scene: .playroom, color: Color(hex: 0x2B2B33), playLine: "Tap the black paint! Say black with Pip!", video: nil, distractors: []),
+        "col-white": LessonExtras(scene: .playroom, color: Color(hex: 0x9AA5B1), playLine: "Tap the white paint! Say white with Pip!", video: nil, distractors: []),
+        "num-5": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the number five! Say five with Pip!", video: nil, distractors: []),
+        "num-6": LessonExtras(scene: .playroom, color: Color(hex: 0xE0559A), playLine: "Tap the number six! Say six with Pip!", video: nil, distractors: []),
+        "num-7": LessonExtras(scene: .playroom, color: Color(hex: 0xD98A00), playLine: "Tap the number seven! Say seven with Pip!", video: nil, distractors: []),
+        "num-8": LessonExtras(scene: .playroom, color: Color(hex: 0x5A6BD6), playLine: "Tap the number eight! Say eight with Pip!", video: nil, distractors: []),
+        "num-9": LessonExtras(scene: .playroom, color: Color(hex: 0x1F9E8F), playLine: "Tap the number nine! Say nine with Pip!", video: nil, distractors: []),
+        "num-10": LessonExtras(scene: .playroom, color: Color(hex: 0xC0392B), playLine: "Tap the number ten! Say ten with Pip!", video: nil, distractors: []),
+        "shp-heart": LessonExtras(scene: .playroom, color: Color(hex: 0xF2557F), playLine: "Tap the heart! Give it a hug!", video: nil, distractors: []),
+        "shp-oval": LessonExtras(scene: .playroom, color: Color(hex: 0x8E5BC8), playLine: "Tap the oval! Long and round!", video: nil, distractors: []),
+        "shp-rectangle": LessonExtras(scene: .playroom, color: Color(hex: 0xF5871F), playLine: "Tap the rectangle! Long sides, short sides!", video: nil, distractors: []),
+        "shp-diamond": LessonExtras(scene: .playroom, color: Color(hex: 0x2E8FA8), playLine: "Tap the diamond! Make it sparkle!", video: nil, distractors: []),
+        "shp-moon": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the moon! Say good night!", video: nil, distractors: []),
+        "shp-hexagon": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the hexagon! Count six sides!", video: nil, distractors: []),
         "col-red": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the red paint! Say red with Pip!", video: nil, distractors: []),
         "col-blue": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the blue paint! Say blue with Pip!", video: nil, distractors: []),
         "col-yellow": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the yellow paint! Say yellow with Pip!", video: nil, distractors: []),

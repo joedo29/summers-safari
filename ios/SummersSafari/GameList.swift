@@ -546,6 +546,327 @@ enum GameList {
             Game("Let's decorate the star. Put the stickers on!", .sticker(picture: "star", ["✨", "💛", "🌈", "🎀", "🌟"]), "What a sparkly star!"),
             Game("Press and hold to make night come. Then the stars come out!", .hold(from: "☀️", to: "🌙", button: "🦉"), "Good night! Twinkle, twinkle."),
         ],
+        // Kangaroo
+        "a23-d157": [
+            Game("The joey wants to go back to mommy. Follow the path!", .path(traveler: "kangaroo", goal: "kangaroo-pouch", bends: 2, color: 0xC8783C), "Back in the pouch! Snug and cozy."),
+            Game("Boing! Help the kangaroo hop across the rocks.", .hop("kangaroo", on: "🪨", to: "🌳"), "Boing, boing! The kangaroo made it!"),
+            Game("Jump like a kangaroo! Big, bouncy jumps!", .move("kangaroo", .jump), "Boing! What big kangaroo jumps!"),
+            Game("The joey is hiding behind a tree. Can you find the joey?", .hide("kangaroo", behind: "🌳"), "Peekaboo, little joey!"),
+            Game("Oh no, the kangaroo picture is in pieces! Can you fix it?", .puzzle(picture: "kangaroo-hopping"), "A hopping kangaroo!"),
+            Game("How many kangaroos are hopping? Touch each one.", .count("kangaroo", 3), "Three kangaroos!"),
+            Game("Hoppy friends and tall friends! Match each one to its shadow.", .shadow(["kangaroo", "rabbit", "giraffe"]), "Every shadow found its friend!"),
+            Game("Leaves are blowing down! Slide the kangaroo to catch them.", .catch("🍃", with: "kangaroo"), "Munch! A leafy snack."),
+        ],
+        // Crocodile
+        "a23-d158": [
+            Game("Snap! The crocodile is hungry. Give it three fish.", .feed(mouth: "crocodile", food: "🐟", sound: "crocodile-snap"), "Snap, snap! All gone."),
+            Game("The crocodile is hiding in the reeds. Tap it when it peeks out!", .peek("crocodile", from: "🌾"), "Snap! Peekaboo, crocodile!"),
+            Game("Three crocodiles! Put them in order: small, medium, big.", .order("crocodile"), "Small, medium, big! A crocodile family."),
+            Game("The crocodile splashed mud on the picture! Rub it away.", .wipe(picture: "crocodile-swimming", .mud), "There's the crocodile, swimming!"),
+            Game("The river friends got mixed up! Tap to make a crocodile.", .mix(["crocodile", "frog", "hippo"], target: "crocodile"), "Snap! That's the crocodile!"),
+            Game("This crocodile lost its color. Can you paint it?", .paint("crocodile"), "What a colorful crocodile!"),
+            Game("The crocodile's teeth go zig and zag. Slide along!", .trace(.zigzag, traveler: "crocodile", color: 0x3E9B57), "Zig, zag! Pointy teeth."),
+            Game("A crocodile egg! Tap, tap, tap. Who is inside?", .hatch("🥚", inside: "crocodile"), "A baby crocodile! Hello!"),
+        ],
+        // Dolphin
+        "a23-d159": [
+            Game("The dolphin blows bubbles! Pop six of them.", .pop(["🫧"], count: 6, bubbles: true), "Pop! Bubbly dolphin fun."),
+            Game("Help the dolphin jump over the waves!", .hop("dolphin", on: "🌊", to: "🏝️"), "Splash! The dolphin made it!"),
+            Game("The dolphin picture is in pieces! Can you fix it?", .puzzle(picture: "dolphin-jumping"), "A jumping dolphin!"),
+            Game("Who lives in the sea? Who lives on the land? Sort them.", .sort(Bin(label: "Sea", color: 0x2F7FE0, sea: true), Bin(label: "Land", color: 0x3FA34D), [
+                .sea("dolphin"), .land("kangaroo"), .sea("crab"), .land("koala"), .sea("octopus")]), "The octopus lives in the sea. Great sorting!"),
+            Game("Sea friends are playing under the cards. Find two the same.", .memory(["dolphin", "whale", "fish"]), "You found all the sea friends!"),
+            Game("It's dark under the sea. Shine the light. Who is there?", .light(["dolphin", "octopus", "crab"]), "Hello, sea friends!"),
+            Game("Splash along with the dolphin! Tap the drum that lights up.", .music(.rowYourBoat, drum: "🐬"), "What a splashy song!"),
+            Game("How many dolphins are swimming? Touch each one.", .count("dolphin", 4), "Four dolphins!"),
+        ],
+        // Hippo
+        "a23-d160": [
+            Game("The hippo opens wide! Give the hippo three watermelons.", .feed(mouth: "hippo", food: "🍉", sound: nil), "Chomp! Yummy watermelon."),
+            Game("The hippo is hot! Press and hold to fill the pool with water.", .hold(from: "🪣", to: "🌊", button: "🦛"), "Splash! A cool pool for the hippo."),
+            Game("The hippo is having a bubble bath! Rub the bubbles away.", .wipe(picture: "hippo-water", .suds), "A clean, happy hippo!"),
+            Game("Three hippos! Small, medium, big. Put them in order.", .order("hippo"), "A hippo family!"),
+            Game("Which one is not a hippo? Look carefully.", .odd([("hippo", "elephant"), ("🦛", "🐘"), ("hippo", "pig")]), "Clever! You know the hippo."),
+            Game("Stomp like a big hippo! Stomp, stomp!", .move("hippo", .stomp), "What big hippo stomps!"),
+            Game("The hippo hides under the water. Tap the hippo when it pops up!", .peek("hippo", from: "🌊"), "Splash! Peekaboo, hippo!"),
+            Game("The hippo wants to munch grass. Lead the hippo to each bunch!", .gather("hippo", "🌿"), "Munch! The hippo is full."),
+        ],
+        // Koala
+        "a23-d161": [
+            Game("The koala is sleepy. Press and hold to make it night time.", .hold(from: "☀️", to: "🌙", button: "🐨"), "Night night, koala. Sweet dreams!"),
+            Game("The koala wants to go home to the tree. Follow the path!", .path(traveler: "koala", goal: "koala-tree", bends: 2, color: 0x8A8F99), "Up in the tree! Cozy koala."),
+            Game("The sleepy koala picture fell apart! Can you fix it?", .puzzle(picture: "koala-sleeping"), "Shh! A sleeping koala."),
+            Game("Let's dress up the koala. Put the stickers on!", .sticker(picture: "koala", ["🎀", "⭐", "🌸", "💛", "🌼"]), "What a fancy koala!"),
+            Game("Tree friends! Match each one to its shadow.", .shadow(["koala", "bear", "monkey"]), "All the tree friends found their shadows!"),
+            Game("How many koalas are in the tree? Touch each one.", .count("koala", 3), "Three koalas!"),
+            Game("The koala loves leaves. Climb to each one!", .gather("koala", "🍃"), "Munch! A full, sleepy koala."),
+            Game("Sing the koala to sleep! Tap the drum that lights up.", .music(.sleepingBrother, drum: "🐨"), "Shh... the koala is asleep."),
+        ],
+        // Snail
+        "a23-d162": [
+            Game("Follow the swirl on the snail's shell. Slide round and round!", .trace(.spiral, traveler: "snail", color: 0xC8783C), "Round and round! A swirly shell."),
+            Game("The snail is hungry. Pull up the lettuce!", .pull("🥬", .soil), "Three crunchy lettuces for the snail!"),
+            Game("Find all four snails in the garden!", .findAll("🐌", among: ["🐞", "🦋", "🐝", "🌸"]), "You found every snail!"),
+            Game("The snail is hiding under a mushroom. Can you find it?", .hide("snail", behind: "🍄"), "There you are, little snail!"),
+            Game("It's rainy and foggy. Rub the window. Who is there?", .wipe(picture: "snail-rain", .fog), "It's a snail in the rain!"),
+            Game("Slide slowly like a snail. Sway side to side.", .move("snail", .sway), "Slowly, slowly! Good snail."),
+            Game("The garden friends got mixed up! Tap to make a snail.", .mix(["snail", "ladybug", "butterfly"], target: "snail"), "That's the snail!"),
+            Game("Three snails! Put them in order: small, medium, big.", .order("snail"), "Small, medium, big! A snail family."),
+        ],
+        // Crab
+        "a23-d163": [
+            Game("The crab wants to go home to the sandcastle. Follow the path!", .path(traveler: "crab", goal: "crab-sandcastle", bends: 1, color: 0xE5383B), "Home on the sandcastle!"),
+            Game("Shells are hiding in the sand. Pull them up for the crab!", .pull("🐚", .sand), "Three pretty shells!"),
+            Game("Shells are falling! Slide the crab to catch them.", .catch("🐚", with: "crab"), "Click, click! So many shells."),
+            Game("The waves washed sand on the picture. Rub it away!", .wipe(picture: "crab-beach", .sand), "It's a little crab!"),
+            Game("Beach treasures are under the cards. Find two the same.", .memory(["crab", "🐚", "⭐"]), "You found all the beach treasures!"),
+            Game("How many crabs are on the beach? Touch each one.", .count("crab", 5), "Five crabs!"),
+            Game("This crab lost its color. Paint it any way you like!", .paint("crab"), "What a bright crab!"),
+            Game("Which one is not like the others? Look at the beach.", .odd([("crab", "octopus"), ("🦀", "🐙"), ("🐚", "🐟")]), "Clever! You spotted it."),
+        ],
+        // Squirrel
+        "a23-d164": [
+            Game("The squirrel is collecting nuts. Lead it to each one!", .gather("squirrel", "🌰"), "Crunch! A pile of nuts."),
+            Game("The squirrel hid a nut under the leaves. Can you find it?", .hide("🌰", behind: "🍂"), "Found it! Clever you."),
+            Game("The squirrel is hungry! Give it three nuts.", .feed(mouth: "squirrel", food: "🌰", sound: "squirrel-crunch"), "Crunch, crunch! Yummy nuts."),
+            Game("The squirrel picture is in pieces! Can you fix it?", .puzzle(picture: "squirrel-tree"), "A climbing squirrel!"),
+            Game("The squirrel is playing peekaboo in the trees. Tap it when it peeks out!", .peek("squirrel", from: "🌲"), "Peekaboo, squirrel!"),
+            Game("Three squirrels! Line them up: small, medium, big.", .order("squirrel"), "Small, medium, big! Fluffy tails."),
+            Game("Leap like a squirrel from branch to branch! Jump!", .move("squirrel", .jump), "What a jumpy squirrel!"),
+            Game("Night in the forest. Move the light to find who is awake.", .light(["squirrel", "owl", "wolf"]), "Good night, forest friends!"),
+        ],
+        // Flamingo
+        "a23-d165": [
+            Game("Stand on one leg like a flamingo. Wobble side to side!", .move("flamingo", .sway), "Wobble, wobble! Great balancing."),
+            Game("Find all four pink flamingos!", .findAll("🦩", among: ["🦆", "🐸", "🐟", "🌸"]), "Four pink flamingos!"),
+            Game("This flamingo lost its pink. Color it in!", .paint("flamingo"), "A bright flamingo!"),
+            Game("Help the flamingo hop across the lily pads!", .hop("flamingo", on: "🪷", to: "🌴"), "Splash! The flamingo made it!"),
+            Game("Pond friends! Match each one to its shadow.", .shadow(["flamingo", "duck", "crocodile"]), "Every pond friend found its shadow!"),
+            Game("Shrimp are falling! Slide the flamingo to catch them.", .catch("🦐", with: "flamingo"), "Flamingos love shrimp! Yum."),
+            Game("How many flamingos are standing in the pond? Touch each one.", .count("flamingo", 4), "Four flamingos!"),
+            Game("It's misty on the pond. Rub the mist away. Who is there?", .wipe(picture: "flamingo-flock", .fog), "A flock of flamingos!"),
+        ],
+        // Seal
+        "a23-d166": [
+            Game("Help the seal slide across the ice to the sea!", .hop("seal", on: "🧊", to: "🌊"), "Splash! Into the sea!"),
+            Game("The seal is hungry! Give it three fish.", .feed(mouth: "seal", food: "🐟", sound: "seal-clap"), "Arf, arf! Thank you!"),
+            Game("Balls are falling! Slide the seal to catch them on its nose.", .catch("⚽", with: "seal"), "What a clever seal!"),
+            Game("The seal picture broke apart! Can you fix it?", .puzzle(picture: "seal-ball"), "A seal with a ball!"),
+            Game("Snow is falling on the picture! Rub it away. Who is there?", .wipe(picture: "seal-ice", .snow), "A seal on the ice!"),
+            Game("Clap along with the seal! Tap the drum that lights up.", .music(.littleLamb, drum: "🦭"), "Arf, arf! Great clapping."),
+            Game("Let's dress up the seal. Put the stickers on!", .sticker(picture: "seal", ["🎀", "⭐", "🌸", "💛", "🎈"]), "What a fancy seal!"),
+            Game("The ice friends got mixed up! Tap to make a seal.", .mix(["seal", "penguin", "whale"], target: "seal"), "That's the seal!"),
+        ],
+        // Orange
+        "col-orange": [
+            Game("Oranges are floating up! Pop six of them.", .pop(["🍊"], count: 6, bubbles: false), "Pop, pop! Juicy oranges!"),
+            Game("Find all four orange carrots!", .findAll("🥕", among: ["🥦", "🍇", "🍓", "🫐"]), "Crunch! Four orange carrots!"),
+            Game("Orange things go here, purple things go there. Can you sort them?", .sort(Bin(label: "Orange", color: 0xF5871F), Bin(label: "Purple", color: 0x8E5BC8), [
+                .item("🍊", "orange", "orange", first: true), .item("🍇", "bunch of grapes", "purple", first: false), .item("🥕", "carrot", "orange", first: true),
+                .item("🍆", "eggplant", "purple", first: false), .item("🎃", "pumpkin", "orange", first: true)]), "The pumpkin is orange. Great sorting!"),
+            Game("Orange carrots are growing! Pull them up.", .pull("🥕", .soil), "Three orange carrots!"),
+            Game("Oranges are falling! Slide the basket to catch them.", .catch("🍊", with: "🧺"), "A basket full of oranges!"),
+            Game("Orange, purple, orange, purple. What comes next?", .pattern([(["🍊", "🍇", "🍊", "🍇"], "🍊"), (["🧡", "💜", "🧡", "💜"], "🧡"), (["🥕", "🥕", "🍆", "🥕", "🥕"], "🍆")]), "Orange patterns! Clever!"),
+            Game("Knock on the orange pumpkin. Tap, tap, tap! Who is inside?", .hatch("🎃", inside: "cat"), "A kitten in the pumpkin! Meow!"),
+            Game("Which one is not orange? Look closely.", .odd([("🍊", "🍏"), ("🧡", "💙"), ("🥕", "🥦")]), "Yes! You know orange."),
+        ],
+        // Purple
+        "col-purple": [
+            Game("Find all four bunches of purple grapes!", .findAll("🍇", among: ["🍓", "🍌", "🍊", "🥝"]), "Yum! Four bunches of grapes!"),
+            Game("Purple things are under the cards. Find two the same.", .memory(["🍇", "🍆", "💜"]), "You found all the purple pairs!"),
+            Game("Match each fruit to the heart of the same color. Look for purple!", .match([("🍇", "💜"), ("🍊", "🧡"), ("🍓", "❤️")]), "Every fruit found its heart!"),
+            Game("Roll the purple ball around the circle!", .trace(.circle, traveler: "🟣", color: 0x8E5BC8), "Round and round! Purple fun."),
+            Game("Purple bubbles! Pop six of them.", .pop(["💜"], count: 6, bubbles: true), "Pop! All the purple bubbles are gone."),
+            Game("Press and hold to grow a purple flower!", .hold(from: "🌱", to: "🪻", button: "💧"), "A pretty purple flower!"),
+            Game("Which one is not purple? Look closely.", .odd([("🍇", "🍌"), ("💜", "💛"), ("🍆", "🥕")]), "Yes! You know purple."),
+            Game("Purple grape party! Tap the drum that lights up.", .music(.hotCrossBuns, drum: "🍇"), "What a purple party!"),
+        ],
+        // Pink
+        "col-pink": [
+            Game("Find all four pink flowers!", .findAll("🌸", among: ["🌻", "🍀", "🍁", "🌼"]), "Four pink flowers! Sniff!"),
+            Game("Pink bubbles are floating by! Pop six of them.", .pop(["🩷"], count: 6, bubbles: true), "Pop! Pretty pink bubbles."),
+            Game("The pink piglet is hiding behind a flower. Can you find it?", .hide("pig", behind: "🌸"), "Oink! There's the pink piglet!"),
+            Game("Pink things go here, blue things go there. Can you sort them?", .sort(Bin(label: "Pink", color: 0xF47EB4), Bin(label: "Blue", color: 0x2F7FE0), [
+                .item("🌸", "flower", "pink", first: true), .item("🐳", "whale", "blue", first: false), .item("🐷", "pig", "pink", first: true),
+                .item("🫐", "blueberry", "blue", first: false), .item("🦩", "flamingo", "pink", first: true)]), "The flamingo is pink. Great sorting!"),
+            Game("The flamingo walks around a big pink heart. Slide along!", .trace(.heart, traveler: "🦩", color: 0xF47EB4), "A big pink heart!"),
+            Game("Pink petals are falling! Slide the basket to catch them.", .catch("🌸", with: "🧺"), "A basket full of pink petals!"),
+            Game("Pink, yellow, pink, yellow. What comes next?", .pattern([(["🌸", "🌼", "🌸", "🌼"], "🌸"), (["🩷", "💛", "🩷", "💛"], "🩷"), (["🐷", "🐷", "🐸", "🐷", "🐷"], "🐸")]), "Pretty pink patterns!"),
+            Game("Stretch up tall like a pink flamingo!", .move("flamingo", .stretch), "So tall and so pink!"),
+        ],
+        // Brown
+        "col-brown": [
+            Game("Find all four brown teddy bears!", .findAll("🧸", among: ["🐸", "🎈", "⚽", "🌸"]), "Hug! Four brown teddies!"),
+            Game("Brown potatoes are hiding in the ground. Pull them up!", .pull("🥔", .soil), "Three brown potatoes!"),
+            Game("The brown puppy is in a bubble bath! Rub the bubbles away.", .wipe(picture: "dog", .suds), "A clean brown puppy!"),
+            Game("Brown things go here, green things go there. Can you sort them?", .sort(Bin(label: "Brown", color: 0x8B5A2B), Bin(label: "Green", color: 0x3FA34D), [
+                .item("🧸", "teddy bear", "brown", first: true), .item("🐸", "frog", "green", first: false), .item("🌰", "nut", "brown", first: true),
+                .item("🥦", "broccoli", "green", first: false), .item("🪵", "log", "brown", first: true)]), "The log is brown. Great sorting!"),
+            Game("The brown bear wants honey. Lead it to each pot!", .gather("bear", "🍯"), "Yum! The bear found all the honey."),
+            Game("Which one is not brown? Look closely.", .odd([("🧸", "🐸"), ("🤎", "💙"), ("🌰", "🍓")]), "Yes! You know brown."),
+            Game("The brown squirrel is peeking out of the logs. Tap it!", .peek("squirrel", from: "🪵"), "Peekaboo, brown squirrel!"),
+            Game("Join the dots to make a brown cookie!", .dots(.circle, reveals: "🍪"), "A yummy brown cookie!"),
+        ],
+        // Black
+        "col-black": [
+            Game("Find all four black balls!", .findAll("🎱", among: ["⚽", "🏀", "🎾", "🏐"]), "Four black balls!"),
+            Game("It's dark! Move the light to find the black and white friends.", .light(["penguin", "panda", "zebra"]), "Black and white friends!"),
+            Game("Black hearts are floating by! Pop six of them.", .pop(["🖤"], count: 6, bubbles: true), "Pop! All the black hearts are gone."),
+            Game("Black things are under the cards. Find two the same.", .memory(["🐧", "🎩", "🖤"]), "You found all the black pairs!"),
+            Game("Black, white, black, white. What comes next?", .pattern([(["🖤", "🤍", "🖤", "🤍"], "🖤"), (["🎱", "⚽", "🎱", "⚽"], "🎱"), (["🐧", "🐧", "⛄", "🐧", "🐧"], "⛄")]), "Black and white patterns!"),
+            Game("This penguin lost its black and white. Color it in!", .paint("penguin"), "A colorful penguin!"),
+            Game("Which one is not black? Look closely.", .odd([("🎱", "⚽"), ("🖤", "🤍"), ("🐧", "🐥")]), "Yes! You know black."),
+            Game("Black hats are falling! Slide the basket to catch them.", .catch("🎩", with: "🧺"), "A basket full of black hats!"),
+        ],
+        // White
+        "col-white": [
+            Game("Fluffy white clouds! Tap six of them.", .pop(["☁️"], count: 6, bubbles: false), "Pop! White clouds, all gone."),
+            Game("Find all four white snowmen!", .findAll("⛄", among: ["🌲", "🧤", "🦌", "🎿"]), "Brr! Four white snowmen!"),
+            Game("Snow fell on the white lamb! Rub it away.", .wipe(picture: "sheep", .snow), "A fluffy white lamb!"),
+            Game("White snowflakes are falling! Slide the basket to catch them.", .catch("❄️", with: "🧺"), "A basket full of snowflakes!"),
+            Game("White things go here, black things go there. Can you sort them?", .sort(Bin(label: "White", color: 0x9AA5B1), Bin(label: "Black", color: 0x2B2B33), [
+                .item("☁️", "cloud", "white", first: true), .item("🎱", "ball", "black", first: false), .item("🥛", "milk", "white", first: true),
+                .item("🎩", "hat", "black", first: false), .item("⛄", "snowman", "white", first: true)]), "The snowman is white. Great sorting!"),
+            Game("A white egg! Tap, tap, tap. What's inside?", .hatch("🥚", inside: "🐥"), "A little chick! Peep, peep!"),
+            Game("Which one is not white? Look closely.", .odd([("☁️", "☀️"), ("🤍", "🖤"), ("🥛", "🧃")]), "Yes! You know white."),
+            Game("Spin around like a fluffy white lamb!", .move("sheep", .spin), "Wheee! A dizzy little lamb."),
+        ],
+        // Five
+        "num-5": [
+            Game("Let's count the fish. Touch each one!", .count("🐟", 5), "Five fish!"),
+            Game("Pop five balloons! One, two, three, four, five.", .pop(["🎈"], count: 5, bubbles: false), "Five balloons! Pop, pop!"),
+            Game("Let's decorate the number five. Put the stickers on!", .sticker(picture: "five", ["⭐", "🎀", "🌸", "💛", "🌼"]), "What a fancy number five!"),
+            Game("Join five dots to make a star!", .dots(.star, reveals: "🖐️"), "Five points! A high five!"),
+            Game("Jump five times like a monkey! Jump, jump, jump, jump, jump!", .move("monkey", .jump), "Five big monkey jumps!"),
+            Game("Five little ducks went swimming! Tap the drum that lights up.", .music(.rowYourBoat, drum: "🦆"), "Quack! What a ducky song!"),
+            Game("Five, one, five, one. What comes next?", .pattern([(["5️⃣", "1️⃣", "5️⃣", "1️⃣"], "5️⃣"), (["⭐", "⭐", "🌙", "⭐", "⭐"], "🌙"), (["🐟", "🦀", "🐟", "🦀"], "🐟")]), "You're great at patterns!"),
+            Game("Catch five falling stars in the basket!", .catch("⭐", with: "🧺"), "A basket of twinkly stars!"),
+        ],
+        // Six
+        "num-6": [
+            Game("How many eggs are in the box? Touch each one and count.", .count("🥚", 6), "Six eggs!"),
+            Game("Pop six bubbles! Count with Pip.", .pop(["🫧"], count: 6, bubbles: true), "Six bubbles popped!"),
+            Game("Let's decorate the number six. Put the stickers on!", .sticker(picture: "six", ["⭐", "🎀", "🌸", "💛", "🌼"]), "What a fancy number six!"),
+            Game("Join six dots to make a honeycomb!", .dots(.hexagon, reveals: "🍯"), "Six sides! Sweet honey."),
+            Game("The bee has six legs! Fly to each flower.", .gather("bee", "🌸"), "Buzz! Every flower!"),
+            Game("Six cards are hiding things. Find two the same!", .memory(["6️⃣", "🐞", "🥚"]), "You matched them all!"),
+            Game("Stomp six times like a dinosaur!", .move("dinosaur", .stomp), "Stomp, stomp! Six big stomps!"),
+            Game("Six, two, six, two. What comes next?", .pattern([(["6️⃣", "2️⃣", "6️⃣", "2️⃣"], "6️⃣"), (["🥚", "🐣", "🥚", "🐣"], "🥚"), (["🐝", "🐝", "🌸", "🐝", "🐝"], "🌸")]), "Six patterns! Clever!"),
+        ],
+        // Seven
+        "num-7": [
+            Game("Seven ladybugs! Touch each one and count.", .count("🐞", 7), "Seven ladybugs!"),
+            Game("Pop seven balloons! Count with Pip.", .pop(["🎈"], count: 7, bubbles: false), "Seven balloons popped!"),
+            Game("Let's decorate the number seven. Put the stickers on!", .sticker(picture: "seven", ["⭐", "🎀", "🌸", "💛", "🌈"]), "What a fancy number seven!"),
+            Game("The ladybug flies over the hills. Slide along!", .trace(.wave, traveler: "🐞", color: 0xE0559A), "Up and down! Clever ladybug."),
+            Game("Find all four rainbows!", .findAll("🌈", among: ["☁️", "☀️", "🌧️", "⭐"]), "Four rainbows! Seven colors each!"),
+            Game("Jump seven times like a frog!", .move("frog", .jump), "Seven froggy jumps!"),
+            Game("Rainbow music! Tap the drum that lights up.", .music(.littleLamb, drum: "🌈"), "What a colorful song!"),
+            Game("Which one is different? Look for the odd one out.", .odd([("7️⃣", "3️⃣"), ("🌈", "☁️"), ("🐞", "🐝")]), "Clever! You found it."),
+        ],
+        // Eight
+        "num-8": [
+            Game("How many octopuses are swimming? Touch each one.", .count("octopus", 8), "Eight octopuses!"),
+            Game("The octopus blew eight bubbles! Pop them all.", .pop(["🫧"], count: 8, bubbles: true), "Eight bubbles popped!"),
+            Game("Let's decorate the number eight. Put the stickers on!", .sticker(picture: "eight", ["⭐", "🎀", "🌸", "💛", "🐙"]), "What a fancy number eight!"),
+            Game("Help the octopus hop across the coral!", .hop("octopus", on: "🪸", to: "🏝️"), "The octopus made it!"),
+            Game("Eight shrimp are falling! Slide the octopus to catch them.", .catch("🦐", with: "octopus"), "Yum! Eight shrimp!"),
+            Game("Wave eight arms like an octopus! Sway, sway!", .move("octopus", .sway), "Wiggly octopus arms!"),
+            Game("Eight, four, eight, four. What comes next?", .pattern([(["8️⃣", "4️⃣", "8️⃣", "4️⃣"], "8️⃣"), (["🐙", "🐟", "🐙", "🐟"], "🐙"), (["🎈", "🎈", "⭐", "🎈", "🎈"], "⭐")]), "Eight great patterns!"),
+            Game("Turn the cards over. Can you find the pairs?", .memory(["8️⃣", "🐙", "🎈"]), "You found every pair!"),
+        ],
+        // Nine
+        "num-9": [
+            Game("Nine blocks! Touch each one and count.", .count("🧱", 9), "Nine blocks!"),
+            Game("Nine bubbles are floating up! Pop them all.", .pop(["🫧"], count: 9, bubbles: true), "Nine bubbles popped!"),
+            Game("Let's decorate the number nine. Put the stickers on!", .sticker(picture: "nine", ["⭐", "🎀", "🌸", "💛", "🌼"]), "What a fancy number nine!"),
+            Game("Press and hold to build a tall tower!", .hold(from: "🧱", to: "🏰", button: "🔨"), "A tall, tall tower!"),
+            Game("Find all four balloons at the party!", .findAll("🎈", among: ["⭐", "🧸", "🚗", "⚽"]), "Four party balloons!"),
+            Game("Hop nine times like a bunny! Can you count with Pip?", .move("rabbit", .jump), "Nine bunny hops!"),
+            Game("Nine, one, nine, one. What comes next?", .pattern([(["9️⃣", "1️⃣", "9️⃣", "1️⃣"], "9️⃣"), (["🧱", "🧱", "🏠", "🧱", "🧱"], "🏠"), (["🫧", "🎈", "🫧", "🎈"], "🫧")]), "Nine out of nine!"),
+            Game("Nine apples are falling! Catch them in the basket.", .catch("🍎", with: "🧺"), "A basket of apples!"),
+        ],
+        // Ten
+        "num-10": [
+            Game("Ten stars in the sky! Touch each one and count.", .count("⭐", 10), "Ten stars!"),
+            Game("Ten balloons for a party! Pop them all.", .pop(["🎈"], count: 10, bubbles: false), "Ten balloons popped!"),
+            Game("Let's decorate the number ten. Put the stickers on!", .sticker(picture: "ten", ["⭐", "🎀", "🌸", "💛", "🎉"]), "What a fancy number ten!"),
+            Game("Join the dots to make a birthday cake!", .dots(.circle, reveals: "🎂"), "Happy birthday! Yum!"),
+            Game("Spin around like a kitten and count to ten!", .move("cat", .spin), "Wheee! Dizzy kitten!"),
+            Game("Ten little fingers! Tap the drum that lights up.", .music(.oldMacDonald, drum: "🥁"), "Great drumming, ten fingers!"),
+            Game("Ten, five, ten, five. What comes next?", .pattern([(["🔟", "5️⃣", "🔟", "5️⃣"], "🔟"), (["🙌", "👏", "🙌", "👏"], "🙌"), (["⭐", "⭐", "🚀", "⭐", "⭐"], "🚀")]), "Ten out of ten!"),
+            Game("Count down and blast off! Press and hold the button.", .hold(from: "🌍", to: "🌙", button: "🚀"), "Blast off! To the moon!"),
+        ],
+        // Heart
+        "shp-heart": [
+            Game("The bee buzzes around the heart. Slide along!", .trace(.heart, traveler: "🐝", color: 0xF2557F), "A buzzy heart!"),
+            Game("Join the dots to make a heart!", .dots(.heart, reveals: "💝"), "A heart full of love!"),
+            Game("Find all four hearts!", .findAll("❤️", among: ["⭐", "🔵", "🟩", "🌙"]), "Four hearts! I love you!"),
+            Game("Heart bubbles! Pop six of them.", .pop(["💖"], count: 6, bubbles: true), "Pop! Lovely heart bubbles."),
+            Game("Let's decorate the heart. Put the stickers on!", .sticker(picture: "heart", ["⭐", "🎀", "🌸", "💛", "✨"]), "What a pretty heart!"),
+            Game("Which one is not a heart? Look closely.", .odd([("❤️", "⭐"), ("💜", "🟣"), ("💝", "🎁")]), "Yes! You know hearts."),
+            Game("Hearts are hiding under the cards. Find two the same.", .memory(["❤️", "💙", "💛"]), "You matched all the hearts!"),
+            Game("Heartbeat music! Tap the drum that lights up.", .music(.oldMacDonald, drum: "💗"), "Thump, thump! Lovely music."),
+        ],
+        // Oval
+        "shp-oval": [
+            Game("Slide the ladybug around the oval!", .trace(.oval, traveler: "🐞", color: 0x8E5BC8), "Around the oval! Clever ladybug."),
+            Game("Join the dots to make an oval egg!", .dots(.oval, reveals: "🥚"), "An oval egg!"),
+            Game("An oval egg! Tap, tap, tap. Who is inside?", .hatch("🥚", inside: "penguin"), "A baby penguin! Hello!"),
+            Game("Find all four oval eggs!", .findAll("🥚", among: ["⚽", "🎁", "⭐", "🍕"]), "Four oval eggs!"),
+            Game("Ovals go here, squares go there. Can you sort them?", .sort(Bin(label: "Oval", color: 0x8E5BC8), Bin(label: "Square", color: 0xE5383B), [
+                .item("🥚", "egg", "an oval", first: true), .item("🎁", "present", "a square", first: false), .item("🏉", "ball", "an oval", first: true),
+                .item("🧇", "waffle", "a square", first: false), .item("🫒", "olive", "an oval", first: true)]), "The olive is an oval. Great sorting!"),
+            Game("Which one is not an oval? Look closely.", .odd([("🥚", "🎁"), ("🏉", "⭐"), ("🫒", "🍕")]), "Yes! You know ovals."),
+            Game("Eggs are falling! Catch them gently in the basket.", .catch("🥚", with: "🧺"), "Not one egg broke!"),
+            Game("Egg, circle, egg, circle. What comes next?", .pattern([(["🥚", "🔵", "🥚", "🔵"], "🥚"), (["🏉", "⚽", "🏉", "⚽"], "🏉"), (["🥚", "🥚", "🐣", "🥚", "🥚"], "🐣")]), "Oval patterns! Clever!"),
+        ],
+        // Rectangle
+        "shp-rectangle": [
+            Game("Drive the car around the rectangle!", .trace(.rectangle, traveler: "🚗", color: 0xF5871F), "Vroom! Two long sides, two short sides."),
+            Game("Join the dots to make a door!", .dots(.rectangle, reveals: "🚪"), "A rectangle door! Knock, knock!"),
+            Game("The kitten is hiding behind a door. Can you find it?", .hide("cat", behind: "🚪"), "Meow! There's the kitten!"),
+            Game("Find all four rectangle books!", .findAll("📕", among: ["⚽", "🍩", "⭐", "🌙"]), "Four books! Time for a story."),
+            Game("Rectangles are under the cards. Find two the same.", .memory(["🚪", "📕", "🧱"]), "You matched all the rectangles!"),
+            Game("Which one is not a rectangle? Look closely.", .odd([("🚪", "⚽"), ("📕", "🍩"), ("🧱", "⭐")]), "Yes! You know rectangles."),
+            Game("All aboard the rectangle train! Tap the drum that lights up.", .music(.rowYourBoat, drum: "🚂"), "Choo, choo! What a song!"),
+            Game("Rectangles go here, circles go there. Can you sort them?", .sort(Bin(label: "Rectangle", color: 0xF5871F), Bin(label: "Circle", color: 0x2F7FE0), [
+                .item("🚪", "door", "a rectangle", first: true), .item("⚽", "ball", "a circle", first: false), .item("📕", "book", "a rectangle", first: true),
+                .item("🍪", "cookie", "a circle", first: false), .item("🧱", "brick", "a rectangle", first: true)]), "The brick is a rectangle. Great sorting!"),
+        ],
+        // Diamond
+        "shp-diamond": [
+            Game("Fly the kite around the diamond!", .trace(.diamond, traveler: "🪁", color: 0x2E8FA8), "Whoosh! A diamond kite."),
+            Game("Join the dots to make a diamond kite!", .dots(.diamond, reveals: "🪁"), "A diamond kite! Fly high!"),
+            Game("Find all four shiny diamonds!", .findAll("💎", among: ["⭐", "🔵", "❤️", "🟥"]), "Sparkle! Four diamonds!"),
+            Game("Sparkly diamond bubbles! Pop six of them.", .pop(["💎"], count: 6, bubbles: true), "Pop! Sparkly diamonds."),
+            Game("Which one is not a diamond? Look closely.", .odd([("🔷", "🔵"), ("💎", "⭐"), ("🪁", "🎈")]), "Yes! You know diamonds."),
+            Game("Diamonds are falling! Catch them in the basket.", .catch("💎", with: "🧺"), "A basket of treasure!"),
+            Game("Blue diamond, orange diamond. What comes next?", .pattern([(["🔷", "🔶", "🔷", "🔶"], "🔷"), (["💎", "⭐", "💎", "⭐"], "💎"), (["🪁", "🪁", "🎈", "🪁", "🪁"], "🎈")]), "Diamond patterns! Clever!"),
+            Game("Spin like a kite in the wind!", .move("butterfly", .spin), "Whoosh! Spinning in the wind!"),
+        ],
+        // Moon
+        "shp-moon": [
+            Game("Slide the star around the moon!", .trace(.moon, traveler: "⭐", color: 0xF2C230), "Around the moon! Twinkle!"),
+            Game("Join the dots to make a curvy moon!", .dots(.moon, reveals: "🌙"), "A curvy moon! Good night!"),
+            Game("Under the moon it's dark. Move the light to find who is awake.", .light(["owl", "koala", "cat"]), "Good night, sleepy friends!"),
+            Game("Find all four moons in the sky!", .findAll("🌙", among: ["☀️", "⭐", "☁️", "🪐"]), "Four moons!"),
+            Game("Curvy bananas are falling! Slide the monkey to catch them.", .catch("🍌", with: "monkey"), "Yum! Curvy like the moon!"),
+            Game("Which one is not a moon shape? Look closely.", .odd([("🌙", "☀️"), ("🍌", "🍎"), ("🌙", "⭐")]), "Yes! You know the moon."),
+            Game("Sing a moon lullaby! Tap the drum that lights up.", .music(.sleepingBrother, drum: "🌙"), "Shh... good night, moon."),
+            Game("Moon, sun, moon, sun. What comes next?", .pattern([(["🌙", "☀️", "🌙", "☀️"], "🌙"), (["🌙", "⭐", "🌙", "⭐"], "🌙"), (["⭐", "⭐", "🌙", "⭐", "⭐"], "🌙")]), "Moon patterns! Clever!"),
+        ],
+        // Hexagon
+        "shp-hexagon": [
+            Game("Help the bee buzz around the hexagon. Six sides!", .trace(.hexagon, traveler: "🐝", color: 0x3FA34D), "Six sides! Buzz, buzz!"),
+            Game("Join six dots to make a hexagon!", .dots(.hexagon, reveals: "bee"), "A hexagon for the bee!"),
+            Game("The bee is collecting honey. Fly to each honey pot!", .gather("bee", "🍯"), "Buzz! So much honey!"),
+            Game("How many bees are buzzing? Touch each one.", .count("bee", 6), "Six bees!"),
+            Game("Find all four busy bees!", .findAll("🐝", among: ["🦋", "🐞", "🌸", "🍃"]), "Buzz! Four busy bees!"),
+            Game("The honeycomb picture is in pieces! Can you fix it?", .puzzle(picture: "bee-honeycomb"), "Sweet honeycomb!"),
+            Game("Press and hold to help the bees make honey!", .hold(from: "🌸", to: "🍯", button: "🐝"), "Yum! Golden honey!"),
+            Game("Buzzy bee music! Tap the drum that lights up.", .music(.hotCrossBuns, drum: "🐝"), "Buzz, buzz! What a song!"),
+        ],
     ]
 
     // MARK: Choosing what to play

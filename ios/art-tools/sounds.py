@@ -238,11 +238,123 @@ def panda_tumble():
     return out
 
 
+def kangaroo_hop():
+    """Boing, boing, boing: three big bouncy hops."""
+    out = np.zeros(int(R * 1.5))
+    for i, at in enumerate((0, 0.45, 0.9)):
+        tt = t(0.4)
+        f = 120 + 420 * (tt / 0.4) + 30 * np.sin(2 * np.pi * 12 * tt)
+        place(out, tone(f, 0.8) * np.exp(-tt * 4) * env(len(tt), 0.005, 0.05), at)
+    return out
+
+
+def crocodile_snap():
+    """SNAP! A big jaw clapping shut, twice."""
+    out = np.zeros(int(R * 1.1))
+    for at in (0, 0.5):
+        tt = t(0.25)
+        clack = (np.sin(2 * np.pi * 420 * tt) + 0.6 * np.sin(2 * np.pi * 980 * tt)) * np.exp(-tt * 45)
+        crack = lowpass(rng.standard_normal(len(tt)), 2) * np.exp(-tt * 120)
+        place(out, (clack + crack) * 0.8, at)
+    return out
+
+
+def dolphin_whistle():
+    """Squeaky whistles going up and down, then clicks."""
+    out = np.zeros(int(R * 1.6))
+    for at, (a, b), sec in [(0, (1400, 2600), 0.35), (0.42, (2400, 1600), 0.3), (0.78, (1500, 2900), 0.4)]:
+        tt = t(sec)
+        f = a + (b - a) * (tt / sec) + 120 * np.sin(2 * np.pi * 7 * tt)
+        place(out, tone(f, 0.45) * env(len(tt), 0.02, 0.06), at)
+    for k in range(8):
+        tt = t(0.012)
+        place(out, lowpass(rng.standard_normal(len(tt)), 2) * np.exp(-tt * 300) * 0.6, 1.25 + k * 0.035)
+    return out
+
+
+def hippo_splash():
+    """A deep belly-flop splash."""
+    out = np.zeros(int(R * 1.4))
+    tt = t(0.3)
+    place(out, np.sin(2 * np.pi * (80 - 40 * tt) * tt) * np.exp(-tt * 10) * 0.9, 0)
+    tt = t(1.1)
+    n = rng.standard_normal(len(tt))
+    splash = lowpass(n, 4) * np.exp(-tt * 4) * env(len(tt), 0.01, 0.2)
+    place(out, splash * 0.8, 0.03)
+    for at, f in [(0.4, 350), (0.6, 450), (0.75, 300), (0.95, 520)]:
+        place(out, bubble(f, 0.1, 0.4), at)
+    return out
+
+
+def koala_snore():
+    """Zzz: a slow, sleepy snore in and a whistle out, twice."""
+    out = np.zeros(int(R * 2.2))
+    for at in (0, 1.1):
+        tt = t(0.55)
+        rumble = lowpass(rng.standard_normal(len(tt)), 10) * (0.5 + 0.5 * np.sin(2 * np.pi * 28 * tt)) * np.sin(np.pi * tt / 0.55)
+        place(out, rumble * 1.2, at)
+        tt = t(0.4)
+        place(out, tone(900 - 300 * tt / 0.4, 0.25) * np.sin(np.pi * tt / 0.4), at + 0.6)
+    return out
+
+
+def snail_slide():
+    """A slow, wobbly slide that goes down and down."""
+    tt = t(1.6)
+    f = 700 * (0.55 ** (tt / 1.6)) * (1 + 0.05 * np.sin(2 * np.pi * 3 * tt))
+    return tone(f, 0.6) * env(len(tt), 0.1, 0.3) * (0.7 + 0.3 * np.sin(2 * np.pi * 2 * tt))
+
+
+def crab_click():
+    """Click-click, click-click: two little claws."""
+    out = np.zeros(int(R * 1.2))
+    for at in (0, 0.12, 0.5, 0.62):
+        tt = t(0.05)
+        click = (np.sin(2 * np.pi * 2400 * tt) + lowpass(rng.standard_normal(len(tt)), 1) * 0.6) * np.exp(-tt * 140)
+        place(out, click * 0.8, at)
+    return out
+
+
+def squirrel_crunch():
+    """Crack! Then nibble-nibble-nibble."""
+    out = np.zeros(int(R * 1.3))
+    tt = t(0.12)
+    place(out, (np.sin(2 * np.pi * 700 * tt) + lowpass(rng.standard_normal(len(tt)), 2)) * np.exp(-tt * 60) * 0.9, 0)
+    for k in range(7):
+        tt = t(0.07)
+        nib = lowpass(rng.standard_normal(len(tt)), 3) * np.exp(-tt * 50) * env(len(tt), 0.003, 0.02)
+        place(out, nib * 0.55, 0.3 + k * 0.12)
+    return out
+
+
+def flamingo_honk():
+    """Honk, honk! A goosey little call."""
+    out = np.zeros(int(R * 1.2))
+    for at, f0 in [(0, 440), (0.42, 470)]:
+        tt = t(0.32)
+        f = f0 * (1 + 0.15 * np.sin(np.pi * tt / 0.32))
+        place(out, tone(f, 0.5, "saw") * env(len(tt), 0.02, 0.1), at)
+    return out
+
+
+def seal_clap():
+    """Clap-clap-clap! Flippers clapping."""
+    out = np.zeros(int(R * 1.3))
+    for k in range(5):
+        tt = t(0.12)
+        clap = lowpass(rng.standard_normal(len(tt)), 2) * np.exp(-tt * 55) + np.sin(2 * np.pi * 1100 * tt) * np.exp(-tt * 70) * 0.3
+        place(out, clap * 0.9, k * 0.22)
+    return out
+
+
 SOUNDS = {
     "penguin-slide": penguin_slide, "turtle-wiggle": turtle_wiggle, "shark-swish": shark_swish,
     "gorilla-drum": gorilla, "ladybug-buzz": ladybug, "fish-bubbles": fish, "rabbit-boing": rabbit,
     "giraffe-munch": panda, "zebra-gallop": zebra_gallop, "octopus-bloop": octopus,
     "butterfly-flutter": butterfly, "panda-tumble": panda_tumble,
+    "kangaroo-hop": kangaroo_hop, "crocodile-snap": crocodile_snap, "dolphin-whistle": dolphin_whistle,
+    "hippo-splash": hippo_splash, "koala-snore": koala_snore, "snail-slide": snail_slide, "crab-click": crab_click,
+    "squirrel-crunch": squirrel_crunch, "flamingo-honk": flamingo_honk, "seal-clap": seal_clap,
 }
 
 

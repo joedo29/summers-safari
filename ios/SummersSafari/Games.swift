@@ -78,7 +78,7 @@ struct Game {
         var name: String { String(String(describing: self).prefix { $0 != "(" }) }
     }
 
-    enum Shape: String { case circle, square, triangle, star, heart, wave, zigzag, spiral, house, diamond, fish, moon }
+    enum Shape: String { case circle, square, triangle, star, heart, wave, zigzag, spiral, house, diamond, fish, moon, oval, rectangle, hexagon }
     enum Mess { case mud, snow, fog, sand, dirt, suds }
     enum Ground { case soil, sand, leaves }
     enum Motion { case stomp, jump, sway, spin, stretch, waddle }
@@ -111,7 +111,7 @@ extension Game {
     static let howMany = "How many?"
     static let countAgain = "Let's count them again."
     static let halfway = "That's half! Now the other half."
-    static let numbers = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]
+    static let numbers = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven"]
 
     static func count(_ n: Int, of total: Int, end: String) -> String { "\(numbers[n - 1])!" + (n == total ? " \(end)" : "") }
     static func counting(_ total: Int, _ end: String) -> [String] { (1...total).map { count($0, of: total, end: end) } }
