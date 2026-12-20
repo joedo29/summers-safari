@@ -56,6 +56,10 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 
 Animals, colors, numbers and shapes share one lesson screen and one map. A new feature goes in those shared screens, never in one subject, and gets a check in the `EverySubject` tests.
 
+## The map
+
+Every lesson is in full color, because a toddler takes grey to mean "off" and only taps the colorful ones. The next lesson is the biggest. New ones are bigger than finished ones, and every few seconds one of them on screen hops. Finished ones keep still and have a star.
+
 ## Coming home
 
 Finishing a lesson goes back to that lesson on the map, near the top, with the one after it below. The big Play button follows the trail: it's on the next lesson she hasn't done after the one she finished last.

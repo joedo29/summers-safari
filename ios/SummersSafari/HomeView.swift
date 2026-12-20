@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// The home screen: an adventure map. Each place is a band of color with its animals
-/// on one winding trail. Animals she has met have a star, the next one is big with a
-/// Play button, and the ones still to meet are shadows she can tap anyway.
+/// on one winding trail. Everything is in full color, because a toddler reads grey as "off".
+/// The next lesson is the biggest, with a Play button. New ones hop now and then, one at a time.
+/// The ones she has done are a little smaller, keep still and have a star.
 struct HomeView: View {
     /// Lesson ids with a space after each, the one she did last at the end.
     @AppStorage("finished") private var finished = ""
@@ -11,6 +12,11 @@ struct HomeView: View {
     @State private var arrived = false
     /// Counts up when she comes home from a finished lesson.
     @State private var returns = 0
+    /// The new lesson that is hopping right now.
+    @State private var hopping: String?
+    @State private var seen = Seen()
+    /// The lessons on screen. A class, so scrolling doesn't redraw the map.
+    private final class Seen { var ids: Set<String> = [] }
     @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
@@ -30,7 +36,12 @@ struct HomeView: View {
                                 .accessibilityAddTraits(.isHeader)
                         }
                         ForEach(map.stops, id: \.lesson.id) { stop in
-                            stopView(stop, met: done.contains(stop.lesson.id), next: stop.lesson.id == upNext).frame(width: 190, height: 200).place(stop.point, 190, 200).id(stop.lesson.id)
+                            stopView(stop, met: done.contains(stop.lesson.id), next: stop.lesson.id == upNext).frame(width: 190, height: 200)
+                                .onGeometryChange(for: Bool.self) { [height = screen.size.height] in
+                                    // Not behind the bar at the top or the buttons at the bottom.
+                                    let y = $0.frame(in: .global).midY
+                                    return y > 170 && y < height - 90
+                                } action: { if $0 { seen.ids.insert(stop.lesson.id) } else { seen.ids.remove(stop.lesson.id) } }.place(stop.point, 190, 200).id(stop.lesson.id)
                         }
                     }
                     .frame(width: map.width, height: map.height)
@@ -61,6 +72,16 @@ struct HomeView: View {
             .overlay(alignment: .bottom) { dock.padding(.horizontal, 14).padding(.bottom, 4) }
         }
         .background(Color.cream)
+        .task {
+            while !still {
+                do { try await Task.sleep(for: .seconds(3)) } catch { return }
+                let here = Set(MapLayout(width: 0, top: 0, subject: subject).stops.map(\.lesson.id))
+                guard playing == nil, let pick = seen.ids.intersection(here).subtracting(met).filter({ $0 != nextLesson && $0 != hopping }).randomElement() else { continue }
+                hopping = pick
+                try? await Task.sleep(for: .seconds(1.2))
+                hopping = nil
+            }
+        }
         .fullScreenCover(item: $playing) { visit in
             LessonView(visit, startAt: visit.atEnd ? visit.lesson.pages(visit.games).count - 1 : 0) { done in
                 if done {
@@ -135,7 +156,7 @@ struct HomeView: View {
         let delay = still ? 0 : 0.05 * Double(min(stop.index, 12))
         Button { playing = Visit(lesson) } label: {
             VStack(spacing: -10) {
-                Stop(animal: lesson.animal.lowercased(), kind: next ? .next : met ? .met : .waiting, tint: Color(hex: Place.of(Library.extras[lesson.id]!.scene).label))
+                Stop(animal: lesson.animal.lowercased(), kind: next ? .next : met ? .met : .new, hops: hopping == lesson.id)
                 if next {
                     Label("Play", systemImage: "play.fill")
                         .font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(.white)
@@ -154,15 +175,15 @@ struct HomeView: View {
 
 /// One animal on the trail.
 private struct Stop: View {
-    enum Kind { case met, next, waiting }
+    enum Kind { case met, next, new }
     let animal: String
     let kind: Kind
-    let tint: Color
+    let hops: Bool
     @State private var pulse = false
     @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
-        let size: CGFloat = kind == .next ? 136 : kind == .met ? 96 : 84
+        let size: CGFloat = kind == .next ? 136 : kind == .new ? 108 : 86
         ZStack {
             if kind == .next {
                 Circle().fill(Color(hex: 0xF28C28).opacity(0.25))
@@ -170,13 +191,9 @@ private struct Stop: View {
                     .scaleEffect(pulse ? 1.12 : 0.96)
                     .animation(still ? nil : .easeInOut(duration: 1.1).repeatForever(autoreverses: true), value: pulse)
             }
-            if kind != .waiting { Circle().fill(Color(hex: 0xE4DCCB)).offset(y: 5) }
-            Circle().fill(kind == .waiting ? Color(hex: 0xFFFDF6) : .white)
-            if kind == .waiting {
-                Circle().strokeBorder(tint.opacity(0.45), style: StrokeStyle(lineWidth: 4, dash: [8, 7]))
-            } else {
-                Circle().strokeBorder(kind == .next ? Color(hex: 0xF28C28) : Color.sun, lineWidth: kind == .next ? 7 : 5)
-            }
+            Circle().fill(kind == .new ? Color(hex: 0x2678B8) : Color(hex: 0xE4DCCB)).offset(y: 5)
+            Circle().fill(.white)
+            Circle().strokeBorder(kind == .next ? Color(hex: 0xF28C28) : kind == .new ? Color(hex: 0x3E9FE6) : Color.sun, lineWidth: kind == .next ? 7 : 5)
             picture.padding(size * 0.13)
         }
         .frame(width: size, height: size)
@@ -189,18 +206,29 @@ private struct Stop: View {
                     .transition(.scale.animation(.spring(bounce: 0.6)))
             }
         }
+        // Two hops with a wiggle, as if to say "pick me!"
+        .keyframeAnimator(initialValue: Hop(), trigger: hops) { view, hop in
+            view.rotationEffect(.degrees(hops ? hop.turn : 0), anchor: .bottom).offset(y: hops ? hop.up : 0)
+        } keyframes: { _ in
+            KeyframeTrack(\.up) {
+                SpringKeyframe(-22, duration: 0.22); SpringKeyframe(0, duration: 0.25)
+                SpringKeyframe(-14, duration: 0.2); SpringKeyframe(0, duration: 0.3)
+            }
+            KeyframeTrack(\.turn) {
+                LinearKeyframe(-8, duration: 0.2); LinearKeyframe(8, duration: 0.25)
+                LinearKeyframe(-6, duration: 0.2); SpringKeyframe(0, duration: 0.3)
+            }
+        }
         .onAppear { pulse = true }
     }
 
+    private struct Hop { var up = 0.0, turn = 0.0 }
+
     @ViewBuilder private var picture: some View {
         if let cut = Picture.load(animal, from: ["Cutouts"]) {
-            if kind == .waiting {
-                Image(uiImage: cut).resizable().renderingMode(.template).scaledToFit().foregroundStyle(tint.opacity(0.35))
-            } else {
-                Image(uiImage: cut).resizable().scaledToFit()
-            }
+            Image(uiImage: cut).resizable().scaledToFit()
         } else {
-            Picture(name: animal).clipShape(Circle()).saturation(kind == .waiting ? 0 : 1).opacity(kind == .waiting ? 0.4 : 1)
+            Picture(name: animal).clipShape(Circle())
         }
     }
 }
