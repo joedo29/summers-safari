@@ -110,7 +110,7 @@ enum Library {
             distractors: ["parrot", "whale"], playSound: "penguin-slide"),
         "a23-d022": LessonExtras(
             scene: .pond, color: Color(hex: 0x3E9B57), playLine: "Tap the frog! Make the frog croak!",
-            video: Video(youtubeID: "pI5QX13eluQ", title: "Do-op Hop with Kermit", from: "Sesame Street"),
+            video: Video(youtubeID: "8VCpa4blanQ", title: "Five Little Speckled Frogs", from: "Super Simple Songs", start: 5, end: 163),
             distractors: ["turtle", "duck"]),
         "a23-d025": LessonExtras(
             scene: .pond, color: Color(hex: 0x7A8F2E), playLine: "Tap the turtle! Make the turtle wiggle!",
@@ -126,7 +126,7 @@ enum Library {
             distractors: ["elephant", "pig"]),
         "a23-d036": LessonExtras(
             scene: .ocean, color: Color(hex: 0x1F86C9), playLine: "Tap the shark! Make the shark swish!",
-            video: Video(youtubeID: "0IDLVs2gJDk", title: "Cookie Shark", from: "Sesame Street"),
+            video: Video(youtubeID: "eeUz08JdIC4", title: "Baby Shark with Elmo", from: "Sesame Street", start: 1, end: 168),
             distractors: ["whale", "turtle-swimming"], playSound: "shark-swish"),
         "a23-d039": LessonExtras(
             scene: .ocean, color: Color(hex: 0x2E5FA8), playLine: "Tap the whale! Make the whale sing!",
@@ -138,7 +138,7 @@ enum Library {
             distractors: ["lion", "elephant"], playSound: "gorilla-drum"),
         "a23-d046": LessonExtras(
             scene: .jungle, color: Color(hex: 0xD6453D), playLine: "Tap the parrot! Make the parrot squawk!",
-            video: Video(youtubeID: "_Z0ZQT0FttM", title: "Birds at the Zoo", from: "Ms. Rachel", start: 3527, end: 3609),
+            video: Video(youtubeID: "47MNn4bsmSw", title: "Real Parrots", from: "Ms. Rachel", start: 1590, end: 1643),
             distractors: ["chicken", "penguin"]),
         "a23-d050": LessonExtras(
             scene: .longAgo, color: Color(hex: 0x3E9B57), playLine: "Tap the dinosaur! Make the dinosaur stomp!",
@@ -146,7 +146,7 @@ enum Library {
             distractors: ["elephant", "turtle"], playSound: "dinosaur-stomp"),
         "a23-d141": LessonExtras(
             scene: .forest, color: Color(hex: 0x5B5FB0), playLine: "Tap the wolf! Make the wolf howl!",
-            video: Video(youtubeID: "7gRO3rq2tBU", title: "One Big Family Song", from: "Sesame Street"),
+            video: Video(youtubeID: "0Q9YRC4Z3_A", title: "Little Howler, the Wolf Pup", from: "Wild Kratts", start: 0, end: 83),
             distractors: ["lion", "rabbit"]),
         "a23-d142": LessonExtras(
             scene: .garden, color: Color(hex: 0xD98E2B), playLine: "Tap the puppy! Make the puppy bark!",
@@ -206,7 +206,7 @@ enum Library {
             distractors: ["horse", "giraffe"], playSound: "zebra-gallop"),
         "a23-d151": LessonExtras(
             scene: .ocean, color: Color(hex: 0xE0607E), playLine: "Tap the octopus! Make the octopus wiggle!",
-            video: Video(youtubeID: "hOHrqPI9bVk", title: "The Wiggly Octopus", from: "Ms. Rachel", start: 2279, end: 2313),
+            video: Video(youtubeID: "uG8uI1WGkO8", title: "Ooh La La, Octopus", from: "Pinkfong", start: 12, end: 101),
             distractors: ["fish", "shark"], playSound: "octopus-bloop"),
         "a23-d152": LessonExtras(
             scene: .forest, color: Color(hex: 0x7A5240), playLine: "Tap the bear! Make the bear growl!",
@@ -222,23 +222,23 @@ enum Library {
             distractors: ["lion", "zebra"]),
         "a23-d155": LessonExtras(
             scene: .farm, color: Color(hex: 0x8FAF5A), playLine: "Tap the goat! Make the goat say maa!",
-            video: Video(youtubeID: "dd-h55lANuQ", title: "Animals on the Farm", from: "Sesame Street"),
+            video: Video(youtubeID: "E2_kRmS6y8A", title: "What Do Goats Do?", from: "Ms. Rachel", start: 1058, end: 1134),
             distractors: ["sheep", "cow"]),
         "a23-d156": LessonExtras(
             scene: .jungle, color: Color(hex: 0x4F5B66), playLine: "Tap the panda! Make the panda tumble!",
-            video: Video(youtubeID: "u6yxtKCcO4Y", title: "Do the Bear with Baby Bear", from: "Sesame Street"),
+            video: Video(youtubeID: "SU1PxeIVLDE", title: "The Panda Song", from: "Pinkfong", start: 15, end: 88),
             distractors: ["bear", "penguin"], playSound: "panda-tumble"),
         "a23-d157": LessonExtras(
             scene: .savanna, color: Color(hex: 0xC8783C), playLine: "Tap the kangaroo! Make the kangaroo hop!",
-            video: Video(youtubeID: "_Z0ZQT0FttM", title: "Jump Like a Kangaroo", from: "Ms. Rachel", start: 1303, end: 1344),
+            video: Video(youtubeID: "O9__f31AAWQ", title: "Looby Loo Kangaroo", from: "Pinkfong", start: 13, end: 79),
             distractors: ["rabbit", "giraffe"], playSound: "kangaroo-hop"),
         "a23-d158": LessonExtras(
             scene: .pond, color: Color(hex: 0x3E9B57), playLine: "Tap the crocodile! Make the crocodile snap!",
-            video: Video(youtubeID: "_Z0ZQT0FttM", title: "Row Your Boat and the Crocodile", from: "Ms. Rachel", start: 473, end: 517),
+            video: Video(youtubeID: "7nvpr7zh39s", title: "Crocodile Song", from: "Little Baby Bum", start: 8, end: 117),
             distractors: ["frog", "turtle"], playSound: "crocodile-snap"),
         "a23-d159": LessonExtras(
             scene: .ocean, color: Color(hex: 0x3A8FD0), playLine: "Tap the dolphin! Make the dolphin whistle!",
-            video: Video(youtubeID: "WXjbcANwKDw", title: "All Around the Ocean Song", from: "Sesame Street"),
+            video: Video(youtubeID: "v2-vAyN1uGU", title: "Click Click Dolphin", from: "Pinkfong", start: 12, end: 82),
             distractors: ["shark", "whale"], playSound: "dolphin-whistle"),
         "a23-d160": LessonExtras(
             scene: .pond, color: Color(hex: 0x8268B8), playLine: "Tap the hippo! Make the hippo splash!",
@@ -246,11 +246,11 @@ enum Library {
             distractors: ["elephant", "pig"], playSound: "hippo-splash"),
         "a23-d161": LessonExtras(
             scene: .jungle, color: Color(hex: 0x8A8F99), playLine: "Tap the koala! Make the koala snore!",
-            video: Video(youtubeID: "_Z0ZQT0FttM", title: "All About Koalas", from: "Ms. Rachel", start: 1473, end: 1513),
+            video: Video(youtubeID: "ALhA9WGqG0k", title: "Koala La La La", from: "Pinkfong", start: 13, end: 87),
             distractors: ["bear", "monkey"], playSound: "koala-snore"),
         "a23-d162": LessonExtras(
             scene: .garden, color: Color(hex: 0xC8783C), playLine: "Tap the snail! Make the snail slide!",
-            video: Video(youtubeID: "ZQaq0-9eqNc", title: "Earth, Rain and Mud", from: "Sesame Street"),
+            video: Video(youtubeID: "47MNn4bsmSw", title: "Slowly Creeps the Garden Snail", from: "Ms. Rachel", start: 6967, end: 7033),
             distractors: ["ladybug", "turtle"], playSound: "snail-slide"),
         "a23-d163": LessonExtras(
             scene: .ocean, color: Color(hex: 0xE5383B), playLine: "Tap the crab! Make the crab click its claws!",
@@ -271,27 +271,27 @@ enum Library {
         "col-orange": LessonExtras(scene: .playroom, color: Color(hex: 0xF5871F), playLine: "Tap the orange paint! Say orange with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Orange Crayon", from: "Ms. Rachel", start: 465, end: 567), distractors: []),
         "col-purple": LessonExtras(scene: .playroom, color: Color(hex: 0x8E5BC8), playLine: "Tap the purple paint! Say purple with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Purple Crayon", from: "Ms. Rachel", start: 249, end: 319), distractors: []),
         "col-pink": LessonExtras(scene: .playroom, color: Color(hex: 0xF47EB4), playLine: "Tap the pink paint! Say pink with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Pink Crayon", from: "Ms. Rachel", start: 1698, end: 1837), distractors: []),
-        "col-brown": LessonExtras(scene: .playroom, color: Color(hex: 0x8B5A2B), playLine: "Tap the brown paint! Say brown with Pip!", video: Video(youtubeID: "_Z0ZQT0FttM", title: "The Brown House", from: "Ms. Rachel", start: 2893, end: 2979), distractors: []),
+        "col-brown": LessonExtras(scene: .playroom, color: Color(hex: 0x8B5A2B), playLine: "Tap the brown paint! Say brown with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Brown Crayon", from: "Ms. Rachel", start: 2234, end: 2398), distractors: []),
         "col-black": LessonExtras(scene: .playroom, color: Color(hex: 0x2B2B33), playLine: "Tap the black paint! Say black with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Black Crayon", from: "Ms. Rachel", start: 2657, end: 2691), distractors: []),
-        "col-white": LessonExtras(scene: .playroom, color: Color(hex: 0x9AA5B1), playLine: "Tap the white paint! Say white with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The White Crayon", from: "Ms. Rachel", start: 2691, end: 2800), distractors: []),
+        "col-white": LessonExtras(scene: .playroom, color: Color(hex: 0x9AA5B1), playLine: "Tap the white paint! Say white with Pip!", video: Video(youtubeID: "qLK6GULORA8", title: "It's White", from: "StoryBots", start: 5, end: 65), distractors: []),
         "num-5": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the number five! Say five with Pip!", video: Video(youtubeID: "q7Ghyg8ZOyM", title: "Number 5 Song", from: "Sesame Street"), distractors: []),
         "num-6": LessonExtras(scene: .playroom, color: Color(hex: 0xE0559A), playLine: "Tap the number six! Say six with Pip!", video: Video(youtubeID: "4-usguSrIpM", title: "Number 6 Song", from: "Sesame Street"), distractors: []),
         "num-7": LessonExtras(scene: .playroom, color: Color(hex: 0xD98A00), playLine: "Tap the number seven! Say seven with Pip!", video: Video(youtubeID: "BdU7sH2LdMk", title: "Number 7 Song", from: "Sesame Street"), distractors: []),
         "num-8": LessonExtras(scene: .playroom, color: Color(hex: 0x5A6BD6), playLine: "Tap the number eight! Say eight with Pip!", video: Video(youtubeID: "cORUvLQRI_Y", title: "Number 8 Song", from: "Sesame Street"), distractors: []),
         "num-9": LessonExtras(scene: .playroom, color: Color(hex: 0x1F9E8F), playLine: "Tap the number nine! Say nine with Pip!", video: Video(youtubeID: "25SsCCCwmz8", title: "Number 9 Song", from: "Sesame Street"), distractors: []),
         "num-10": LessonExtras(scene: .playroom, color: Color(hex: 0xC0392B), playLine: "Tap the number ten! Say ten with Pip!", video: Video(youtubeID: "kRiUEr89ep0", title: "Number 10 Song", from: "Sesame Street"), distractors: []),
-        "shp-heart": LessonExtras(scene: .playroom, color: Color(hex: 0xF2557F), playLine: "Tap the heart! Give it a hug!", video: Video(youtubeID: "559QxICEleA", title: "Shape Eggs", from: "Ms. Rachel", start: 3936, end: 4045), distractors: []),
+        "shp-heart": LessonExtras(scene: .playroom, color: Color(hex: 0xF2557F), playLine: "Tap the heart! Give it a hug!", video: Video(youtubeID: "BXAHBNln31Q", title: "I Spy Hearts", from: "Sesame Street", start: 5, end: 158), distractors: []),
         "shp-oval": LessonExtras(scene: .playroom, color: Color(hex: 0x8E5BC8), playLine: "Tap the oval! Long and round!", video: Video(youtubeID: "K_Aq4H03Nm4", title: "What Shape Is an Egg?", from: "Ms. Rachel", start: 1696, end: 1729), distractors: []),
         "shp-rectangle": LessonExtras(scene: .playroom, color: Color(hex: 0xF5871F), playLine: "Tap the rectangle! Long sides, short sides!", video: Video(youtubeID: "K_Aq4H03Nm4", title: "Find the Rectangles", from: "Ms. Rachel", start: 1232, end: 1395), distractors: []),
-        "shp-diamond": LessonExtras(scene: .playroom, color: Color(hex: 0x2E8FA8), playLine: "Tap the diamond! Make it sparkle!", video: Video(youtubeID: "K_Aq4H03Nm4", title: "Find the Diamonds", from: "Ms. Rachel", start: 2034, end: 2061), distractors: []),
-        "shp-moon": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the moon! Say good night!", video: Video(youtubeID: "38io5l3Z024", title: "Zoom to the Moon", from: "Ms. Rachel", start: 302, end: 369), distractors: []),
-        "shp-hexagon": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the hexagon! Count six sides!", video: Video(youtubeID: "hOHrqPI9bVk", title: "The Purple Hexagon Key", from: "Ms. Rachel", start: 331, end: 393), distractors: []),
+        "shp-diamond": LessonExtras(scene: .playroom, color: Color(hex: 0x2E8FA8), playLine: "Tap the diamond! Make it sparkle!", video: Video(youtubeID: "o-STrgl2JgE", title: "Diamond Song", from: "Happy Go English", start: 6, end: 106), distractors: []),
+        "shp-moon": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the moon! Say good night!", video: Video(youtubeID: "lGhxemtWXq4", title: "I Don't Want to Live on the Moon", from: "Sesame Street", start: 2, end: 156), distractors: []),
+        "shp-hexagon": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the hexagon! Count six sides!", video: Video(youtubeID: "aVVifUTtoBw", title: "Hexagon", from: "Sesame Street", start: 0, end: 114), distractors: []),
         "col-red": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the red paint! Say red with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Red Crayon", from: "Ms. Rachel", start: 16, end: 160), distractors: []),
         "col-blue": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the blue paint! Say blue with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Blue Crayon", from: "Ms. Rachel", start: 1479, end: 1605), distractors: []),
         "col-yellow": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the yellow paint! Say yellow with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Yellow Crayon", from: "Ms. Rachel", start: 678, end: 800), distractors: []),
         "col-green": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the green paint! Say green with Pip!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "The Green Crayon", from: "Ms. Rachel", start: 1300, end: 1422), distractors: []),
-        "num-1": LessonExtras(scene: .playroom, color: Color(hex: 0xF28C28), playLine: "Tap the number one! Say one with Pip!", video: Video(youtubeID: "_Z0ZQT0FttM", title: "House Number One", from: "Ms. Rachel", start: 2801, end: 2835), distractors: []),
-        "num-2": LessonExtras(scene: .playroom, color: Color(hex: 0xD6453D), playLine: "Tap the number two! Say two with Pip!", video: Video(youtubeID: "_Z0ZQT0FttM", title: "House Number Two", from: "Ms. Rachel", start: 2835, end: 2866), distractors: []),
+        "num-1": LessonExtras(scene: .playroom, color: Color(hex: 0xF28C28), playLine: "Tap the number one! Say one with Pip!", video: Video(youtubeID: "E45ZZKPXX80", title: "Number 1 Song", from: "Sesame Street", start: 0, end: 54), distractors: []),
+        "num-2": LessonExtras(scene: .playroom, color: Color(hex: 0xD6453D), playLine: "Tap the number two! Say two with Pip!", video: Video(youtubeID: "E-kMsBMh6Ng", title: "Number 2 Song", from: "Sesame Street", start: 0, end: 57), distractors: []),
         "num-3": LessonExtras(scene: .playroom, color: Color(hex: 0x8268B8), playLine: "Tap the number three! Say three with Pip!", video: Video(youtubeID: "E2_kRmS6y8A", title: "Three Hungry Ants", from: "Ms. Rachel", start: 2449, end: 2513), distractors: []),
         "num-4": LessonExtras(scene: .playroom, color: Color(hex: 0x2E8FA8), playLine: "Tap the number four! Say four with Pip!", video: Video(youtubeID: "K_Aq4H03Nm4", title: "Four Little Dinosaurs", from: "Ms. Rachel", start: 17, end: 92), distractors: []),
         "shp-circle": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the circle! Round and round!", video: Video(youtubeID: "K_Aq4H03Nm4", title: "Find the Circles", from: "Ms. Rachel", start: 162, end: 312), distractors: []),

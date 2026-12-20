@@ -70,7 +70,9 @@ Tapping Pip's words, or the orange speaker beside them, says them again. In a ga
 
 ## The videos
 
-Every lesson ends with a video: 52 from Ms. Rachel's channel (@msrachel) and 22 from Sesame Street, about 70% and 30%. `./test.sh check` fails if a lesson has none.
+Every lesson ends with a video about its own subject: 43 from Ms. Rachel's channel (@msrachel), 21 from Sesame Street, and 10 from other children's channels where neither has a close match (Pinkfong, Super Simple Songs, Wild Kratts, StoryBots on Netflix Jr., Little Baby Bum, Happy Go English). `./test.sh check` fails if a lesson has none.
+
+Matching the subject comes first. Look at the pictures, not only the title: the animal, color, number or shape should be on screen or sung about for most of the clip. Then prefer Ms. Rachel and Sesame Street. Leave out logos and "subscribe" screens with `start` and `end`.
 
 Ms. Rachel's videos run from 45 minutes to 3 hours, so a lesson plays only the part about its topic: `start` and `end` in `Lessons.swift` are seconds into the video. To find them, open the video on YouTube and use "Show transcript" under its description. No video plays longer than three minutes (`Video.longest`), and YouTube's own controls are hidden because they show the whole video's length and let her slide past the end.
 
@@ -93,5 +95,5 @@ New lessons only add words and pictures, so `check`, `pictures` for the new less
 
 ## Before the App Store
 
-- Get written permission for the Sesame Street and Ms. Rachel videos, or replace them. The app streams them from YouTube and holds no copies, which is fine at home but not a license.
+- Get written permission for the videos (Ms. Rachel, Sesame Street and the other channels), or replace them. The app streams them from YouTube and holds no copies, which is fine at home but not a license.
 - Check YouTube's embedding terms and Apple's Kids Category rules on third-party content.
