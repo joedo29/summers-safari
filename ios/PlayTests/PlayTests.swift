@@ -280,7 +280,7 @@ final class NewestLesson: WholeLesson {
 final class Home: Play {
     func testMap() {
         continueAfterFailure = false
-        app = XCUIApplication(); app.launchArguments = ["-finished", "a23-d001 a23-d004 "]; app.launch()
+        app = XCUIApplication(); app.launchArguments = ["-finished", "a23-d004 a23-d001 "]; app.launch() // The lion was last, so the elephant is next.
         XCTAssertTrue(app.buttons["Animals"].waitForExistence(timeout: 10))
         app.buttons["Animals"].tap()
         let elephant = app.buttons["Elephant"]
@@ -340,4 +340,85 @@ final class Replaying: Play {
         expect("Tap Pip's words any time", within: 20)
         XCTAssertTrue(speaker.isHittable)
     }
+}
+
+/// The white arrow goes back one step, and steps she has done don't hold her up.
+final class GoingBack: Play {
+    private func step(_ n: Int) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Step \(n) of")).firstMatch
+    }
+    func testBackAndForward() {
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-lesson", "0", "-page", "1"]; app.launch()
+        let back = app.buttons["Back"].firstMatch, next = app.buttons["Next"].firstMatch
+        let ready = { (b: XCUIElement, t: TimeInterval) in
+            self.wait(for: [self.expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: b)], timeout: t)
+        }
+        XCTAssertTrue(step(2).waitForExistence(timeout: 10))
+        ready(next, 30); next.tap()
+        XCTAssertTrue(step(3).waitForExistence(timeout: 5)); sleep(1)
+        // Two quick taps go back only one step.
+        back.doubleTap()
+        XCTAssertTrue(step(2).waitForExistence(timeout: 5)); sleep(1)
+        XCTAssertTrue(step(2).exists)
+        // It's done already, so the arrow is there before Pip finishes talking.
+        XCTAssertTrue(next.isEnabled); next.tap()
+        XCTAssertTrue(step(3).waitForExistence(timeout: 5)); sleep(1)
+        back.tap(); sleep(1); back.tap()
+        XCTAssertTrue(step(1).waitForExistence(timeout: 5)); sleep(1)
+        XCTAssertFalse(back.isEnabled && back.isHittable)
+    }
+}
+
+/// The check mark goes home to the lesson she just did, with the next one on the trail in view.
+final class ComingHome: Play {
+    private func finish(_ lesson: Int, _ name: String) {
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-finish", "\(lesson)"]; app.launch()
+        let check = app.buttons["Finish"].firstMatch
+        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: check)], timeout: 40)
+        check.tap(); sleep(3)
+        let done = app.buttons[name].firstMatch
+        let next = app.buttons.matching(NSPredicate(format: "value == 'Play next'")).firstMatch
+        XCTAssertEqual(done.value as? String, "Played")
+        XCTAssertTrue(done.isHittable, "can't see \(name)")
+        XCTAssertTrue(next.isHittable, "can't see the next lesson")
+        let gap = next.frame.midY - done.frame.midY
+        XCTAssertTrue(gap > 50 && gap < 400, "the next lesson isn't the one after it: \(gap)")
+    }
+    func testFirstLesson() { finish(0, "Lion") }
+    func testSeal() { finish(43, "Seal") }
+    func testColor() { finish(44, "Red") }
+    func testNumber() { finish(54, "One") }
+    func testShape() { finish(64, "Circle") }
+    /// Finishing number 10 doesn't count number 1 as done: that's the one to play next.
+    func testNumberTen() {
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-finish", "63"]; app.launch()
+        let check = app.buttons["Finish"].firstMatch
+        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: check)], timeout: 40)
+        check.tap(); sleep(3)
+        XCTAssertEqual(app.buttons["Ten"].firstMatch.value as? String, "Played")
+        XCTAssertEqual(app.buttons["One"].firstMatch.value as? String, "Play next")
+    }
+}
+
+/// Whatever a lesson screen can do, it does in every subject. When you add a feature, check it here.
+final class EverySubject: Play {
+    private func check(_ lesson: Int) {
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-lesson", "\(lesson)", "-page", "1"]; app.launch()
+        let speaker = app.buttons["Say it again"].firstMatch, back = app.buttons["Back"].firstMatch, next = app.buttons["Next"].firstMatch
+        XCTAssertTrue(speaker.waitForExistence(timeout: 10)); XCTAssertTrue(speaker.isHittable)
+        wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: next)], timeout: 40)
+        speaker.tap()
+        XCTAssertTrue(back.isHittable); back.tap()
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Step 1 of'")).firstMatch.waitForExistence(timeout: 5)); sleep(1)
+        XCTAssertFalse(back.isEnabled && back.isHittable)
+        XCTAssertTrue(speaker.isHittable)
+    }
+    func testAnimal() { check(20) }
+    func testColor() { check(46) }
+    func testNumber() { check(57) }
+    func testShape() { check(68) }
 }

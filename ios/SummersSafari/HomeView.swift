@@ -4,15 +4,19 @@ import SwiftUI
 /// on one winding trail. Animals she has met have a star, the next one is big with a
 /// Play button, and the ones still to meet are shadows she can tap anyway.
 struct HomeView: View {
+    /// Lesson ids with a space after each, the one she did last at the end.
     @AppStorage("finished") private var finished = ""
     @AppStorage("subject") private var subject = Subject.animals
     @State private var playing: Visit?
     @State private var arrived = false
+    /// Counts up when she comes home from a finished lesson.
+    @State private var returns = 0
     @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
         GeometryReader { screen in
             let map = MapLayout(width: screen.size.width, top: screen.safeAreaInsets.top + 86, subject: subject, least: screen.size.height + screen.safeAreaInsets.top)
+            let done = Set(met), upNext = nextLesson
             ScrollViewReader { scroller in
                 ScrollView(showsIndicators: false) {
                     ZStack(alignment: .topLeading) {
@@ -26,7 +30,7 @@ struct HomeView: View {
                                 .accessibilityAddTraits(.isHeader)
                         }
                         ForEach(map.stops, id: \.lesson.id) { stop in
-                            stopView(stop).frame(width: 190, height: 200).place(stop.point, 190, 200).id(stop.lesson.id)
+                            stopView(stop, met: done.contains(stop.lesson.id), next: stop.lesson.id == upNext).frame(width: 190, height: 200).place(stop.point, 190, 200).id(stop.lesson.id)
                         }
                     }
                     .frame(width: map.width, height: map.height)
@@ -34,14 +38,22 @@ struct HomeView: View {
                 .ignoresSafeArea(edges: .top)
                 .onAppear {
                     arrived = true
-                    if let next = nextLesson { scroller.scrollTo(next, anchor: .center) }
+                    show(scroller)
+                    #if DEBUG
+                    // Open a lesson's last step from a fresh map: launch with -finish 0
+                    if playing == nil, let i = UserDefaults.standard.string(forKey: "finish").flatMap(Int.init) {
+                        finished = ""
+                        let lesson = Library.lessons[i]
+                        subject = Subject.of(lesson.id)
+                        playing = Visit(lesson, atEnd: true)
+                    }
+                    #endif
                 }
-                .onChange(of: finished) { _, _ in
-                    if let next = nextLesson { withAnimation(.easeInOut(duration: 0.8).delay(0.6)) { scroller.scrollTo(next, anchor: .center) } }
-                }
+                // Moves while the lesson still covers the map, so it's in place when she sees it.
+                .onChange(of: returns) { _, _ in show(scroller) }
                 .onChange(of: subject) { _, _ in
                     arrived = false
-                    withAnimation(nil) { scroller.scrollTo(nextLesson ?? map.stops.first?.lesson.id, anchor: .center) }
+                    withAnimation(nil) { show(scroller) }
                     DispatchQueue.main.async { arrived = true }
                 }
             }
@@ -50,15 +62,33 @@ struct HomeView: View {
         }
         .background(Color.cream)
         .fullScreenCover(item: $playing) { visit in
-            LessonView(visit) { done in
-                if done, !finished.contains(visit.lesson.id) { finished += visit.lesson.id + " " }
+            LessonView(visit, startAt: visit.atEnd ? visit.lesson.pages(visit.games).count - 1 : 0) { done in
+                if done {
+                    finished = (met.filter { $0 != visit.lesson.id } + [visit.lesson.id]).map { $0 + " " }.joined()
+                    returns += 1
+                }
                 playing = nil
             }
         }
     }
 
-    /// The first lesson of this subject, in teaching order, that she hasn't finished.
-    private var nextLesson: String? { Library.order.first { Subject.of($0) == subject && !finished.contains($0) } }
+    private var met: [String] { finished.split(separator: " ").map(String.init) }
+    /// The lesson of this subject she finished last.
+    private var lastLesson: String? { met.last { Subject.of($0) == subject } }
+
+    /// The next one along the trail, after the lesson she finished last, that she hasn't done.
+    /// At the end of the trail it goes back for any she passed by.
+    private var nextLesson: String? {
+        let trail = MapLayout(width: 0, top: 0, subject: subject).stops.map(\.lesson.id), met = Set(met)
+        let after = lastLesson.flatMap { trail.firstIndex(of: $0) }.map { $0 + 1 } ?? 0
+        return (trail[after...] + trail[..<after]).first { !met.contains($0) }
+    }
+
+    /// Puts the lesson she finished last near the top, so the one after it shows too.
+    private func show(_ scroller: ScrollViewProxy) {
+        if let last = lastLesson { scroller.scrollTo(last, anchor: UnitPoint(x: 0.5, y: 0.22)) }
+        else if let next = nextLesson { scroller.scrollTo(next, anchor: .center) }
+    }
 
     /// Animals, Colors, Numbers, Shapes: each has its own trail.
     private var dock: some View {
@@ -100,10 +130,8 @@ struct HomeView: View {
         }
     }
 
-    @ViewBuilder private func stopView(_ stop: MapLayout.Stop) -> some View {
+    @ViewBuilder private func stopView(_ stop: MapLayout.Stop, met: Bool, next: Bool) -> some View {
         let lesson = stop.lesson
-        let met = finished.contains(lesson.id)
-        let next = lesson.id == nextLesson
         let delay = still ? 0 : 0.05 * Double(min(stop.index, 12))
         Button { playing = Visit(lesson) } label: {
             VStack(spacing: -10) {

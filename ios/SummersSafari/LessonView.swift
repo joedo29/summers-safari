@@ -16,7 +16,9 @@ struct Visit: Identifiable {
     let id = UUID()
     let lesson: Lesson
     let games: [Game]
-    init(_ lesson: Lesson, games: [Game]? = nil) { self.lesson = lesson; self.games = games ?? GameList.deal(for: lesson.id) }
+    /// For testing: open on the last step.
+    let atEnd: Bool
+    init(_ lesson: Lesson, games: [Game]? = nil, atEnd: Bool = false) { self.atEnd = atEnd; self.lesson = lesson; self.games = games ?? GameList.deal(for: lesson.id) }
 }
 
 extension Lesson {
@@ -78,7 +80,10 @@ struct LessonView: View {
     let close: (_ finished: Bool) -> Void
     private let pages: [Page]
     @State private var index: Int
-    @State private var ready = false
+    /// The steps she has done, so the arrow is there at once when she comes back to one.
+    @State private var finished: Set<Int> = []
+    @State private var goingBack = false
+    @State private var turned = Date.distantPast
     @StateObject private var voice = Voice()
 
     init(_ visit: Visit, startAt: Int = 0, close: @escaping (Bool) -> Void) {
@@ -100,10 +105,13 @@ struct LessonView: View {
                 }
                 page
                     .id(index)
-                    .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                            removal: .move(edge: .leading).combined(with: .opacity)))
+                    .transition(.asymmetric(insertion: .move(edge: goingBack ? .leading : .trailing).combined(with: .opacity),
+                                            removal: .move(edge: goingBack ? .trailing : .leading).combined(with: .opacity)))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                nextButton
+                ZStack {
+                    nextButton
+                    HStack { backButton; Spacer() }
+                }
             }
             .padding(.horizontal, 20).padding(.bottom, 8)
         }
@@ -112,7 +120,9 @@ struct LessonView: View {
     }
 
     @ViewBuilder private var page: some View {
-        let done = { withAnimation(.spring(duration: 0.5, bounce: 0.5)) { ready = true } }
+        let here = index
+        // A page that is on its way out can't finish the one that took its place.
+        let done = { if index == here { withAnimation(.spring(duration: 0.5, bounce: 0.5)) { _ = finished.insert(here) } } }
         switch pages[index] {
         case .hello(let line): HelloPage(line: line, done: done)
         case .learn(let line, let picture, let sound): LearnPage(line: line, picture: picture, sound: sound, done: done)
@@ -125,16 +135,38 @@ struct LessonView: View {
         }
     }
 
+    /// Moves one step. Quick extra taps from little fingers are ignored, so she never skips past a step.
+    private func turn(_ step: Int) {
+        guard Date().timeIntervalSince(turned) > 0.7 else { return }
+        turned = Date()
+        voice.stopAll(); voice.tap()
+        let to = index + step
+        guard to < pages.count else { close(true); return }
+        guard to >= 0 else { return }
+        goingBack = step < 0
+        // The page that leaves has to be drawn with the new direction first.
+        DispatchQueue.main.async { withAnimation(.spring(duration: 0.55, bounce: 0.2)) { index = to } }
+    }
+
+    private var backButton: some View {
+        Button { if index > 0 { turn(-1) } } label: {
+            Image(systemName: "arrow.left").font(.system(size: 24, weight: .black)).foregroundStyle(Color.ink)
+                .frame(width: 64, height: 64)
+                .background(.white.opacity(0.9), in: Circle())
+                .contentShape(Circle())
+        }
+        .buttonStyle(Squish())
+        .accessibilityLabel("Back")
+        .opacity(index > 0 ? 1 : 0).disabled(index == 0)
+    }
+
     private var nextButton: some View {
-        let last = index == pages.count - 1
+        let last = index == pages.count - 1, ready = finished.contains(index)
         return Button {
             // Taps can queue up while the phone is busy and arrive together, before this
             // button is redrawn. So check where we are now, not where we were when it was drawn.
-            guard ready else { return }
-            ready = false
-            voice.stopAll(); voice.tap()
-            guard index + 1 < pages.count else { close(true); return }
-            withAnimation(.spring(duration: 0.55, bounce: 0.2)) { index += 1 }
+            guard finished.contains(index) else { return }
+            turn(1)
         } label: {
             Image(systemName: last ? "checkmark" : "arrow.right")
                 .font(.system(size: 36, weight: .black)).foregroundStyle(.white)

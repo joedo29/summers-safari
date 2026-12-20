@@ -52,6 +52,18 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 5. Run `./test.sh check`. It lists missing pictures and sounds, repeated games, and lines with no recording in Pip's voice, then record those with `voice/make.py`.
 6. Run `./test.sh pictures 45 45` (the new lesson's number, counting from 0) and look at the screenshots in `build/pictures`.
 
+## Every lesson works the same
+
+Animals, colors, numbers and shapes share one lesson screen and one map. A new feature goes in those shared screens, never in one subject, and gets a check in the `EverySubject` tests.
+
+## Coming home
+
+Finishing a lesson goes back to that lesson on the map, near the top, with the one after it below. The big Play button follows the trail: it's on the next lesson she hasn't done after the one she finished last.
+
+## Going back
+
+The white arrow at the bottom left goes back one step, and that step starts over. Steps she has already done show the green arrow right away, so she can go forward again without repeating them.
+
 ## Hearing it again
 
 Tapping Pip's words, or the orange speaker beside them, says them again. In a game it says what to do now, not Pip's last word: the game's instructions, or the current question in games that move on (`kit.ask` in the game's code). The speaker hops every few seconds when it's quiet. At the start of a lesson Pip also says "Tap here to hear me again!" with a hand pointing at it, until someone has tried it or three lessons have shown it.
@@ -75,7 +87,7 @@ Debug builds can open any page directly with the launch arguments `-lesson 0 -pa
 | `./test.sh check` | Every lesson's pictures, sounds, Pip's voice, games and shuffling | Under a minute |
 | `./test.sh pictures 14 23` | A screenshot of every game in lessons 14 to 23, on four simulators at once | About 6 minutes for 10 lessons |
 | `./test.sh games` | `PlayTests`: plays one game of every kind with real taps and drags, a whole lesson and the newest lesson, on six simulators at once | About 7 minutes |
-| `./test.sh games Tapping/testHatch` | One group (`Drawing`, `Dragging`, `Tapping`, `Choosing`, `Replaying`, `WholeLesson`, `NewestLesson`) or one game | A minute or more |
+| `./test.sh games Tapping/testHatch` | One group (`Drawing`, `Dragging`, `Tapping`, `Choosing`, `Replaying`, `GoingBack`, `ComingHome`, `EverySubject`, `WholeLesson`, `NewestLesson`) or one game | A minute or more |
 
 New lessons only add words and pictures, so `check`, `pictures` for the new lessons and `games NewestLesson` are enough. Run all of `games` after changing how a kind of game works. The test positions are measured for an iPhone 17e simulator. In Xcode, Command-U runs the same tests one at a time, which takes about 15 minutes.
 
