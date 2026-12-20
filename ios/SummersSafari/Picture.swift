@@ -78,15 +78,22 @@ struct Picture: View {
             case .circle: Path(ellipseIn: CGRect(x: 28, y: 32, width: 144, height: 144))
             case .oval: Path(ellipseIn: CGRect(x: 22, y: 56, width: 156, height: 104))
             case .heart: Path { p in p.addLines((0...60).map { let q = shape.point(Double($0) / 60); return CGPoint(x: 100 + (q.x - 0.5) * 156, y: 108 + (q.y - 0.5) * 150) }); p.closeSubpath() }
-            case .moon: Path { p in
-                p.addEllipse(in: CGRect(x: 30, y: 34, width: 140, height: 140))
-                p.addEllipse(in: CGRect(x: 72, y: 18, width: 128, height: 128))
-            }
+            case .moon: Path { p in p.addLines((0...80).map { let q = shape.point(Double($0) / 80); return CGPoint(x: 118 + (q.x - 0.5) * 156, y: 102 + (q.y - 0.5) * 156) }); p.closeSubpath() }
             default: Path { p in p.addLines(points); p.closeSubpath() }
             }
-            g.fill(outline, with: .color(Color(hex: color)), style: FillStyle(eoFill: shape == .moon))
+            g.fill(outline, with: .color(Color(hex: color)))
             g.stroke(outline, with: .color(.white.opacity(0.9)), style: StrokeStyle(lineWidth: 6, lineJoin: .round))
-            g.dot(70, 70, 10, .white.opacity(0.5))
+            // The shine sits well inside each shape.
+            let shine: CGPoint = switch shape {
+            case .triangle: CGPoint(x: 94, y: 82)
+            case .star: CGPoint(x: 94, y: 78)
+            case .oval: CGPoint(x: 66, y: 88)
+            case .rectangle: CGPoint(x: 52, y: 80)
+            case .diamond: CGPoint(x: 86, y: 76)
+            case .moon: CGPoint(x: 66, y: 78)
+            default: CGPoint(x: 70, y: 70)
+            }
+            g.dot(shine.x, shine.y, 10, .white.opacity(0.5))
             return
         }
         if let n = numbers.firstIndex(of: name) {

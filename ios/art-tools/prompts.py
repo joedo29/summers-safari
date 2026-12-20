@@ -186,7 +186,37 @@ SPECIAL = {
  'whale-spout': "a super cute friendly baby blue whale floating at the ocean surface, a tall fountain of white water spraying high up into the air from the top of its head, splash",
  'parrot-blue': "a super cute baby blue and gold macaw parrot, perched on a branch, smiling",
 }
+# Redrawn 2026-12-20: the first drawings had extra limbs, missing parts or stray things.
+C['snail'] = "a super cute little snail with a big round swirly spiral orange-brown shell on its back, soft cream body, two eye stalks on top of its head"
+SPECIAL.update({
+ 'giraffe-family': "a tall mother giraffe and her small baby giraffe standing side by side, two separate giraffes, both with one long neck, whole bodies visible, wide shot",
+ 'giraffe-eating': "a super cute baby giraffe standing on four legs, stretching its long neck up to eat green leaves from a tree branch, side view, whole body visible",
+ 'dinosaur': "a super cute baby green sauropod dinosaur, long neck and long tail, standing on four thick legs like an elephant, side view, smiling",
+ 'dinosaur-b': "a super cute baby green sauropod dinosaur, long neck and long tail, walking on four thick legs like an elephant next to a palm tree, side view",
+ 'dinosaur-head': "portrait close-up of the face of a super cute baby green sauropod dinosaur, front view, two big eyes, happy smile",
+ 'dinosaur-puzzle': "a super cute baby green sauropod dinosaur, long neck and long tail, standing on four thick legs like an elephant, next to one palm tree, sunny sky, side view",
+ 'crocodile': "a super cute friendly baby green crocodile lying low on its belly on four short legs, long snout, long tail, side view, happy smile with little round teeth",
+ 'crocodile-swimming': "a super cute friendly baby green crocodile floating in a river, long snout and two eyes above the water, side view",
+ 'turtle': "a super cute little green turtle with a round brown domed shell, standing on four short legs, side view, smiling",
+ 'crab': "a super cute little round red crab, two big claws raised up, six little legs, two eyes on stalks, smiling, front view",
+ 'whale': "a super cute friendly baby blue whale, side view, round body, white belly, small flipper, tail fluke curled up, little water spout, smiling",
+ 'flamingo-one-leg': "a super cute fluffy pink flamingo balancing on one single thin leg, other leg tucked up and hidden in its feathers, standing in shallow water, side view",
+ 'monkey-tree': "a super cute baby brown monkey swinging from a tree branch, both hands holding the branch above its head, long curly tail",
+ 'lion-resting': "a super cute baby lion cub with a tiny fluffy mane lying on its tummy, head resting on its front paws, sleepy, clean empty ground",
+ 'duck-swimming': "three super cute fluffy yellow ducklings swimming in a row on blue pond water, flat orange bills, bodies half under the water, little ripples, side view",
+ 'zebra-family': "a tall mother zebra and her small baby zebra standing side by side, two separate zebras, whole bodies visible, wide shot",
+ 'horse-eating': "a brown horse standing in a field with its head down eating green grass, with its small baby foal beside it, whole bodies visible, wide shot",
+ 'sheep-lambs': "a fluffy white mother sheep lying on the grass with one small baby lamb snuggled beside her, two sheep, whole bodies visible, wide shot",
+ 'penguins-walking': "a tall emperor penguin parent with black and white feathers and orange neck, standing next to a small fluffy grey penguin chick, two penguins, whole bodies visible, wide shot",
+ 'kangaroo-pouch': "a super cute mother kangaroo standing upright, the head of a tiny baby joey peeking out of the pouch on her belly, long tail",
+ 'panda-sleeping': "three super cute baby panda cubs sleeping peacefully in a pile, eyes closed, curved closed eyelids",
+ 'bee': "a super cute chubby little honey bee, yellow and black striped body, two small see-through wings, flying, smiling, side view",
+ 'butterfly': "a super cute orange monarch butterfly, four big beautiful wings spread wide open, small slim body, smiling little face, front view",
+})
+# Pictures of a thing, not a character: the usual style would give them a face.
+WHOLE = {'whale-tail': "a whale diving into the ocean, only its big blue tail fluke above the waves, water dripping, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, soft pastel sky, no text"}
 def prompt(name):
+    if name in WHOLE: return WHOLE[name]
     a, what, where = P[name]
     who = SPECIAL.get(name) or (C[a] + ", " + what if a else what)
     return f"{who}, {STYLE}, {PLAIN if where is None else scene(where)}"
