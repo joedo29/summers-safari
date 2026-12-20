@@ -2,15 +2,15 @@
 
 The native version, in Swift and SwiftUI. It reads its lessons, photos and sounds straight from the web app's folders (`../curriculum`, `../public`), so there is one copy of each.
 
-Thirty-four lessons: Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat and Panda. Wolf, Dog, Cat, Horse, Sheep, Owl and the last ten are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
+Seventy-four lessons: 44 animals, 10 colors, the numbers 1 to 10 and 10 shapes. The animals are Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat, Panda, Kangaroo, Crocodile, Dolphin, Hippo, Koala, Snail, Crab, Squirrel, Flamingo and Seal. Wolf, Dog, Cat, Horse, Sheep, Owl and everything from Giraffe on are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
 
 ## The games
 
 The home screen is an adventure map: each place (Savanna, Pond, Farm, Ocean and so on) is a band of color with its animals on one winding trail, in the order she first meets them. Animals she has played have a star, the next one is big with a Play button and the map scrolls to it, and the rest are shadows she can still tap. A new lesson's place comes from its `scene` in `Lessons.swift`.
 
-Along the bottom are four subjects: Animals, Colors, Numbers and Shapes. Each has its own trail and its own next lesson. A lesson's subject comes from its id: `col-`, `num-` and `shp-` lessons are colors, numbers and shapes, and everything else is an animal. Those lessons use the `playroom` scene, have no video, and draw their pictures in `Picture.swift` (colors, shapes and numbers by name, and any emoji, like `🦆🦆🦆` for three ducks), so they need no photos.
+Along the bottom are four subjects: Animals, Colors, Numbers and Shapes. Each has its own trail and its own next lesson. A lesson's subject comes from its id: `col-`, `num-` and `shp-` lessons are colors, numbers and shapes, and everything else is an animal. Those lessons use the `playroom` scene and draw their pictures in `Picture.swift` (colors, shapes and numbers by name, and any emoji, like `🦆🦆🦆` for three ducks), so they need no photos.
 
-There are 272 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
+There are 592 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
 
 ## Use your own voice
 
@@ -52,7 +52,13 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 5. Run `./test.sh check`. It lists missing pictures and sounds, repeated games, and lines with no recording in Pip's voice, then record those with `voice/make.py`.
 6. Run `./test.sh pictures 45 45` (the new lesson's number, counting from 0) and look at the screenshots in `build/pictures`.
 
-Use only videos from a show's official channel that allow embedding.
+## The videos
+
+Every lesson ends with a video: 52 from Ms. Rachel's channel (@msrachel) and 22 from Sesame Street, about 70% and 30%. `./test.sh check` fails if a lesson has none.
+
+Ms. Rachel's videos run from 45 minutes to 3 hours, so a lesson plays only the part about its topic: `start` and `end` in `Lessons.swift` are seconds into the video. To find them, open the video on YouTube and use "Show transcript" under its description. Keep a clip under four minutes.
+
+Use only videos from a show's official channel that allow embedding. Many copies of Ms. Rachel's videos are on other channels, and some of her own don't allow embedding. If she edits a video on YouTube, its clips will need new times.
 
 ## Test
 

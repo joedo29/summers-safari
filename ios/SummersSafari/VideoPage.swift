@@ -38,7 +38,7 @@ struct VideoPage: View {
                 ZStack {
                     Color.black
                     if showPlayer {
-                        YouTubePlayer(id: video.youtubeID, started: { withAnimation { started = true } }) { ok in
+                        YouTubePlayer(video: video, started: { withAnimation { started = true } }) { ok in
                             withAnimation { state = ok ? .over : .unavailable }
                         }
                     }
@@ -78,7 +78,7 @@ struct VideoPage: View {
 }
 
 struct YouTubePlayer: UIViewRepresentable {
-    let id: String
+    let video: Video
     let started: () -> Void
     let ended: (_ ok: Bool) -> Void
 
@@ -97,6 +97,7 @@ struct YouTubePlayer: UIViewRepresentable {
         view.navigationDelegate = context.coordinator
         // YouTube refuses to play without knowing which app is asking (error 153).
         let app = "https://" + (Bundle.main.bundleIdentifier ?? "app").lowercased()
+        let part = (video.start.map { ", start: \($0)" } ?? "") + (video.end.map { ", end: \($0)" } ?? "")
         view.loadHTMLString("""
         <!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -107,8 +108,8 @@ struct YouTubePlayer: UIViewRepresentable {
         let ready = false
         setTimeout(() => ready || tell('failed'), 12000)
         function onYouTubeIframeAPIReady() {
-          new YT.Player('p', { videoId: '\(id)', host: 'https://www.youtube-nocookie.com',
-            playerVars: { playsinline: 1, autoplay: 1, rel: 0, origin: '\(app)' },
+          new YT.Player('p', { videoId: '\(video.youtubeID)', host: 'https://www.youtube-nocookie.com',
+            playerVars: { playsinline: 1, autoplay: 1, rel: 0, origin: '\(app)'\(part) },
             events: { onReady: e => { ready = true; e.target.playVideo() },
                       onStateChange: e => { if (e.data === 1) tell('playing'); if (e.data === 0) tell('ended') },
                       onError: e => tell('failed ' + e.data) } })
