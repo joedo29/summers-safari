@@ -914,7 +914,7 @@ enum GameList {
             l.step("learn")?.media?.forEach(photo); Library.extras[l.id]!.distractors.forEach(photo); photo(l.animal.lowercased())
             l.step("learn")?.soundEffect.map(sound)
             if let v = Library.extras[l.id]!.video {
-                if let a = v.start, let b = v.end, !(20...240).contains(b - a) { bad.append("\(l.animal) video clip is \(b - a) seconds") }
+                if let a = v.start, let b = v.end, !(20...Video.longest).contains(b - a) { bad.append("\(l.animal) video clip is \(b - a) seconds") }
             } else { bad.append("\(l.animal) has no video") }
             // Every animal makes a sound when she taps it on the play page.
             let tapSound = Library.extras[l.id]!.playSound ?? l.step("learn")?.soundEffect

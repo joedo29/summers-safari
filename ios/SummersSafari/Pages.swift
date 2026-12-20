@@ -4,13 +4,78 @@ struct Caption: View {
     let text: String
     /// Set this where a change of text must not move what's below.
     var height: CGFloat?
+    /// Points a hand at the speaker.
+    var beckons = false
+    /// Says the words again. With this, the whole bubble can be tapped.
+    var replay: (() -> Void)?
+    @EnvironmentObject private var voice: Voice
+    @AppStorage("replayed") private var replayed = false
+    @State private var pressed = false
+
     var body: some View {
-        Text(text)
-            .font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
-            .multilineTextAlignment(.center).minimumScaleFactor(0.7)
-            .padding(.horizontal, 20).padding(.vertical, 14)
-            .frame(maxWidth: .infinity).frame(height: height)
-            .background(.white.opacity(0.94), in: RoundedRectangle(cornerRadius: 26))
+        HStack(spacing: 10) {
+            if replay != nil { SpeakerBadge(talking: voice.talking, beckons: beckons) }
+            Text(text)
+                .font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
+                .multilineTextAlignment(.center).minimumScaleFactor(0.6)
+                .frame(maxWidth: .infinity)
+        }
+        .padding(.leading, replay == nil ? 20 : 12).padding(.trailing, replay == nil ? 20 : 16).padding(.vertical, 14)
+        .frame(maxWidth: .infinity).frame(height: height)
+        .background(.white.opacity(0.94), in: RoundedRectangle(cornerRadius: 26))
+        .scaleEffect(pressed ? 0.95 : 1)
+        .contentShape(Rectangle())
+        .onTapGesture(perform: again)
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: "Hear it again", again)
+        .zIndex(1)
+    }
+
+    private func again() {
+        guard let replay else { return }
+        voice.tap(.light)
+        replayed = true
+        withAnimation(.spring(duration: 0.15)) { pressed = true }
+        withAnimation(.spring(duration: 0.35, bounce: 0.6).delay(0.15)) { pressed = false }
+        replay()
+    }
+}
+
+/// The button in the corner of Pip's words. Its waves move while Pip talks, and it hops now and then when it's quiet.
+struct SpeakerBadge: View {
+    let talking, beckons: Bool
+    @State private var hop = false
+    @State private var down = false
+    @Environment(\.accessibilityReduceMotion) private var still
+
+    var body: some View {
+        Image(systemName: "speaker.wave.2.fill").font(.system(size: 21, weight: .bold)).foregroundStyle(.white)
+            .symbolEffect(.variableColor.iterative, isActive: talking)
+            .frame(width: 48, height: 48)
+            .chunky(Circle(), fill: Color(hex: 0xF28C28), edge: Color(hex: 0xB85F0F), depth: 3)
+            .scaleEffect(hop || beckons ? 1.18 : 1)
+            .overlay {
+                if beckons {
+                    Image(systemName: "hand.point.up.left.fill").font(.system(size: 46)).foregroundStyle(.white)
+                        .shadow(color: .black.opacity(0.6), radius: 5)
+                        .offset(x: down ? 6 : 10, y: down ? 32 : 44)
+                        .onAppear { withAnimation(.easeInOut(duration: 0.6).repeatForever()) { down = true } }
+                        .allowsHitTesting(false)
+                }
+            }
+            .accessibilityElement().accessibilityLabel("Say it again").accessibilityAddTraits(.isButton)
+            .task(id: talking) {
+                guard !talking, !still else { return }
+                while true {
+                    do { try await Task.sleep(for: .seconds(6)) } catch { return }
+                    for _ in 0..<2 {
+                        withAnimation(.spring(duration: 0.2)) { hop = true }
+                        await pause(0.2)
+                        withAnimation(.spring(duration: 0.3, bounce: 0.6)) { hop = false }
+                        await pause(0.3)
+                    }
+                }
+            }
     }
 }
 
@@ -41,19 +106,30 @@ struct HelloPage: View {
     let done: () -> Void
     @EnvironmentObject private var voice: Voice
     @State private var here = false
+    @State private var hinting = false
+    @AppStorage("replayed") private var replayed = false
+    @AppStorage("replayHints") private var hints = 0
 
     var body: some View {
         VStack(spacing: 20) {
             Spacer(minLength: 0)
             Pip(talking: voice.talking).frame(maxHeight: 380)
                 .offset(x: here ? 0 : -420)
-            Caption(text: line)
+            Caption(text: line, beckons: hinting && !replayed) { voice.again(line) }
+            if hinting { GrownUpNote(text: "Tap Pip's words any time to hear them again.") }
         }
         .task {
             withAnimation(.spring(duration: 1.1, bounce: 0.25)) { here = true }
             await pause(0.9)
             await voice.say(line)
-            if !Task.isCancelled { done() }
+            guard !Task.isCancelled else { return }
+            done()
+            // New families see how to hear the words again, until they have tried it.
+            guard !replayed, hints < 3 else { return }
+            hints += 1
+            withAnimation(.spring(duration: 0.5, bounce: 0.3)) { hinting = true }
+            await pause(0.4)
+            if !replayed { await voice.say(Voice.hint) }
         }
     }
 }
@@ -71,7 +147,7 @@ struct LearnPage: View {
             AnimalPhoto(picture: picture, close: close, bursts: bursts, roars: sound != nil)
             HStack(alignment: .bottom, spacing: 8) {
                 Pip(talking: voice.talking).frame(width: 92)
-                Caption(text: line)
+                Caption(text: line) { voice.again(line) }
             }
         }
         .task {
@@ -181,7 +257,7 @@ struct PlayPage: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            Caption(text: line)
+            Caption(text: line) { voice.again(line) }
             if let parent { GrownUpNote(text: parent) }
         }
         .task {
@@ -210,7 +286,7 @@ struct AskPage: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Caption(text: words ?? round.prompt)
+            Caption(text: words ?? round.prompt) { voice.again(words ?? round.prompt) }
             ForEach(choices) { choice in
                 Button { pick(choice) } label: {
                     Picture(name: choice.media)
@@ -236,6 +312,8 @@ struct AskPage: View {
             withAnimation(.spring(duration: 0.6, bounce: 0.4)) { choices = (round.choices + (extra.map { [Lesson.Choice(media: $0, correct: false)] } ?? [])).shuffled() }
             await voice.say(round.prompt)
             await pause(6)
+            // She may be hearing it again already.
+            while voice.talking, !Task.isCancelled { await pause(0.2) }
             guard !Task.isCancelled, picked == nil else { return }
             // A quiet clue if she isn't sure.
             withAnimation(.easeInOut(duration: 0.35).repeatForever()) { nudge = true }
@@ -279,7 +357,7 @@ struct CelebratePage: View {
                 .shadow(color: .black.opacity(0.25), radius: 10, y: 6)
                 .scaleEffect(landed ? 1 : 0.05).rotationEffect(.degrees(landed ? 0 : -220))
             Pip(mood: .cheer, talking: voice.talking).frame(maxHeight: 250)
-            Caption(text: line)
+            Caption(text: line) { voice.again(line) }
         }
         .overlay { Confetti().padding(-40) }
         .task {
@@ -302,7 +380,7 @@ struct TogetherPage: View {
     var body: some View {
         VStack(spacing: 18) {
             Pip(mood: .cheer, talking: voice.talking).frame(maxHeight: 270)
-            Caption(text: Self.goodbye)
+            Caption(text: Self.goodbye) { voice.again(Self.goodbye) }
             VStack(alignment: .leading, spacing: 10) {
                 Text(activity.title).font(.system(size: 24, weight: .heavy, design: .rounded))
                 Text(activity.instructions)

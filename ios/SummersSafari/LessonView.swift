@@ -55,7 +55,8 @@ extension Page {
     /// Every line Pip can say on this page, so a parent can record them.
     var lines: [String] {
         switch self {
-        case .hello(let line), .learn(let line, _, _), .play(let line, _, _, _), .celebrate(let line): [line]
+        case .hello(let line): [line, Voice.hint]
+        case .learn(let line, _, _), .play(let line, _, _, _), .celebrate(let line): [line]
         case .ask(let round, let extra, _):
             [round.prompt] + (round.choices + (extra.map { [Lesson.Choice(media: $0, correct: false)] } ?? [])).map { round.reply(to: $0, extra: extra) }
         case .game(let game): game.lines

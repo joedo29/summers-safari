@@ -180,8 +180,8 @@ final class Tapping: Play {
         open(3, 3)
         for _ in 0..<60 where !said("full tummy") {
             let f = app.descendants(matching: .any)["🐟"].firstMatch
-            let x = f.exists ? f.frame.midX : .infinity
-            if x.isFinite { points(x - 20, 400).tap() }
+            // The fish goes away after the last catch, so look once instead of checking and then reading.
+            if let x = try? f.snapshot().frame.midX, x.isFinite { points(x - 20, 400).tap() }
         }
         expect("full tummy")
     }
@@ -307,5 +307,37 @@ final class Home: Play {
         XCTAssertEqual(app.buttons["Circle"].value as? String, "Play next")
         app.buttons["Circle"].tap()
         expect("Pip is rolling a ball", within: 10)
+    }
+}
+
+/// Tapping Pip's words says what to do again.
+final class Replaying: Play {
+    private var speaker: XCUIElement { app.buttons["Say it again"].firstMatch }
+
+    private let ducks = [(0.2, 0.16), (0.78, 0.2), (0.5, 0.45), (0.18, 0.76)]
+
+    /// Pip's last words are "One!", but asking again gives the instructions.
+    func testReplayInGame() {
+        open(1, 3)
+        points(ducks[0].0 * 350, ducks[0].1 * 368).tap(); expect("One!"); sleep(2)
+        speaker.tap(); expect("How many")
+        XCTAssertFalse(said("One!"))
+    }
+    /// After she has counted them all, the question is how many, not how to count.
+    func testReplayCurrentQuestion() {
+        open(1, 3)
+        for p in ducks { points(p.0 * 350, p.1 * 368).tap(); usleep(500_000) }
+        expect("How many?", within: 8); sleep(2)
+        app.buttons["5"].tap(); expect("count them again"); sleep(3)
+        speaker.tap()
+        XCTAssertTrue(app.staticTexts["How many?"].waitForExistence(timeout: 5))
+    }
+    func testHintForNewUsers() {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["-lesson", "0", "-page", "0", "-replayed", "NO", "-replayHints", "0"]
+        app.launch()
+        expect("Tap Pip's words any time", within: 20)
+        XCTAssertTrue(speaker.isHittable)
     }
 }

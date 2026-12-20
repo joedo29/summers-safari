@@ -97,7 +97,7 @@ struct YouTubePlayer: UIViewRepresentable {
         view.navigationDelegate = context.coordinator
         // YouTube refuses to play without knowing which app is asking (error 153).
         let app = "https://" + (Bundle.main.bundleIdentifier ?? "app").lowercased()
-        let part = (video.start.map { ", start: \($0)" } ?? "") + (video.end.map { ", end: \($0)" } ?? "")
+        let part = ", start: \(video.start ?? 0), end: \(video.stop)"
         view.loadHTMLString("""
         <!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -105,13 +105,18 @@ struct YouTubePlayer: UIViewRepresentable {
         <div id="p"></div>
         <script>
         const tell = m => webkit.messageHandlers.player.postMessage(m)
-        let ready = false
+        let ready = false, over = false, played = 0
+        const finish = () => { if (!over) { over = true; tell('ended') } }
         setTimeout(() => ready || tell('failed'), 12000)
         function onYouTubeIframeAPIReady() {
           new YT.Player('p', { videoId: '\(video.youtubeID)', host: 'https://www.youtube-nocookie.com',
-            playerVars: { playsinline: 1, autoplay: 1, rel: 0, origin: '\(app)'\(part) },
-            events: { onReady: e => { ready = true; e.target.playVideo() },
-                      onStateChange: e => { if (e.data === 1) tell('playing'); if (e.data === 0) tell('ended') },
+            playerVars: { playsinline: 1, autoplay: 1, rel: 0, controls: 0, disablekb: 1, fs: 0, origin: '\(app)'\(part) },
+            events: { onReady: e => { ready = true; e.target.playVideo()
+                        // YouTube's own stop time can be missed, and a tap can start one of its suggestions,
+                        // so watch the time in the video and the time spent playing.
+                        setInterval(() => { if (e.target.getPlayerState() === 1) played += 0.25
+                          if (e.target.getCurrentTime() >= \(video.stop) || played > \(video.stop - (video.start ?? 0) + 8)) { e.target.pauseVideo(); finish() } }, 250) },
+                      onStateChange: e => { if (e.data === 1) tell('playing'); if (e.data === 0) finish() },
                       onError: e => tell('failed ' + e.data) } })
         }
         </script>

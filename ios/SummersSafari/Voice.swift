@@ -7,6 +7,7 @@ import UIKit
 @MainActor
 final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     @Published private(set) var talking = false
+    private(set) var saying: String?
     private let synth = AVSpeechSynthesizer()
     private var current: AVSpeechUtterance?
     private var player: AVAudioPlayer?
@@ -24,6 +25,8 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         return Bundle.main.url(forResource: name, withExtension: "m4a", subdirectory: "PipVoice")
     }
     nonisolated static let hello = "Hello! It's so good to see you. Let's go on a safari together!"
+    /// Shows a new family that the words can be heard again.
+    nonisolated static let hint = "Tap here to hear me again!"
     static let voiceKey = "personalVoice"
 
     /// Voices the phone has learned from its owner. Empty until they allow this app to use them.
@@ -55,6 +58,7 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     func say(_ text: String) async {
         guard !Task.isCancelled else { return }
         hush()
+        saying = text
         // A parent's own recording of this line comes first, then their learned voice, then Pip.
         let mine = Self.learned()
         if let file = Recordings.file(for: text) ?? (mine == nil ? Self.pip(text) : nil), let take = try? AVAudioPlayer(contentsOf: file) {
@@ -81,7 +85,15 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         if current === line { hush() }
     }
 
+    /// For a tap on the words. Many quick taps don't keep starting the line over.
+    func again(_ text: String) {
+        guard saying != text else { return }
+        stopAll()
+        Task { await say(text) }
+    }
+
     func hush() {
+        saying = nil
         current = nil
         recording?.stop()
         recording = nil
@@ -94,7 +106,7 @@ final class Voice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     nonisolated func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         let id = ObjectIdentifier(utterance)
         Task { @MainActor in
-            if let c = self.current, ObjectIdentifier(c) == id { self.current = nil; self.talking = false }
+            if let c = self.current, ObjectIdentifier(c) == id { self.current = nil; self.saying = nil; self.talking = false }
         }
     }
 

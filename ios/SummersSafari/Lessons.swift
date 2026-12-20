@@ -48,6 +48,9 @@ struct Video {
     let youtubeID, title, from: String
     /// For a long video, the seconds where the part about this lesson starts and ends.
     var start: Int?, end: Int?
+    /// No video plays longer than this many seconds.
+    static let longest = 180
+    var stop: Int { min(end ?? .max, (start ?? 0) + Self.longest) }
 }
 
 /// What the native app adds to a lesson from the shared curriculum.
@@ -95,7 +98,7 @@ enum Library {
             distractors: ["elephant", "gorilla"]),
         "a23-d004": LessonExtras(
             scene: .pond, color: Color(hex: 0x2E8FA8), playLine: "Tap the duck! Make the duck quack!",
-            video: Video(youtubeID: "_Z0ZQT0FttM", title: "Five Little Ducks", from: "Ms. Rachel", start: 4203, end: 4404),
+            video: Video(youtubeID: "XtHZ_8ILGgY", title: "Five Little Ducks", from: "Ms. Rachel", start: 1021, end: 1183),
             distractors: ["penguin", "frog"]),
         "a23-d008": LessonExtras(
             scene: .savanna, color: Color(hex: 0x8268B8), playLine: "Tap the elephant! Make the elephant trumpet!",
@@ -103,7 +106,7 @@ enum Library {
             distractors: ["gorilla", "cow"]),
         "a23-d015": LessonExtras(
             scene: .ice, color: Color(hex: 0x3A8FD0), playLine: "Tap the penguin! Make the penguin slide!",
-            video: Video(youtubeID: "_Z0ZQT0FttM", title: "Meet the Penguin", from: "Ms. Rachel", start: 1114, end: 1306),
+            video: Video(youtubeID: "_Z0ZQT0FttM", title: "Meet the Penguin", from: "Ms. Rachel", start: 1128, end: 1306),
             distractors: ["parrot", "whale"], playSound: "penguin-slide"),
         "a23-d022": LessonExtras(
             scene: .pond, color: Color(hex: 0x3E9B57), playLine: "Tap the frog! Make the frog croak!",

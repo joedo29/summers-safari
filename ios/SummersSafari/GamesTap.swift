@@ -263,7 +263,7 @@ struct CountGame: View {
         withAnimation(.spring(duration: 0.4, bounce: 0.5)) { counted.append(i) }
         guard counted.count == total else { kit.say(Game.count(counted.count, of: 99, end: "")); return }
         kit.say(Game.count(total, of: 99, end: ""))
-        Task { await quiet(kit.voice); if !won { kit.say(Game.howMany) } }
+        Task { await quiet(kit.voice); if !won { kit.ask(Game.howMany) } }
     }
 
     private func answer(_ n: Int) {
@@ -352,7 +352,7 @@ struct PatternGame: View {
         Task {
             await rest(1.1)
             withAnimation(.spring(duration: 0.5)) { index += 1; found = false; wrong = [] }
-            kit.say(Game.rightNext)
+            kit.ask(Game.rightNext)
         }
     }
 }
@@ -536,7 +536,7 @@ struct DoorsGame: View {
         kit.voice.tap(.heavy)
         withAnimation(.spring(duration: 0.7, bounce: 0.2)) { step += 1 }
         let next = step < order.count ? order[step] : nil
-        kit.speak(Line(Game.opened(behind[n - 1], next: next, end: kit.end), finishes: next == nil))
+        kit.speak(Line(Game.opened(behind[n - 1], next: next, end: kit.end), finishes: next == nil, asks: next != nil))
     }
 }
 

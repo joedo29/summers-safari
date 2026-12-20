@@ -171,8 +171,12 @@ struct Kit {
     let asked: Bool
     let end: String
     let voice: Voice
+    /// Counts up when she asks for the instructions again.
+    let replays: Int
     let speak: (Line) -> Void
     func say(_ text: String) { speak(Line(text)) }
+    /// A new thing to do, which is what she hears from now on if she asks again.
+    func ask(_ text: String) { speak(Line(text, asks: true)) }
     func finish(_ text: String? = nil) { speak(Line(text ?? end, finishes: true)) }
     func count(_ n: Int, of total: Int) { speak(Line(Game.count(n, of: total, end: end), finishes: n == total)) }
 }
@@ -200,8 +204,9 @@ enum Food { case meat, leaf }
 struct Line: Equatable {
     let text: String
     var finishes = false
+    var asks = false
     private let id = UUID()
-    init(_ text: String, finishes: Bool = false) { self.text = text; self.finishes = finishes }
+    init(_ text: String, finishes: Bool = false, asks: Bool = false) { self.text = text; self.finishes = finishes; self.asks = asks }
 }
 
 struct GamePage: View {
@@ -211,12 +216,18 @@ struct GamePage: View {
     @State private var line: Line?
     /// True once the instructions have been spoken.
     @State private var asked = false
+    /// What to do now. It starts as the game's instructions, and some games move on to another question.
+    @State private var instruction: String?
+    @State private var replays = 0
 
     var body: some View {
         VStack(spacing: 12) {
-            Caption(text: line?.text ?? game.ask, height: 118)
+            Caption(text: line?.text ?? game.ask, height: 118, replay: replay)
             GeometryReader { box in
-                GameBoard(kind: game.kind, kit: Kit(size: box.size, asked: asked, end: game.end, voice: voice) { line = $0 })
+                GameBoard(kind: game.kind, kit: Kit(size: box.size, asked: asked, end: game.end, voice: voice, replays: replays) {
+                    line = $0
+                    if $0.asks { instruction = $0.text }
+                })
             }
             .coordinateSpace(name: "game")
         }
@@ -234,6 +245,16 @@ struct GamePage: View {
             asked = true
             if line.finishes { done() }
         }
+    }
+
+    /// Says what to do, even if Pip's last words were "Two!". Once she has finished, it repeats the ending.
+    private func replay() {
+        let ending = line?.finishes == true
+        let words = ending ? line!.text : instruction ?? game.ask
+        guard voice.saying != words else { return }
+        voice.stopAll()
+        line = Line(words, finishes: ending)
+        if !ending { replays += 1 }
     }
 }
 
@@ -570,7 +591,7 @@ private struct SortGame: View {
             return false
         }
         withAnimation(.spring(duration: 0.5, bounce: 0.3)) { index += 1 }
-        kit.speak(Line(Game.sorted(items, upTo: index, end: kit.end), finishes: index == items.count))
+        kit.speak(Line(Game.sorted(items, upTo: index, end: kit.end), finishes: index == items.count, asks: index < items.count))
         return true
     }
 }
@@ -615,8 +636,11 @@ private struct ListenGame: View {
         .frame(width: kit.size.width, height: kit.size.height)
         .onAppear { deal() }
         .onChange(of: kit.asked) { plays += 1 }
+        .onChange(of: kit.replays) { if kit.asked, !found { plays += 1 } }
         .task(id: plays) {
             guard plays > 0 else { return }
+            // Let Pip start talking first.
+            try? await Task.sleep(for: .milliseconds(150))
             while kit.voice.talking, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(80)) }
             try? await Task.sleep(for: .milliseconds(250))
             guard !Task.isCancelled else { return }

@@ -52,11 +52,15 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 5. Run `./test.sh check`. It lists missing pictures and sounds, repeated games, and lines with no recording in Pip's voice, then record those with `voice/make.py`.
 6. Run `./test.sh pictures 45 45` (the new lesson's number, counting from 0) and look at the screenshots in `build/pictures`.
 
+## Hearing it again
+
+Tapping Pip's words, or the orange speaker beside them, says them again. In a game it says what to do now, not Pip's last word: the game's instructions, or the current question in games that move on (`kit.ask` in the game's code). The speaker hops every few seconds when it's quiet. At the start of a lesson Pip also says "Tap here to hear me again!" with a hand pointing at it, until someone has tried it or three lessons have shown it.
+
 ## The videos
 
 Every lesson ends with a video: 52 from Ms. Rachel's channel (@msrachel) and 22 from Sesame Street, about 70% and 30%. `./test.sh check` fails if a lesson has none.
 
-Ms. Rachel's videos run from 45 minutes to 3 hours, so a lesson plays only the part about its topic: `start` and `end` in `Lessons.swift` are seconds into the video. To find them, open the video on YouTube and use "Show transcript" under its description. Keep a clip under four minutes.
+Ms. Rachel's videos run from 45 minutes to 3 hours, so a lesson plays only the part about its topic: `start` and `end` in `Lessons.swift` are seconds into the video. To find them, open the video on YouTube and use "Show transcript" under its description. No video plays longer than three minutes (`Video.longest`), and YouTube's own controls are hidden because they show the whole video's length and let her slide past the end.
 
 Use only videos from a show's official channel that allow embedding. Many copies of Ms. Rachel's videos are on other channels, and some of her own don't allow embedding. If she edits a video on YouTube, its clips will need new times.
 
@@ -71,7 +75,7 @@ Debug builds can open any page directly with the launch arguments `-lesson 0 -pa
 | `./test.sh check` | Every lesson's pictures, sounds, Pip's voice, games and shuffling | Under a minute |
 | `./test.sh pictures 14 23` | A screenshot of every game in lessons 14 to 23, on four simulators at once | About 6 minutes for 10 lessons |
 | `./test.sh games` | `PlayTests`: plays one game of every kind with real taps and drags, a whole lesson and the newest lesson, on six simulators at once | About 7 minutes |
-| `./test.sh games Tapping/testHatch` | One group (`Drawing`, `Dragging`, `Tapping`, `Choosing`, `WholeLesson`, `NewestLesson`) or one game | A minute or more |
+| `./test.sh games Tapping/testHatch` | One group (`Drawing`, `Dragging`, `Tapping`, `Choosing`, `Replaying`, `WholeLesson`, `NewestLesson`) or one game | A minute or more |
 
 New lessons only add words and pictures, so `check`, `pictures` for the new lessons and `games NewestLesson` are enough. Run all of `games` after changing how a kind of game works. The test positions are measured for an iPhone 17e simulator. In Xcode, Command-U runs the same tests one at a time, which takes about 15 minutes.
 
