@@ -14,7 +14,6 @@ private func rest(_ seconds: Double) async { try? await Task.sleep(for: .seconds
 private extension View {
     func tile(_ color: Color = .cream) -> some View {
         background(color, in: RoundedRectangle(cornerRadius: 28)).overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(.white, lineWidth: 5))
-            .shadow(color: .black.opacity(0.18), radius: 6, y: 4)
     }
 }
 
@@ -22,7 +21,7 @@ private extension View {
 private struct TapHint: View {
     @State private var down = false
     var body: some View {
-        Image(systemName: "hand.tap.fill").font(.system(size: 50)).foregroundStyle(.white).shadow(color: .black.opacity(0.6), radius: 5)
+        Hand(symbol: "hand.tap", size: 50)
             .scaleEffect(down ? 0.82 : 1.1).onAppear { withAnimation(.easeInOut(duration: 0.6).repeatForever()) { down = true } }
             .allowsHitTesting(false).accessibilityHidden(true)
     }
@@ -393,7 +392,7 @@ struct MusicGame: View {
                     Thing(drum).padding(side * 0.2).frame(width: side, height: side)
                         .background(Color(hex: colors[i % 5]), in: Circle())
                         .overlay(Circle().strokeBorder(lit ? Color.white : .white.opacity(0.4), lineWidth: lit ? 12 : 5))
-                        .shadow(color: lit ? .white : .clear, radius: 18).contentShape(Circle())
+                        .contentShape(Circle())
                 }
                 .buttonStyle(Squish()).scaleEffect(hit == i ? 0.9 : lit ? 1.1 : 0.94).opacity(lit || step >= notes.count ? 1 : 0.7)
                 .animation(.spring(duration: 0.3, bounce: 0.5), value: step)
@@ -436,7 +435,6 @@ struct HopGame: View {
                 .buttonStyle(Squish()).position(spot(i)).accessibilityLabel("Step \(i)")
             }
             Thing(who).frame(width: 96, height: 96).scaleEffect(up ? 1.35 : 1)
-                .shadow(color: .black.opacity(up ? 0.35 : 0.15), radius: up ? 14 : 4, y: up ? 26 : 4)
                 .position(x: spot(at).x, y: spot(at).y - 14).allowsHitTesting(false)
             if kit.asked, at == 0 { TapHint().position(x: spot(1).x + 30, y: spot(1).y + 34) }
         }

@@ -123,16 +123,15 @@ struct HomeView: View {
                     }
                     .foregroundStyle(on ? .white : Color(hex: s.color))
                     .frame(maxWidth: .infinity).frame(height: 66)
-                    .chunky(RoundedRectangle(cornerRadius: 20), fill: on ? Color(hex: s.color) : Color(hex: 0xF6F1E6),
-                            edge: on ? Color(hex: s.color).mix(.black, 0.25) : Color(hex: 0xE4DCCB))
+                    .background(on ? Color(hex: s.color) : Color(hex: s.color).opacity(0.12), in: RoundedRectangle(cornerRadius: 20))
                 }
                 .buttonStyle(Squish())
                 .accessibilityLabel(s.title)
                 .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
-        .padding(.horizontal, 8).padding(.top, 8).padding(.bottom, 12)
-        .chunky(RoundedRectangle(cornerRadius: 30), fill: .white, edge: Color(hex: 0xE4DCCB))
+        .padding(8)
+        .crisp(RoundedRectangle(cornerRadius: 28))
     }
 
     private var topBar: some View {
@@ -144,7 +143,7 @@ struct HomeView: View {
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
             .padding(.leading, 8).padding(.trailing, 18).frame(height: 58)
-            .chunky(Capsule(), fill: .white, edge: Color(hex: 0xE4DCCB))
+            .crisp(Capsule())
             .accessibilityElement(children: .combine)
             Spacer(minLength: 12)
             GrownUpsButton(compact: true)
@@ -161,7 +160,7 @@ struct HomeView: View {
                     Label("Play", systemImage: "play.fill")
                         .font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(.white)
                         .padding(.horizontal, 22).frame(height: 50)
-                        .chunky(Capsule(), fill: Color(hex: 0xF28C28), edge: Color(hex: 0xB85F0F), depth: 5)
+                        .crisp(Capsule(), fill: Color(hex: 0xF28C28), line: .white)
                 }
             }
         }
@@ -191,7 +190,6 @@ private struct Stop: View {
                     .scaleEffect(pulse ? 1.12 : 0.96)
                     .animation(still ? nil : .easeInOut(duration: 1.1).repeatForever(autoreverses: true), value: pulse)
             }
-            Circle().fill(kind == .new ? Color(hex: 0x2678B8) : Color(hex: 0xE4DCCB)).offset(y: 5)
             Circle().fill(.white)
             Circle().strokeBorder(kind == .next ? Color(hex: 0xF28C28) : kind == .new ? Color(hex: 0x3E9FE6) : Color.sun, lineWidth: kind == .next ? 7 : 5)
             picture.padding(size * 0.13)
@@ -431,10 +429,9 @@ extension View {
 }
 
 extension View {
-    /// A flat button face with a solid darker edge underneath, drawn as its own shape so
-    /// the words and pictures on top stay crisp (a SwiftUI shadow would copy them too).
-    func chunky<S: Shape>(_ shape: S, fill: Color, edge: Color, depth: CGFloat = 4) -> some View {
-        background { ZStack { shape.fill(edge).offset(y: depth); shape.fill(fill) } }
+    /// The look of every button: flat color and a clean outline. No shadows anywhere in the app.
+    func crisp<S: InsettableShape>(_ shape: S, fill: Color = .white, line: Color = .ink) -> some View {
+        background { shape.fill(fill).overlay(shape.strokeBorder(line, lineWidth: 3)) }
     }
 }
 
@@ -446,6 +443,19 @@ extension Color {
         a.getRed(&r1, green: &g1, blue: &b1, alpha: &a1); b.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
         let t = CGFloat(amount)
         return Color(red: r1 + (r2 - r1) * t, green: g1 + (g2 - g1) * t, blue: b1 + (b2 - b1) * t)
+    }
+}
+
+/// A white hand with a clean outline, so it shows up on any picture.
+struct Hand: View {
+    let symbol: String
+    let size: CGFloat
+    var body: some View {
+        ZStack {
+            Image(systemName: symbol + ".fill").foregroundStyle(.white)
+            Image(systemName: symbol).foregroundStyle(Color.ink)
+        }
+        .font(.system(size: size))
     }
 }
 

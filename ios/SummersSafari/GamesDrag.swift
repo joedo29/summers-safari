@@ -72,7 +72,6 @@ struct Coin: ViewModifier {
     var fill = Color.cream
     func body(content: Content) -> some View {
         content.padding(10).background(fill, in: Circle()).overlay(Circle().strokeBorder(.white, lineWidth: 5))
-            .shadow(color: .black.opacity(0.2), radius: 5, y: 3)
     }
 }
 
@@ -368,7 +367,6 @@ struct GatherGame: View {
                     .position(x: spots[i].x * w, y: spots[i].y * h)
             }
             Thing(who).frame(width: 124, height: 124).scaleEffect(x: left ? -1 : 1)
-                .shadow(color: .black.opacity(0.3), radius: 6, y: 6)
                 .position(x: at.x * w, y: at.y * h)
             if kit.asked, got.isEmpty { HintHand(from: CGPoint(x: w * 0.5, y: h * 0.88), to: CGPoint(x: w * 0.5, y: h * 0.42)) }
         }
@@ -540,7 +538,7 @@ struct LightGame: View {
         ForEach(names.indices, id: \.self) { i in
             if show(i) {
                 Thing(names[i]).frame(width: 118, height: 118)
-                    .shadow(color: found.contains(i) ? Color.sun : .clear, radius: 16)
+                    .background { if found.contains(i) { Circle().fill(Color.sun).padding(-8) } }
                     .position(x: spots[i].x * kit.size.width, y: spots[i].y * kit.size.height)
             }
         }

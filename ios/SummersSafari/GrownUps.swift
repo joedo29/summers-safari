@@ -19,13 +19,13 @@ struct GrownUpsButton: View {
         Button { sum = (Int.random(in: 4...9), Int.random(in: 6...9)); answer = ""; asking = true } label: {
             if compact {
                 Image(systemName: "lock.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(Color.ink)
-                    .frame(width: 52, height: 52).chunky(Circle(), fill: .white, edge: Color(hex: 0xE4DCCB))
+                    .frame(width: 52, height: 52).crisp(Circle())
                     .accessibilityLabel("Grown-ups")
             } else {
                 Label("Grown-ups", systemImage: "gearshape.fill")
                     .font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
                     .padding(.horizontal, 16).frame(height: 46)
-                    .background(.white.opacity(0.85), in: Capsule())
+                    .crisp(Capsule())
             }
         }
         .buttonStyle(Squish())

@@ -160,7 +160,7 @@ struct LessonView: View {
         Button { if index > 0 { turn(-1) } } label: {
             Image(systemName: "arrow.left").font(.system(size: 24, weight: .black)).foregroundStyle(Color.ink)
                 .frame(width: 64, height: 64)
-                .background(.white.opacity(0.9), in: Circle())
+                .crisp(Circle())
                 .contentShape(Circle())
         }
         .buttonStyle(Squish())
@@ -198,7 +198,7 @@ struct LeaveButton: View {
     var body: some View {
         Button { asking = true } label: {
             Image(systemName: "xmark").font(.system(size: 18, weight: .heavy)).foregroundStyle(Color.ink)
-                .frame(width: 46, height: 46).background(.white.opacity(0.85), in: Circle())
+                .frame(width: 46, height: 46).crisp(Circle())
                 .contentShape(Circle())
         }
         .buttonStyle(Squish())
@@ -217,7 +217,6 @@ struct ProgressTrail: View {
             ForEach(0..<count, id: \.self) { i in
                 Image(systemName: "pawprint.fill").font(.system(size: 15))
                     .foregroundStyle(i <= index ? Color.sun : .white.opacity(0.55))
-                    .shadow(color: .black.opacity(i <= index ? 0.35 : 0), radius: 1)
                     .scaleEffect(i == index ? 1.5 : 1)
                     .rotationEffect(.degrees(i % 2 == 0 ? 70 : 110))
                     .offset(y: i % 2 == 0 ? -4 : 4)

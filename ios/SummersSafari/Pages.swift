@@ -22,7 +22,7 @@ struct Caption: View {
         }
         .padding(.leading, replay == nil ? 20 : 12).padding(.trailing, replay == nil ? 20 : 16).padding(.vertical, 14)
         .frame(maxWidth: .infinity).frame(height: height)
-        .background(.white.opacity(0.94), in: RoundedRectangle(cornerRadius: 26))
+        .background(.white, in: RoundedRectangle(cornerRadius: 26))
         .scaleEffect(pressed ? 0.95 : 1)
         .contentShape(Rectangle())
         .onTapGesture(perform: again)
@@ -52,12 +52,11 @@ struct SpeakerBadge: View {
         Image(systemName: "speaker.wave.2.fill").font(.system(size: 21, weight: .bold)).foregroundStyle(.white)
             .symbolEffect(.variableColor.iterative, isActive: talking)
             .frame(width: 48, height: 48)
-            .chunky(Circle(), fill: Color(hex: 0xF28C28), edge: Color(hex: 0xB85F0F), depth: 3)
+            .background(Color(hex: 0xF28C28), in: Circle())
             .scaleEffect(hop || beckons ? 1.18 : 1)
             .overlay {
                 if beckons {
-                    Image(systemName: "hand.point.up.left.fill").font(.system(size: 46)).foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.6), radius: 5)
+                    Hand(symbol: "hand.point.up.left", size: 46)
                         .offset(x: down ? 6 : 10, y: down ? 32 : 44)
                         .onAppear { withAnimation(.easeInOut(duration: 0.6).repeatForever()) { down = true } }
                         .allowsHitTesting(false)
@@ -97,7 +96,6 @@ struct Framed: ViewModifier {
     func body(content: Content) -> some View {
         content.clipShape(RoundedRectangle(cornerRadius: 36))
             .overlay(RoundedRectangle(cornerRadius: 36).strokeBorder(.white, lineWidth: 7))
-            .shadow(color: .black.opacity(0.22), radius: 10, y: 6)
     }
 }
 
@@ -247,8 +245,7 @@ struct PlayPage: View {
                 AnimalPhoto(picture: picture, bursts: bursts, roars: sound != nil)
                     .overlay(alignment: .bottomTrailing) {
                         if asked, bursts == 0 {
-                            Image(systemName: "hand.tap.fill").font(.system(size: 62)).foregroundStyle(.white)
-                                .shadow(color: .black.opacity(0.5), radius: 5).padding(26)
+                            Hand(symbol: "hand.tap", size: 62).padding(26)
                                 .scaleEffect(hint ? 0.82 : 1.1)
                                 .onAppear { withAnimation(.easeInOut(duration: 0.6).repeatForever()) { hint = true } }
                                 .accessibilityHidden(true)
@@ -354,7 +351,6 @@ struct CelebratePage: View {
             Picture(name: picture)
                 .frame(width: 230, height: 230).clipShape(Circle())
                 .overlay(Circle().strokeBorder(.white, lineWidth: 10))
-                .shadow(color: .black.opacity(0.25), radius: 10, y: 6)
                 .scaleEffect(landed ? 1 : 0.05).rotationEffect(.degrees(landed ? 0 : -220))
             Pip(mood: .cheer, talking: voice.talking).frame(maxHeight: 250)
             Caption(text: line) { voice.again(line) }

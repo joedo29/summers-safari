@@ -310,8 +310,7 @@ struct Draggable: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .scaleEffect(held ? 1.08 : restingScale)
-            .shadow(color: .black.opacity(held ? 0.35 : 0), radius: 10, y: 8)
+            .scaleEffect(held ? 1.14 : restingScale)
             .position(x: home.x + offset.width, y: home.y + offset.height)
             .zIndex(held ? 10 : 1)
             .gesture(
@@ -344,8 +343,7 @@ struct HintHand: View {
         TimelineView(.animation(paused: still)) { timeline in
             let p = still ? 0 : timeline.date.timeIntervalSince(start).truncatingRemainder(dividingBy: 2.6) / 2.6
             let move = min(1, max(0, (p - 0.15) / 0.6)), eased = move * move * (3 - 2 * move)
-            Image(systemName: "hand.point.up.left.fill").font(.system(size: 54)).foregroundStyle(.white)
-                .shadow(color: .black.opacity(0.6), radius: 5)
+            Hand(symbol: "hand.point.up.left", size: 54)
                 .opacity(still ? 1 : p < 0.1 ? p * 10 : p > 0.85 ? max(0, (1 - p) / 0.15) : 1)
                 .position(x: from.x + (to.x - from.x) * eased + 18, y: from.y + (to.y - from.y) * eased + 24)
         }
@@ -547,8 +545,8 @@ private struct SortGame: View {
         let bin = bins[sea ? 0 : 1]
         let here = items.prefix(index).filter { $0.first == sea }
         return VStack(spacing: 8) {
-            Text(bin.label).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                .shadow(color: .black.opacity(0.3), radius: 2)
+            Text(bin.label).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Color.ink)
+                .padding(.horizontal, 18).padding(.vertical, 6).crisp(Capsule())
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 56))], spacing: 6) {
                 ForEach(here, id: \.thing) { Thing($0.thing).frame(width: 58, height: 58).transition(.scale) }
             }
@@ -739,7 +737,6 @@ private struct PathGame: View {
         Group { if Picture.load(name) != nil, goal != nil { Picture(name: name) } else { Thing(name).padding(side * 0.12).background(Color.cream) } }
             .clipShape(Circle()).overlay(Circle().strokeBorder(.white, lineWidth: 6))
             .frame(width: side, height: side).contentShape(Circle())
-            .shadow(color: .black.opacity(0.3), radius: 5, y: 3)
     }
 
     /// Moves to the nearest point just ahead, so cutting across a bend doesn't count.
