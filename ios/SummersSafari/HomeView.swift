@@ -117,36 +117,40 @@ struct HomeView: View {
             ForEach(Subject.allCases, id: \.self) { s in
                 let on = s == subject
                 Button { if !on { withAnimation(.spring(duration: 0.35)) { subject = s } } } label: {
-                    VStack(spacing: 3) {
-                        Image(systemName: s.icon).font(.system(size: 24, weight: .bold))
-                        Text(s.title).font(.system(size: 14, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+                    VStack(spacing: 4) {
+                        // A round toy button: white on color, and the other way round when chosen.
+                        Image(systemName: s.icon).font(.system(size: 21, weight: .heavy))
+                            .foregroundStyle(on ? Color(hex: s.color) : .white)
+                            .frame(width: 46, height: 46).background(on ? .white : Color(hex: s.color), in: Circle())
+                            .scaleEffect(on ? 1.06 : 1)
+                        Text(s.title).font(.system(size: 14, weight: .heavy, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+                            .foregroundStyle(on ? .white : Color(hex: s.color))
                     }
-                    .foregroundStyle(on ? .white : Color(hex: s.color))
-                    .frame(maxWidth: .infinity).frame(height: 66)
-                    .background(on ? Color(hex: s.color) : Color(hex: s.color).opacity(0.12), in: RoundedRectangle(cornerRadius: 20))
+                    .frame(maxWidth: .infinity).frame(height: 78)
+                    .background(on ? Color(hex: s.color) : .clear, in: RoundedRectangle(cornerRadius: 26))
                 }
                 .buttonStyle(Squish())
                 .accessibilityLabel(s.title)
                 .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
-        .padding(8)
-        .crisp(RoundedRectangle(cornerRadius: 28))
+        .padding(7)
+        .background(.white, in: RoundedRectangle(cornerRadius: 33))
     }
 
     private var topBar: some View {
         HStack {
             HStack(spacing: 8) {
-                Pip().frame(width: 40, height: 50)
+                Pip().frame(width: 36, height: 42).frame(width: 52, height: 52).background(.white, in: Circle())
                 Text("Hello, explorer!")
-                    .font(.system(size: 21, weight: .bold, design: .rounded)).foregroundStyle(Color.ink)
+                    .font(.system(size: 21, weight: .heavy, design: .rounded)).foregroundStyle(.white)
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
-            .padding(.leading, 8).padding(.trailing, 18).frame(height: 58)
-            .crisp(Capsule())
+            .padding(.leading, 4).padding(.trailing, 20).frame(height: 60)
+            .crisp(Capsule(), fill: Color(hex: subject.color), line: .white)
             .accessibilityElement(children: .combine)
             Spacer(minLength: 12)
-            GrownUpsButton(compact: true)
+            GrownUpsButton(compact: true, color: Color(hex: subject.color))
         }
     }
 
@@ -430,8 +434,8 @@ extension View {
 
 extension View {
     /// The look of every button: flat color and a clean outline. No shadows anywhere in the app.
-    func crisp<S: InsettableShape>(_ shape: S, fill: Color = .white, line: Color = .ink) -> some View {
-        background { shape.fill(fill).overlay(shape.strokeBorder(line, lineWidth: 3)) }
+    func crisp<S: InsettableShape>(_ shape: S, fill: Color = .white, line: Color = .white) -> some View {
+        background { shape.fill(fill).overlay(shape.strokeBorder(line, lineWidth: 4)) }
     }
 }
 

@@ -14,12 +14,13 @@ struct GrownUpsButton: View {
     @State private var answer = ""
     /// A small round lock, for the top of the map.
     var compact = false
+    var color = Color.ink
 
     var body: some View {
         Button { sum = (Int.random(in: 4...9), Int.random(in: 6...9)); answer = ""; asking = true } label: {
             if compact {
-                Image(systemName: "lock.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(Color.ink)
-                    .frame(width: 52, height: 52).crisp(Circle())
+                Image(systemName: "lock.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+                    .frame(width: 56, height: 56).crisp(Circle(), fill: color)
                     .accessibilityLabel("Grown-ups")
             } else {
                 Label("Grown-ups", systemImage: "gearshape.fill")
