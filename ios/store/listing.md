@@ -58,3 +58,7 @@ preschool,learning,baby,kids,numbers,counting,matching,zoo,farm,sounds,puzzle,ed
 ## Notes for the reviewer
 
 Hello Pip is a learning app for children aged 2 to 3. It has no account, ads, purchases, analytics or third-party SDKs, and it makes no network requests. To open the grown-ups area, tap the lock at the top right and type the answer to the multiplication question. The microphone is used only there, when a parent chooses to record Pip's lines in their own voice. Recordings stay on the device. The two web links (privacy policy and support) are also only in that area.
+
+## App Store Connect
+
+App ID 6850734491. Build 1 of version 1.0 uploaded 2026-12-22. Free, 174 countries (not mainland China), iPhone, iPad and Mac, not Vision Pro (Kids apps are not allowed there). The iPhone picture slot takes `screenshots-6.3/` (1206 x 2622), made by resizing `screenshots/`.
