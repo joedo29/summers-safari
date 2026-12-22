@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SummersSafariApp: App {
+struct LessonApp: App {
     var body: some Scene { 
         WindowGroup {
             #if DEBUG

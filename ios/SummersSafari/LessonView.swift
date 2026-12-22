@@ -7,7 +7,9 @@ enum Page {
     case ask(Lesson.Round, extra: String?, parent: String?)
     case game(Game)
     case celebrate(String)
+    #if !STORE
     case video(Video)
+    #endif
     case together(Lesson.Activity)
 }
 
@@ -47,7 +49,9 @@ extension Lesson {
         // A look back at the lesson before this one.
         if let i = Library.order.firstIndex(of: id), i > 0, Subject.of(Library.order[i - 1]) == Subject.of(id), let old = Library.lessons.first(where: { $0.id == Library.order[i - 1] })?.reviewPrompt { pages.append(.ask(old, extra: nil, parent: nil)) }
         if let line = step("celebrate")?.narration?.first { pages.append(.celebrate(line)) }
+        #if !STORE
         if let video = extras.video { pages.append(.video(video)) }
+        #endif
         pages.append(.together(parentActivity))
         return pages
     }
@@ -62,7 +66,9 @@ extension Page {
         case .ask(let round, let extra, _):
             [round.prompt] + (round.choices + (extra.map { [Lesson.Choice(media: $0, correct: false)] } ?? [])).map { round.reply(to: $0, extra: extra) }
         case .game(let game): game.lines
+        #if !STORE
         case .video: []
+        #endif
         case .together: [TogetherPage.goodbye]
         }
     }
@@ -130,7 +136,9 @@ struct LessonView: View {
         case .ask(let round, let extra, let parent): AskPage(round: round, extra: extra, parent: parent, done: done)
         case .game(let game): GamePage(game: game, done: done)
         case .celebrate(let line): CelebratePage(line: line, picture: lesson.animal.lowercased(), done: done)
+        #if !STORE
         case .video(let video): VideoPage(video: video, color: extras.color, done: done)
+        #endif
         case .together(let activity): TogetherPage(activity: activity, done: done)
         }
     }

@@ -199,3 +199,5 @@ All animal pictures in the iPhone app (`ios/Cartoon`, 126 pictures) and the game
 ## Voice
 
 Narration uses the voice built into each device, or a recording made by the parent that stays on the device. The iPhone app can also use a parent's Personal Voice, which iOS makes and keeps on the phone.
+
+Pip's own voice in the iPhone app (`ios/PipVoice`) was made for this project with Qwen3-TTS (Apache-2.0) from a written description of a voice. It is not a recording or copy of a real person.

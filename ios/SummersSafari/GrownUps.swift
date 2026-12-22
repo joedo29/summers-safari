@@ -1,17 +1,22 @@
 import AVFoundation
 import SwiftUI
 
-/// A sum that keeps toddlers out.
+extension Bundle {
+    /// The name under the icon.
+    var name: String { object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "this app" }
+}
+
+/// A sum to type in, which keeps toddlers out.
 struct GrownUpsButton: View {
     @State private var asking = false
     @State private var open = false
     @State private var sum = (3, 4)
-    @State private var offsets = [-2, 0, 3]
+    @State private var answer = ""
     /// A small round lock, for the top of the map.
     var compact = false
 
     var body: some View {
-        Button { sum = (Int.random(in: 3...6), Int.random(in: 4...8)); offsets.shuffle(); asking = true } label: {
+        Button { sum = (Int.random(in: 4...9), Int.random(in: 6...9)); answer = ""; asking = true } label: {
             if compact {
                 Image(systemName: "lock.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(Color.ink)
                     .frame(width: 52, height: 52).chunky(Circle(), fill: .white, edge: Color(hex: 0xE4DCCB))
@@ -24,10 +29,9 @@ struct GrownUpsButton: View {
             }
         }
         .buttonStyle(Squish())
-        .alert("For grown-ups: what is \(sum.0) + \(sum.1)?", isPresented: $asking) {
-            ForEach(offsets, id: \.self) { off in
-                Button("\(sum.0 + sum.1 + off)") { if off == 0 { open = true } }
-            }
+        .alert("For grown-ups: what is \(sum.0) × \(sum.1)?", isPresented: $asking) {
+            TextField("Answer", text: $answer).keyboardType(.numberPad)
+            Button("Open") { if Int(answer) == sum.0 * sum.1 { open = true } }
             Button("Cancel", role: .cancel) {}
         }
         .sheet(isPresented: $open) { VoiceSettings() }
@@ -47,6 +51,14 @@ struct VoiceSettings: View {
     var body: some View {
         NavigationStack {
             List {
+                #if STORE
+                Section {
+                    Link("Privacy policy", destination: URL(string: "https://joedo29.github.io/hello-pip/privacy.html")!)
+                    Link("Help and contact", destination: URL(string: "https://joedo29.github.io/hello-pip/")!)
+                } header: { Text("About") } footer: {
+                    Text("Hello Pip has no ads and collects no information. Progress and recordings stay on this device.")
+                }
+                #endif
                 Section {
                     learned
                 } header: { Text("Teach the phone your voice") } footer: {
@@ -62,7 +74,7 @@ struct VoiceSettings: View {
                 .id(changes)
                 Section { Button("Erase all my recordings", role: .destructive) { erasing = true } }
             }
-            .navigationTitle("Pip's voice")
+            .navigationTitle("Grown-ups")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .confirmationDialog("Erase every line you recorded on this phone? This can't be undone.", isPresented: $erasing, titleVisibility: .visible) {
                 Button("Erase recordings", role: .destructive) { Recordings.deleteAll(); changes += 1 }
@@ -92,7 +104,7 @@ struct VoiceSettings: View {
             step(3, "Wait for the notification that your voice is ready. Keep the phone charging.")
             step(4, "On that same screen, turn on Allow Apps to Request to Use.")
             if status == .denied {
-                Text("This app isn't allowed to use your voice yet. Check step 4, then allow Summer's Safari on that screen.").foregroundStyle(.red)
+                Text("This app isn't allowed to use your voice yet. Check step 4, then allow \(Bundle.main.name) on that screen.").foregroundStyle(.red)
             }
             Button { AVSpeechSynthesizer.requestPersonalVoiceAuthorization { _ in Task { @MainActor in refresh() } } } label: {
                 Label("I did it. Use my voice", systemImage: "checkmark.circle.fill").font(.headline)

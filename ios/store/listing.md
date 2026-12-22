@@ -1,0 +1,57 @@
+# App Store listing
+
+| Field | Text |
+|---|---|
+| Name | Hello Pip: Toddler Games |
+| Subtitle | Animals, colors, shapes & 123 |
+| Bundle ID | com.joedo29.hellopip |
+| SKU | hellopip-1 |
+| Category | Education. Made for Kids: ages 5 and under |
+| Price | Free |
+| Privacy | Data not collected |
+| Age rating | Answer "None" or "No" to every question, giving 4+ |
+| Privacy policy | https://joedo29.github.io/hello-pip/privacy.html |
+| Support | https://joedo29.github.io/hello-pip/ |
+
+## Promotional text
+
+Meet Pip, a friendly shark in a little red wagon! Explore animals, colors, numbers and shapes together. No ads, no purchases, no internet needed.
+
+## Description
+
+Say hello to Pip! He's a friendly little shark in a safari hat, and he can't wait to show your toddler around.
+
+Follow the winding path, tap a picture and start a short lesson. Pip says every word out loud, so there's nothing to read.
+
+WHAT'S INSIDE
+• 44 animals, from ducks and lions to koalas and octopuses
+• 10 colors, 10 shapes and the numbers 1 to 10
+• Hundreds of small games: feed the animals, pop bubbles, match, count, paint, trace and more
+• A new mix of games each time you open a lesson
+• An idea at the end of each lesson for something to do together, away from the screen
+
+MADE FOR LITTLE HANDS
+• Big, simple buttons and a clear picture on every screen
+• No timers, no losing and no scores, just friendly encouragement
+• Tap Pip's words to hear them again
+• Go back a step at any time
+
+MADE FOR PARENTS TO TRUST
+• No ads
+• No purchases or subscriptions
+• No accounts, and no information collected
+• Works without the internet
+• The grown-ups area is behind a sum
+
+READ IT IN YOUR OWN VOICE
+Record Pip's lines yourself, so your child learns with a voice they love. Recordings stay on your device.
+
+Made for ages 2 to 3, and best enjoyed together.
+
+## Keywords
+
+preschool,learning,baby,kids,numbers,counting,matching,zoo,farm,sounds,puzzle,educational,2 year old
+
+## Notes for the reviewer
+
+Hello Pip is a learning app for children aged 2 to 3. It has no account, ads, purchases, analytics or third-party SDKs, and it makes no network requests. To open the grown-ups area, tap the lock at the top right and type the answer to the multiplication question. The microphone is used only there, when a parent chooses to record Pip's lines in their own voice. Recordings stay on the device. The two web links (privacy policy and support) are also only in that area.

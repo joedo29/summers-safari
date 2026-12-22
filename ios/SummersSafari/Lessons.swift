@@ -64,6 +64,14 @@ struct LessonExtras {
     let distractors: [String]
     /// For an animal whose sound isn't in the curriculum.
     var playSound: String?
+
+    /// The App Store version has no videos, so their details are left out of it.
+    init(scene: SceneKind, color: Color, playLine: String, video: @autoclosure () -> Video? = nil, distractors: [String], playSound: String? = nil) {
+        self.scene = scene; self.color = color; self.playLine = playLine; self.distractors = distractors; self.playSound = playSound
+        #if !STORE
+        self.video = video()
+        #endif
+    }
 }
 
 /// What a lesson teaches. Each subject has its own trail on the home map.

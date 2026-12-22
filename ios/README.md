@@ -97,7 +97,12 @@ Debug builds can open any page directly with the launch arguments `-lesson 0 -pa
 
 New lessons only add words and pictures, so `check`, `pictures` for the new lessons and `games NewestLesson` are enough. Run all of `games` after changing how a kind of game works. The test positions are measured for an iPhone 17e simulator. In Xcode, Command-U runs the same tests one at a time, which takes about 15 minutes.
 
-## Before the App Store
+## The App Store version
 
-- Get written permission for the videos (Ms. Rachel, Sesame Street and the other channels), or replace them. The app streams them from YouTube and holds no copies, which is fine at home but not a license.
-- Check YouTube's embedding terms and Apple's Kids Category rules on third-party content.
+The project makes two apps from the same code:
+
+- **SummersSafari** is the family version, with the YouTube videos. Never submit it: we don't have the channels' permission.
+- **HelloPip** ("Hello Pip") is the App Store version. It has no videos, no web view and makes no network requests. Code that differs is inside `#if STORE`.
+
+The listing text, screenshots and web pages are in `store/`. To remake the screenshots, put raw 1320 x 2868 screens in `build/shots` and run `node store/screenshots.mjs`. Keep the store version free of ads, trackers and links outside the grown-ups area, because Apple's rules for the Kids Category apply to every update.
+

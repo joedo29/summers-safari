@@ -913,9 +913,13 @@ enum GameList {
             for r in l.step("interact")?.rounds ?? [] { r.choices.forEach { photo($0.media) } }
             l.step("learn")?.media?.forEach(photo); Library.extras[l.id]!.distractors.forEach(photo); photo(l.animal.lowercased())
             l.step("learn")?.soundEffect.map(sound)
+            #if STORE
+            if Library.extras[l.id]!.video?.youtubeID != nil { bad.append("\(l.animal) has a video") }
+            #else
             if let v = Library.extras[l.id]!.video {
                 if let a = v.start, let b = v.end, !(20...Video.longest).contains(b - a) { bad.append("\(l.animal) video clip is \(b - a) seconds") }
             } else { bad.append("\(l.animal) has no video") }
+            #endif
             // Every animal makes a sound when she taps it on the play page.
             let tapSound = Library.extras[l.id]!.playSound ?? l.step("learn")?.soundEffect
             if Subject.of(l.id) == .animals { if let t = tapSound { sound(t) } else { bad.append("\(l.animal) has no tap sound") } }

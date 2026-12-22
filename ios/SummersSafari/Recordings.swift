@@ -44,7 +44,7 @@ final class Recorder: ObservableObject {
         let mine = attempt
         guard await AVAudioApplication.requestRecordPermission() else {
             starting = false
-            problem = "The microphone is off for this app. Turn it on in Settings > Apps > Summer's Safari."
+            problem = "The microphone is off for this app. Turn it on in Settings > Apps > \(Bundle.main.name)."
             return
         }
         let r = await Self.open(draft)

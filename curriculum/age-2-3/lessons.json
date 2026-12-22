@@ -97,7 +97,7 @@
             "gentleFeedback": "That's a cup. Here's the lion, resting."
           }
         ],
-        "parentPrompt": "Ask: \"What does the lion say?\" Wait for her answer, any sound counts."
+        "parentPrompt": "Ask: \"What does the lion say?\" Wait for an answer, any sound counts."
       },
       {
         "type": "review",
@@ -605,7 +605,7 @@
             "gentleFeedback": "That's a shoe. Here's the duck!"
           }
         ],
-        "parentPrompt": "Ask: \"Where have you seen a duck?\" Tell her about one you remember."
+        "parentPrompt": "Ask: \"Where have you seen a duck?\" Talk about one you remember."
       },
       {
         "type": "review",
@@ -1681,7 +1681,7 @@
           "ladybug",
           "ladybug-flying"
         ],
-        "parentPrompt": "Tiptoe your fingers up her arm and say: \"Here comes the ladybug!\""
+        "parentPrompt": "Tiptoe your fingers up your child's arm and say: \"Here comes the ladybug!\""
       },
       {
         "type": "interact",
@@ -2909,7 +2909,7 @@
       "instructions": "At bath time, swim a washcloth fish through the water.",
       "say": "\"Swish, swish! Where is the fish going?\"",
       "minutes": 5,
-      "safety": "Stay within arm's reach the whole time she is near water."
+      "safety": "Stay within arm's reach the whole time your child is near water."
     }
   },
   {
@@ -3548,7 +3548,7 @@
       "instructions": "Put pillows on the floor as lily pads. Step or crawl from one to the next.",
       "say": "\"Little frog, can you get to the next one?\"",
       "minutes": 5,
-      "safety": "Use pillows that don't slide, and hold her hand."
+      "safety": "Use pillows that don't slide, and hold your child's hand."
     }
   },
   {
@@ -4632,7 +4632,7 @@
             "gentleFeedback": "That's the frog. Here's the pig!"
           }
         ],
-        "parentPrompt": "Ask: \"Why is the pig muddy?\" Tell her: mud keeps it cool."
+        "parentPrompt": "Ask: \"Why is the pig muddy?\" Then say: mud keeps it cool."
       },
       {
         "type": "review",
@@ -5129,7 +5129,7 @@
             "gentleFeedback": "That's the ladybug. Here's the cow!"
           }
         ],
-        "parentPrompt": "Ask: \"What does the cow eat?\" Tell her: \"Grass!\""
+        "parentPrompt": "Ask: \"What does the cow eat?\" Then say: \"Grass!\""
       },
       {
         "type": "review",
@@ -5784,7 +5784,7 @@
             "gentleFeedback": "That's the pig. Here's the shark!"
           }
         ],
-        "parentPrompt": "Ask: \"Where does the shark live?\" Tell her: \"In the water!\""
+        "parentPrompt": "Ask: \"Where does the shark live?\" Then say: \"In the water!\""
       },
       {
         "type": "review",
@@ -6942,7 +6942,7 @@
             "gentleFeedback": "That's the duck. Here's the gorilla!"
           }
         ],
-        "parentPrompt": "Ask: \"Where do you sleep?\" Tell her: \"Gorillas sleep in a nest.\""
+        "parentPrompt": "Ask: \"Where do you sleep?\" Then say: \"Gorillas sleep in a nest.\""
       },
       {
         "type": "review",
@@ -7522,7 +7522,7 @@
     "parentActivity": {
       "title": "Copy, parrot",
       "materials": [],
-      "instructions": "Say a word and let her copy it. Then copy a word or sound she makes.",
+      "instructions": "Say a word and let your child copy it. Then copy a word or sound your child makes.",
       "say": "\"Hello, parrot! Now I'll copy you.\"",
       "minutes": 5
     }
@@ -9249,7 +9249,7 @@
             "gentleFeedback": "That's the fish. Here's the rabbit!"
           }
         ],
-        "parentPrompt": "Ask: \"Where do many rabbits live?\" Tell her: \"In a burrow!\""
+        "parentPrompt": "Ask: \"Where do many rabbits live?\" Then say: \"In a burrow!\""
       },
       {
         "type": "review",
