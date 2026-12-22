@@ -60,7 +60,7 @@ struct VideoPage: View {
                     try? await Task.sleep(for: .milliseconds(150))
                     showPlayer = true
                     // If the phone won't start it by itself, uncover YouTube's own play button.
-                    try? await Task.sleep(for: .seconds(6))
+                    try? await Task.sleep(for: .seconds(20))
                     withAnimation { started = true }
                 }
                 GrownUpNote(text: "Sing and move along together. Tap the arrow to stop early.")
@@ -105,7 +105,7 @@ struct YouTubePlayer: UIViewRepresentable {
         <div id="p"></div>
         <script>
         const tell = m => webkit.messageHandlers.player.postMessage(m)
-        let ready = false, over = false, played = 0
+        let ready = false, over = false, played = 0, moving = false
         const finish = () => { if (!over) { over = true; tell('ended') } }
         setTimeout(() => ready || tell('failed'), 12000)
         function onYouTubeIframeAPIReady() {
@@ -115,8 +115,10 @@ struct YouTubePlayer: UIViewRepresentable {
                         // YouTube's own stop time can be missed, and a tap can start one of its suggestions,
                         // so watch the time in the video and the time spent playing.
                         setInterval(() => { if (e.target.getPlayerState() === 1) played += 0.25
+                          // It says it is playing before there is a picture, so wait until time has moved.
+                          if (!moving && e.target.getCurrentTime() > \(video.start ?? 0) + 0.5 && played >= 0.5) { moving = true; tell('playing') }
                           if (e.target.getCurrentTime() >= \(video.stop) || played > \(video.stop - (video.start ?? 0) + 8)) { e.target.pauseVideo(); finish() } }, 250) },
-                      onStateChange: e => { if (e.data === 1) tell('playing'); if (e.data === 0) finish() },
+                      onStateChange: e => { if (e.data === 0) finish() },
                       onError: e => tell('failed ' + e.data) } })
         }
         </script>

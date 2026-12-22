@@ -265,7 +265,8 @@ class WholeLesson: Play {
         for _ in 0..<20 {
             let button = app.buttons.matching(NSPredicate(format: "label IN {'Next', 'Finish'}")).firstMatch
             let start = Date()
-            while !(button.exists && button.isEnabled && button.isHittable) {
+            // It grows from almost nothing, and asking about it before then is an error.
+            while !(button.exists && button.isEnabled && button.frame.width > 60 && button.isHittable) {
                 XCTAssertLessThan(Date().timeIntervalSince(start), 100, "the arrow never came")
                 sleep(3)
                 if app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Can you find' OR label BEGINSWITH 'Where ' OR label BEGINSWITH 'Which '")).firstMatch.exists, !button.isEnabled {
