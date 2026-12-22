@@ -1,7 +1,7 @@
 import AVFoundation
 import CryptoKit
 
-/// A parent's own takes of Pip's lines. They stay on this phone.
+/// A parent's own takes of Pip's lines. They stay on this device.
 enum Recordings {
     private static let folder: URL = {
         let url = URL.applicationSupportDirectory.appending(path: "voice", directoryHint: .isDirectory)
@@ -85,7 +85,7 @@ final class Recorder: ObservableObject {
         do {
             if FileManager.default.fileExists(atPath: place.path) { _ = try FileManager.default.replaceItemAt(place, withItemAt: draft) }
             else { try FileManager.default.moveItem(at: draft, to: place) }
-        } catch { problem = "That couldn't be saved. The phone may be full." }
+        } catch { problem = "That couldn't be saved. The device may be full." }
     }
 
     func cancel() {

@@ -7,13 +7,15 @@
 #   ./test.sh games Tapping      Just one group (Drawing, Dragging, Tapping, Choosing, WholeLesson, NewestLesson, Home),
 #   ./test.sh games Tapping/testHatch   or just one game.
 #
+# To play the games on an iPad: MODEL="iPad Air 11-inch (M4)" WORKERS=4 ./test.sh games
+#
 # Adding lessons only adds words and pictures, so `check` and `pictures` for the new lessons are
 # enough, plus `games NewestLesson`. Run all of `games` after changing how a kind of game works.
 set -eo pipefail
 cd "$(dirname "$0")"
 export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
 APP=com.joedo29.summerssafari
-MODEL="iPhone 17e"
+MODEL=${MODEL:-iPhone 17e}
 
 # The simulator, by name; extra ones for pictures are made once and kept.
 sim() {
@@ -57,12 +59,12 @@ games)
   U=$(sim "$MODEL"); log=build/games.log
   # caffeinate: a Mac that sleeps makes the games time out.
   caffeinate -is xcodebuild test -project SummersSafari.xcodeproj -scheme SummersSafari -destination "id=$U" -derivedDataPath build \
-    -parallel-testing-enabled YES -parallel-testing-worker-count 6 "${only[@]}" >$log 2>&1 || true
+    -parallel-testing-enabled YES -parallel-testing-worker-count ${WORKERS:-6} "${only[@]}" >$log 2>&1 || true
   # Simulators write at the same time, so a result can start mid-line.
   count() { grep -oE "case '[A-Za-z]+\.test[A-Za-z]+\(\)' $1" $log | sort -u | wc -l | tr -d ' '; }
   grep -oE "case '[A-Za-z]+\.test[A-Za-z]+\(\)' failed.*| error: .*" $log | grep -v "xcrun: error" | sed -E "s/ on 'Clone.*\(/ (/" | sort -u || true
   echo "$(count passed) passed, $(count failed) failed. The full log is ios/$log"
   [ "$(count failed)" = 0 ] && ! grep -qE "BUILD FAILED|TEST FAILED" $log
   ;;
-*) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+*) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

@@ -1,7 +1,7 @@
 import XCTest
 
 /// Opens one game of each kind, plays it to the end with real taps and drags,
-/// and checks that Pip says the last line. Run on an iPhone 17e simulator.
+/// and checks that Pip says the last line. Run on an iPhone 17e or an iPad simulator.
 class Play: XCTestCase {
     var app: XCUIApplication!
 
@@ -12,12 +12,18 @@ class Play: XCTestCase {
         app.launch()
         sleep(8) // Pip asks first.
     }
-    /// The game area, from 0 to 1 each way.
-    let box = CGRect(x: 20, y: 242, width: 350, height: 468)
+    /// How much an iPad scales the page up, and the game area's size on the page before that.
+    lazy var fit: Double = { let s = app.frame.size; return app.windows.firstMatch.horizontalSizeClass == .compact ? 1 : min(s.height / 844, s.width / 390) }()
+    lazy var bw = fit == 1 ? 350 : min(600, app.frame.width / fit - 40)
+    lazy var bh = fit == 1 ? 468 : 844 - 24 / fit - 195 - 100 - 20 / fit
+    var puzzleSide: Double { min(bw, (bh - 34) / 1.225) }
+    /// The game area on the screen.
+    lazy var box = fit == 1 ? CGRect(x: 20, y: 242, width: 350, height: 468)
+        : CGRect(x: app.frame.width / 2 - bw * fit / 2, y: 24 + 195 * fit, width: bw * fit, height: bh * fit)
     func at(_ x: Double, _ y: Double) -> XCUICoordinate {
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: box.minX + x * box.width, dy: box.minY + y * box.height))
     }
-    func points(_ x: Double, _ y: Double) -> XCUICoordinate { at(x / box.width, y / box.height) }
+    func points(_ x: Double, _ y: Double) -> XCUICoordinate { at(x / bw, y / bh) }
     func drag(_ a: XCUICoordinate, _ b: XCUICoordinate) { a.press(forDuration: 0.05, thenDragTo: b, withVelocity: 500, thenHoldForDuration: 0.05) }
     func said(_ text: String) -> Bool { app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.exists }
     func expect(_ text: String, within: TimeInterval = 6) {
@@ -27,7 +33,7 @@ class Play: XCTestCase {
     /// Where it is right now; things that float or pop up may be gone a moment later.
     func middle(_ e: XCUIElement) -> XCUICoordinate { spot(e.frame) }
     func spot(_ f: CGRect) -> XCUICoordinate {
-        let safe = f.midX.isFinite && f.midY.isFinite ? CGVector(dx: f.midX, dy: f.midY) : CGVector(dx: 195, dy: 235)
+        let safe = f.midX.isFinite && f.midY.isFinite ? CGVector(dx: f.midX, dy: f.midY) : CGVector(dx: box.midX, dy: box.minY)
         return app.coordinate(withNormalizedOffset: .zero).withOffset(safe)
     }
     func follow(_ n: Int, _ p: (Double) -> CGPoint) {
@@ -40,24 +46,26 @@ class Play: XCTestCase {
             drag(middle(from), middle(to)); sleep(1)
         }
     }
-    func dots(_ p: [(Double, Double)]) { for d in p { points(175 + (d.0 - 0.5) * 274, 234 + (d.1 - 0.5) * 274).tap(); usleep(400_000) } }
+    func dots(_ p: [(Double, Double)]) { for d in p { points(bw / 2 + (d.0 - 0.5) * (min(bw, bh) - 76), bh / 2 + (d.1 - 0.5) * (min(bw, bh) - 76)).tap(); usleep(400_000) } }
 }
 
 final class Drawing: Play {
 
     func testPath() {
         open(0, 0)
-        follow(16) { u in CGPoint(x: 175 - cos(.pi * 2 * u) * 123, y: 52 + u * 364) }
+        follow(16) { u in CGPoint(x: bw / 2 - cos(.pi * 2 * u) * (bw / 2 - 52), y: 52 + u * (bh - 104)) }
         expect("The lion is home!")
     }
     func testTraceCircle() {
         open(11, 4)
-        follow(20) { u in let a = (u * 360 - 90) * .pi / 180; return CGPoint(x: 175 + cos(a) * 123, y: 234 + sin(a) * 123) }
+        let r = min(bw, bh) / 2 - 52
+        follow(20) { u in let a = (u * 360 - 90) * .pi / 180; return CGPoint(x: bw / 2 + cos(a) * r, y: bh / 2 + sin(a) * r) }
         expect("Good flying")
     }
     func testTraceSpiral() {
         open(4, 4)
-        follow(30) { u in let k = (1 - 0.96 * u).squareRoot(), a = (k * 720 - 90) * .pi / 180; return CGPoint(x: 175 + cos(a) * 123 * k, y: 234 + sin(a) * 123 * k) }
+        let r = min(bw, bh) / 2 - 52
+        follow(30) { u in let k = (1 - 0.96 * u).squareRoot(), a = (k * 720 - 90) * .pi / 180; return CGPoint(x: bw / 2 + cos(a) * r * k, y: bh / 2 + sin(a) * r * k) }
         expect("All curled up")
     }
     func testDots() {
@@ -67,7 +75,7 @@ final class Drawing: Play {
     }
     func testPaint() {
         open(7, 6)
-        for i in 0..<14 { if i == 5 { app.buttons["Color 5"].tap() }; let y = 60 + Double(i % 7) * 40; drag(points(40, y), points(310, y + 10)) }
+        for i in 0..<14 { if i == 5 { app.buttons["Color 5"].tap() }; let y = 60 + Double(i % 7) * 40; drag(points(bw / 2 - 135, y), points(bw / 2 + 135, y + 10)) }
         expect("never saw a cow like that")
     }
     func testWipe() {
@@ -91,14 +99,14 @@ final class Drawing: Play {
 final class Dragging: Play {
     func testFeed() {
         open(6, 1)
-        drag(points(70, 406), points(175, 160)); sleep(1)
-        points(175, 406).tap(); sleep(1); points(280, 406).tap()
+        drag(points(bw * 0.2, bh - 62), points(bw / 2, 160)); sleep(1)
+        points(bw / 2, bh - 62).tap(); sleep(1); points(bw * 0.8, bh - 62).tap()
         expect("The pig loves apples")
     }
     func testPuzzle() {
         open(5, 6)
-        let half = 175.0
-        for i in 0..<4 { drag(middle(app.descendants(matching: .any)["Puzzle piece \(i + 1)"]), points(half * (Double(i % 2) + 0.5), half * (Double(i / 2) + 0.5))); sleep(1) }
+        let side = puzzleSide, half = side / 2, left = (bw - side) / 2
+        for i in 0..<4 { drag(middle(app.descendants(matching: .any)["Puzzle piece \(i + 1)"]), points(left + half * (Double(i % 2) + 0.5), half * (Double(i / 2) + 0.5))); sleep(1) }
         expect("Swim, turtle, swim")
     }
     func testSort() {
@@ -112,11 +120,11 @@ final class Dragging: Play {
     func testMatch() { open(10, 3); join([("parrot", "🌳"), ("fish", "🌊"), ("rabbit", "🕳️")], shadows: false); expect("Everyone is home") }
     func testOrder() {
         open(5, 4)
-        let big = 161.0, gap = (350 - big * 2.1) / 4, sizes = [0.42, 0.68, 1.0]
+        let big = min(bw * 0.46, bh * 0.42), gap = (bw - big * 2.1) / 4, sizes = [0.42, 0.68, 1.0]
         for (i, n) in ["Small", "Medium", "Big"].enumerated() {
             let e = app.descendants(matching: .any)[n].firstMatch
             let x = sizes.prefix(i).reduce(0, +) * big + gap * Double(i + 1) + sizes[i] * big / 2
-            drag(middle(e), points(x, 468 * 0.47 - sizes[i] * big / 2)); sleep(1)
+            drag(middle(e), points(x, bh * 0.47 - sizes[i] * big / 2)); sleep(1)
         }
         expect("all in a row")
     }
@@ -127,7 +135,7 @@ final class Dragging: Play {
     }
     func testSticker() {
         open(5, 3)
-        for i in 0..<5 { let x = 350 * (Double(i) + 0.5) / 5; i % 2 == 0 ? drag(points(x, 406), points(60 + 55 * Double(i), 120)) : points(x, 406).tap(); usleep(500_000) }
+        for i in 0..<5 { let x = bw * (Double(i) + 0.5) / 5; i % 2 == 0 ? drag(points(x, bh - 44), points(bw / 2 - 115 + 55 * Double(i), 120)) : points(x, bh - 44).tap(); usleep(500_000) }
         expect("What a fancy turtle")
     }
 }
@@ -136,7 +144,7 @@ final class Tapping: Play {
     func testPop() {
         open(1, 0)
         for _ in 0..<60 where !said("Pop, pop, pop") {
-            for n in ["duck", "🐥"] { if let f = all(n).map(\.frame).first(where: { $0.midY > 290 && $0.midY < 690 }) { spot(f).tap() } }
+            for n in ["duck", "🐥"] { if let f = all(n).map(\.frame).first(where: { $0.midY > box.minY + 48 * fit && $0.midY < box.maxY - 20 * fit }) { spot(f).tap() } }
         }
         expect("Pop, pop, pop")
     }
@@ -153,7 +161,7 @@ final class Tapping: Play {
     func testMemory() {
         open(6, 5)
         var names: [Int: String] = [:]
-        func spot(_ i: Int) -> XCUICoordinate { let s = 148.0; return points(175 + (i % 2 == 0 ? -1 : 1) * (s / 2 + 6), 234 + Double(i / 2 - 1) * (s + 12)) }
+        func spot(_ i: Int) -> XCUICoordinate { let s = min((bw - 12) / 2, (bh - 24) / 3); return points(bw / 2 + (i % 2 == 0 ? -1 : 1) * (s / 2 + 6), bh / 2 + Double(i / 2 - 1) * (s + 12)) }
         // Learn the cards two at a time, then match them.
         for k in stride(from: 0, to: 6, by: 2) {
             for i in [k, k + 1] {
@@ -171,7 +179,7 @@ final class Tapping: Play {
     }
     func testCount() {
         open(1, 3)
-        for p in [(0.2, 0.16), (0.78, 0.2), (0.5, 0.45), (0.18, 0.76)] { points(p.0 * 350, p.1 * 368).tap(); usleep(500_000) }
+        for p in [(0.2, 0.16), (0.78, 0.2), (0.5, 0.45), (0.18, 0.76)] { points(p.0 * bw, p.1 * (bh - 100)).tap(); usleep(500_000) }
         expect("How many?", within: 8)
         app.buttons["5"].tap(); expect("count them again")
         app.buttons["4"].tap(); expect("Four ducks!")
@@ -181,7 +189,7 @@ final class Tapping: Play {
         for _ in 0..<60 where !said("full tummy") {
             let f = app.descendants(matching: .any)["🐟"].firstMatch
             // The fish goes away after the last catch, so look once instead of checking and then reading.
-            if let x = try? f.snapshot().frame.midX, x.isFinite { points(x - 20, 400).tap() }
+            if let x = try? f.snapshot().frame.midX, x.isFinite { points((x - box.minX) / fit, bh - 68).tap() }
         }
         expect("full tummy")
     }
@@ -319,14 +327,14 @@ final class Replaying: Play {
     /// Pip's last words are "One!", but asking again gives the instructions.
     func testReplayInGame() {
         open(1, 3)
-        points(ducks[0].0 * 350, ducks[0].1 * 368).tap(); expect("One!"); sleep(2)
+        points(ducks[0].0 * bw, ducks[0].1 * (bh - 100)).tap(); expect("One!"); sleep(2)
         speaker.tap(); expect("How many")
         XCTAssertFalse(said("One!"))
     }
     /// After she has counted them all, the question is how many, not how to count.
     func testReplayCurrentQuestion() {
         open(1, 3)
-        for p in ducks { points(p.0 * 350, p.1 * 368).tap(); usleep(500_000) }
+        for p in ducks { points(p.0 * bw, p.1 * (bh - 100)).tap(); usleep(500_000) }
         expect("How many?", within: 8); sleep(2)
         app.buttons["5"].tap(); expect("count them again"); sleep(3)
         speaker.tap()

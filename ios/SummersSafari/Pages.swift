@@ -21,7 +21,7 @@ struct Caption: View {
                 .frame(maxWidth: .infinity)
         }
         .padding(.leading, replay == nil ? 20 : 12).padding(.trailing, replay == nil ? 20 : 16).padding(.vertical, 14)
-        .frame(maxWidth: .infinity).frame(height: height)
+        .frame(maxWidth: 600).frame(height: height)
         .background(.white, in: RoundedRectangle(cornerRadius: 26))
         .scaleEffect(pressed ? 0.95 : 1)
         .contentShape(Rectangle())
@@ -280,28 +280,34 @@ struct AskPage: View {
     @State private var picked: Lesson.Choice?
     @State private var nudge = false
     @State private var words: String?
+    @Environment(\.page) private var shape
 
     var body: some View {
         VStack(spacing: 14) {
             Caption(text: words ?? round.prompt) { voice.again(words ?? round.prompt) }
-            ForEach(choices) { choice in
-                Button { pick(choice) } label: {
-                    Picture(name: choice.media)
-                        .modifier(Framed())
-                        .overlay {
-                            if picked != nil, choice.correct {
-                                RoundedRectangle(cornerRadius: 36).strokeBorder(Color(hex: 0x47B85A), lineWidth: 11)
+            let row = shape == .wide ? AnyLayout(HStackLayout(spacing: 22)) : AnyLayout(VStackLayout(spacing: 14))
+            row {
+                ForEach(choices) { choice in
+                    Button { pick(choice) } label: {
+                        Picture(name: choice.media)
+                            .modifier(Framed())
+                            .overlay {
+                                if picked != nil, choice.correct {
+                                    RoundedRectangle(cornerRadius: 36).strokeBorder(Color(hex: 0x47B85A), lineWidth: 11)
+                                }
                             }
-                        }
-                        .contentShape(Rectangle())
+                            .aspectRatio(shape == .phone ? nil : shape == .wide ? 1 : 1.8, contentMode: .fit)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(Squish())
+                    .disabled(picked != nil)
+                    .scaleEffect(scale(choice))
+                    .opacity(picked != nil && !choice.correct ? 0.45 : 1)
+                    .rotationEffect(.degrees(nudge && choice.correct && picked == nil ? 2.5 : 0))
+                    .transition(.scale(scale: 0.2).combined(with: .opacity))
                 }
-                .buttonStyle(Squish())
-                .disabled(picked != nil)
-                .scaleEffect(scale(choice))
-                .opacity(picked != nil && !choice.correct ? 0.45 : 1)
-                .rotationEffect(.degrees(nudge && choice.correct && picked == nil ? 2.5 : 0))
-                .transition(.scale(scale: 0.2).combined(with: .opacity))
             }
+            .frame(maxHeight: .infinity)
             if let parent { GrownUpNote(text: parent) }
         }
         .task {

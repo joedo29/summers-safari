@@ -18,6 +18,7 @@ struct HomeView: View {
     /// The lessons on screen. A class, so scrolling doesn't redraw the map.
     private final class Seen { var ids: Set<String> = [] }
     @Environment(\.accessibilityReduceMotion) private var still
+    @Environment(\.fit) private var fit
 
     var body: some View {
         GeometryReader { screen in
@@ -37,9 +38,9 @@ struct HomeView: View {
                         }
                         ForEach(map.stops, id: \.lesson.id) { stop in
                             stopView(stop, met: done.contains(stop.lesson.id), next: stop.lesson.id == upNext).frame(width: 190, height: 200)
-                                .onGeometryChange(for: Bool.self) { [height = screen.size.height] in
+                                .onGeometryChange(for: Bool.self) { [height = screen.size.height, fit] in
                                     // Not behind the bar at the top or the buttons at the bottom.
-                                    let y = $0.frame(in: .global).midY
+                                    let y = $0.frame(in: .global).midY / fit
                                     return y > 170 && y < height - 90
                                 } action: { if $0 { seen.ids.insert(stop.lesson.id) } else { seen.ids.remove(stop.lesson.id) } }.place(stop.point, 190, 200).id(stop.lesson.id)
                         }
@@ -69,7 +70,7 @@ struct HomeView: View {
                 }
             }
             .overlay(alignment: .top) { topBar.padding(.horizontal, 16).padding(.top, 6) }
-            .overlay(alignment: .bottom) { dock.padding(.horizontal, 14).padding(.bottom, 4) }
+            .overlay(alignment: .bottom) { dock.frame(maxWidth: 540).padding(.horizontal, 14).padding(.bottom, 4) }
         }
         .background(Color.cream)
         .task {
@@ -83,12 +84,14 @@ struct HomeView: View {
             }
         }
         .fullScreenCover(item: $playing) { visit in
-            LessonView(visit, startAt: visit.atEnd ? visit.lesson.pages(visit.games).count - 1 : 0) { done in
-                if done {
-                    finished = (met.filter { $0 != visit.lesson.id } + [visit.lesson.id]).map { $0 + " " }.joined()
-                    returns += 1
+            FitScreen {
+                LessonView(visit, startAt: visit.atEnd ? visit.lesson.pages(visit.games).count - 1 : 0) { done in
+                    if done {
+                        finished = (met.filter { $0 != visit.lesson.id } + [visit.lesson.id]).map { $0 + " " }.joined()
+                        returns += 1
+                    }
+                    playing = nil
                 }
-                playing = nil
             }
         }
     }
@@ -290,19 +293,21 @@ struct MapLayout {
             groups[scene, default: []].append(lesson)
         }
         var y = top, lane = 0
+        // On a wide screen the trail stays in the middle, so the next lesson is never far away.
+        let trail = min(width, 640), left = (width - trail) / 2
         for (b, scene) in scenes.enumerated() {
             let lessons = groups[scene]!
             let bandTop = b == 0 ? 0 : y
             let start = b == 0 ? top : y
             for (k, lesson) in lessons.enumerated() {
-                let x = width * Self.lanes[lane % Self.lanes.count]
+                let x = left + trail * Self.lanes[lane % Self.lanes.count]
                 stops.append(Stop(lesson: lesson, point: CGPoint(x: x, y: start + Self.header + Self.step * CGFloat(k) + 30), index: stops.count))
                 lane += 1
             }
             let bottom = start + Self.header + Self.step * CGFloat(lessons.count) + Self.footer
             // The label sits on the side the first animal isn't on.
             let first = stops[stops.count - lessons.count].point.x
-            places.append(Band(place: subject == .animals ? .of(scene) : .of(subject), scene: scene, top: start, height: bottom - bandTop, labelX: first < width / 2 ? width * 0.7 : width * 0.3))
+            places.append(Band(place: subject == .animals ? .of(scene) : .of(subject), scene: scene, top: start, height: bottom - bandTop, labelX: left + trail * (first < width / 2 ? 0.7 : 0.3)))
             y = bottom
         }
         // Room for the subject buttons at the bottom.
@@ -331,7 +336,14 @@ private struct MapBackground: View {
                     shape.closeSubpath()
                 }
                 g.fill(shape, with: .color(Color(hex: band.place.ground)))
-                decorate(g, band, size.width)
+                // A wide screen has room for more things on both sides.
+                let far = band.labelX > size.width / 2
+                decorate(g, band, size.width, at: far ? 0.08 : 0.92, down: 0.62)
+                if size.width > 800 {
+                    decorate(g, band, size.width, at: far ? 0.9 : 0.1, down: 0.3)
+                    // The playroom's balloons are always at the top, so one set is enough.
+                    if band.scene != .playroom { decorate(g, band, size.width, at: far ? 0.84 : 0.16, down: 0.8) }
+                }
             }
             // The trail joins every animal, from place to place.
             let points = map.stops.map(\.point)
@@ -349,9 +361,8 @@ private struct MapBackground: View {
     }
 
     /// One or two simple things, at the edges, so the trail stays clear.
-    private func decorate(_ g: GraphicsContext, _ band: MapLayout.Band, _ w: CGFloat) {
-        let left = band.labelX > w / 2 ? 0.08 : 0.92
-        let x = w * left, y = band.top + band.height * 0.62
+    private func decorate(_ g: GraphicsContext, _ band: MapLayout.Band, _ w: CGFloat, at side: CGFloat, down: CGFloat) {
+        let x = w * side, y = band.top + band.height * down
         switch band.scene {
         case .savanna:
             g.fill(Path(ellipseIn: CGRect(x: -22, y: band.top + band.height * 0.08 + 60, width: 70, height: 70)), with: .color(.sun))

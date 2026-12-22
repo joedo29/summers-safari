@@ -599,6 +599,7 @@ private struct SortGame: View {
 private struct ListenGame: View {
     let kit: Kit
     let rounds: [ListenRound]
+    @Environment(\.page) private var shape
     @State private var index = 0
     @State private var choices: [String] = []
     @State private var wrong: Set<String> = []
@@ -618,18 +619,23 @@ private struct ListenGame: View {
                     .overlay(Capsule().strokeBorder(.white, lineWidth: 5))
             }
             .buttonStyle(Squish()).accessibilityLabel("Hear it again").disabled(!kit.asked || found)
-            ForEach(choices, id: \.self) { name in
-                let right = name == round.animal
-                Button { choose(name) } label: {
-                    Picture(name: name).modifier(Framed())
-                        .overlay { if found, right { RoundedRectangle(cornerRadius: 36).strokeBorder(Color(hex: 0x47B85A), lineWidth: 11) } }
-                        .contentShape(Rectangle())
+            let row = shape == .phone ? AnyLayout(VStackLayout(spacing: 14)) : AnyLayout(HStackLayout(spacing: 22))
+            row {
+                ForEach(choices, id: \.self) { name in
+                    let right = name == round.animal
+                    Button { choose(name) } label: {
+                        Picture(name: name).modifier(Framed())
+                            .overlay { if found, right { RoundedRectangle(cornerRadius: 36).strokeBorder(Color(hex: 0x47B85A), lineWidth: 11) } }
+                            .aspectRatio(shape == .phone ? nil : 1, contentMode: .fit)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(Squish())
+                    .opacity(wrong.contains(name) || (found && !right) ? 0.4 : 1)
+                    .scaleEffect(wrong.contains(name) ? 0.88 : 1)
+                    .disabled(!kit.asked || found || wrong.contains(name))
                 }
-                .buttonStyle(Squish())
-                .opacity(wrong.contains(name) || (found && !right) ? 0.4 : 1)
-                .scaleEffect(wrong.contains(name) ? 0.88 : 1)
-                .disabled(!kit.asked || found || wrong.contains(name))
             }
+            .frame(maxHeight: .infinity)
         }
         .frame(width: kit.size.width, height: kit.size.height)
         .onAppear { deal() }

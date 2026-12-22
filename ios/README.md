@@ -97,6 +97,10 @@ Debug builds can open any page directly with the launch arguments `-lesson 0 -pa
 
 New lessons only add words and pictures, so `check`, `pictures` for the new lessons and `games NewestLesson` are enough. Run all of `games` after changing how a kind of game works. The test positions are measured for an iPhone 17e simulator. In Xcode, Command-U runs the same tests one at a time, which takes about 15 minutes.
 
+## iPad and Mac
+
+The same app runs on iPhone, iPad and Macs with Apple silicon (as "Designed for iPad"). Screens are designed for a page 844 points tall; `FitScreen.swift` scales that page up on a bigger screen. Use the `page` environment value where a wide or tall page needs a different layout, and never read the real screen size. To play the games on an iPad: `MODEL="iPad Air 11-inch (M4)" WORKERS=4 ./test.sh games`.
+
 ## The App Store version
 
 The project makes two apps from the same code:
@@ -104,5 +108,5 @@ The project makes two apps from the same code:
 - **SummersSafari** is the family version, with the YouTube videos. Never submit it: we don't have the channels' permission.
 - **HelloPip** ("Hello Pip") is the App Store version. It has no videos, no web view and makes no network requests. Code that differs is inside `#if STORE`.
 
-The listing text, screenshots and web pages are in `store/`. To remake the screenshots, put raw 1320 x 2868 screens in `build/shots` and run `node store/screenshots.mjs`. Keep the store version free of ads, trackers and links outside the grown-ups area, because Apple's rules for the Kids Category apply to every update.
+The listing text, screenshots and web pages are in `store/`. To remake the screenshots, put raw 1320 x 2868 screens in `build/shots` (or 2064 x 2752 in `build/shots-ipad`) and run `node store/screenshots.mjs`. Keep the store version free of ads, trackers and links outside the grown-ups area, because Apple's rules for the Kids Category apply to every update.
 

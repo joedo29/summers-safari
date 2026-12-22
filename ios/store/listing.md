@@ -8,6 +8,8 @@
 | SKU | hellopip-1 |
 | Category | Education. Made for Kids: ages 5 and under |
 | Price | Free |
+| Devices | iPhone, iPad and Mac with Apple silicon (leave "Make this app available on Mac" on) |
+| Screenshots | `screenshots` (iPhone 6.9"), `screenshots-ipad` (iPad 13") |
 | Privacy | Data not collected |
 | Age rating | Answer "None" or "No" to every question, giving 4+ |
 | Privacy policy | https://joedo29.github.io/hello-pip/privacy.html |
@@ -41,6 +43,7 @@ MADE FOR PARENTS TO TRUST
 • No purchases or subscriptions
 • No accounts, and no information collected
 • Works without the internet
+• Fits iPhone, iPad and Mac
 • The grown-ups area is behind a sum
 
 READ IT IN YOUR OWN VOICE

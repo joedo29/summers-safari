@@ -62,8 +62,8 @@ struct VoiceSettings: View {
                 #endif
                 Section {
                     learned
-                } header: { Text("Teach the phone your voice") } footer: {
-                    Text("Your iPhone learns your voice from a few minutes of reading, then Pip uses it for every line, including lessons added later. The learning happens on this phone. Each parent can do this on their own phone.")
+                } header: { Text("Teach Pip your voice") } footer: {
+                    Text("Your device learns your voice from a few minutes of reading, then Pip uses it for every line, including lessons added later. The learning happens on this device. Each parent can do this on their own device.")
                 }
                 Section {
                     ForEach(Library.lessons) { lesson in
@@ -77,7 +77,7 @@ struct VoiceSettings: View {
             }
             .navigationTitle("Grown-ups")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-            .confirmationDialog("Erase every line you recorded on this phone? This can't be undone.", isPresented: $erasing, titleVisibility: .visible) {
+            .confirmationDialog("Erase every line you recorded on this device? This can't be undone.", isPresented: $erasing, titleVisibility: .visible) {
                 Button("Erase recordings", role: .destructive) { Recordings.deleteAll(); changes += 1 }
             }
         }
@@ -89,7 +89,7 @@ struct VoiceSettings: View {
 
     @ViewBuilder private var learned: some View {
         if status == .unsupported {
-            Text("This device can't learn a voice. It needs an iPhone 12 or newer. You can still read the lines yourself below.")
+            Text("This device can't learn a voice. It needs an iPhone 12 or newer, or a recent iPad or Mac. You can still read the lines yourself below.")
         } else if !mine.isEmpty {
             Picker("Pip speaks with", selection: $chosen) {
                 Text("Pip's own voice").tag("")
@@ -102,7 +102,7 @@ struct VoiceSettings: View {
         } else {
             step(1, "Open the Settings app, then Accessibility, then Personal Voice.")
             step(2, "Tap Create a Personal Voice and read the sentences it shows you. A quiet room works best.")
-            step(3, "Wait for the notification that your voice is ready. Keep the phone charging.")
+            step(3, "Wait for the notification that your voice is ready. Keep the device charging.")
             step(4, "On that same screen, turn on Allow Apps to Request to Use.")
             if status == .denied {
                 Text("This app isn't allowed to use your voice yet. Check step 4, then allow \(Bundle.main.name) on that screen.").foregroundStyle(.red)

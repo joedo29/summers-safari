@@ -99,6 +99,15 @@ struct LessonView: View {
         _index = State(initialValue: startAt)
     }
 
+    @Environment(\.page) private var shape
+    private var columns: Bool {
+        guard shape == .wide else { return false }
+        switch pages[index] {
+        case .ask: return true
+        case .game(let game): if case .listen = game.kind { return true } else { return false }
+        default: return false
+        }
+    }
     private var extras: LessonExtras { Library.extras[lesson.id]! }
 
     var body: some View {
@@ -113,7 +122,9 @@ struct LessonView: View {
                     .id(index)
                     .transition(.asymmetric(insertion: .move(edge: goingBack ? .leading : .trailing).combined(with: .opacity),
                                             removal: .move(edge: goingBack ? .trailing : .leading).combined(with: .opacity)))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    // Wide enough for three pictures side by side; everything else stays in a column.
+                    .frame(maxWidth: columns ? 1000 : 600, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity)
                 ZStack {
                     nextButton
                     HStack { backButton; Spacer() }
