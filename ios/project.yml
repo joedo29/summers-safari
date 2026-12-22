@@ -5,20 +5,20 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1"
+    # Both apps share these. release.sh raises them.
+    MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
 configFiles:
   Debug: Signing.xcconfig
   Release: Signing.xcconfig
-targets:
-  SummersSafari:
+targetTemplates:
+  # Everything both apps have. Add new pictures, sounds and lessons here, so neither app misses them.
+  App:
     type: application
     platform: iOS
     sources:
-      - SummersSafari
       # Shared with the web app, so lessons and pictures live in one place.
-      - { path: ../public/photos, type: folder, buildPhase: resources }
       - { path: ../public/sounds, type: folder, buildPhase: resources }
       - { path: ../curriculum/age-2-3/lessons.json, buildPhase: resources }
       # Only in this app so far.
@@ -27,7 +27,6 @@ targets:
       - { path: PipVoice, type: folder, buildPhase: resources }
       # Drawn in one 3D toy style; the app looks here first.
       - { path: Cartoon, type: folder, buildPhase: resources }
-      - { path: Cute, type: folder, buildPhase: resources }
       - { path: Cutouts, type: folder, buildPhase: resources }
       - { path: Sounds/dinosaur-stomp.mp3, buildPhase: resources }
       - { path: Sounds/butterfly-flutter.mp3, buildPhase: resources }
@@ -54,13 +53,10 @@ targets:
       - { path: Sounds/squirrel-crunch.mp3, buildPhase: resources }
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.summerssafari
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
     info:
-      path: SummersSafari/Info.plist
       properties:
-        CFBundleDisplayName: Summer's Safari
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
@@ -69,78 +65,57 @@ targets:
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UIUserInterfaceStyle: Light
         ITSAppUsesNonExemptEncryption: false
-
-  # The App Store version: no videos, no internet, a different name. Summer keeps the one above.
-  HelloPip:
-    type: application
+  # Plays one game of every kind, the way a finger would.
+  Tests:
+    type: bundle.ui-testing
     platform: iOS
+    sources: [PlayTests]
+targets:
+  # The family version, with the videos. Never submit it to the App Store.
+  SummersSafari:
+    templates: [App]
+    sources:
+      - SummersSafari
+      - { path: ../public/photos, type: folder, buildPhase: resources }
+      - { path: Cute, type: folder, buildPhase: resources }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.summerssafari
+    info:
+      path: SummersSafari/Info.plist
+      properties:
+        CFBundleDisplayName: Summer's Safari
+
+  # The App Store version: no videos, no internet, a different name.
+  HelloPip:
+    templates: [App]
     sources:
       - { path: SummersSafari, excludes: [VideoPage.swift, Info.plist] }
-      - { path: ../public/sounds, type: folder, buildPhase: resources }
-      - { path: ../curriculum/age-2-3/lessons.json, buildPhase: resources }
-      # Only in this app so far.
-      - { path: more-lessons.json, buildPhase: resources }
-      - { path: Art, type: folder, buildPhase: resources }
-      - { path: PipVoice, type: folder, buildPhase: resources }
-      # Drawn in one 3D toy style; the app looks here first.
-      - { path: Cartoon, type: folder, buildPhase: resources }
-      - { path: Cutouts, type: folder, buildPhase: resources }
-      - { path: Sounds/dinosaur-stomp.mp3, buildPhase: resources }
-      - { path: Sounds/butterfly-flutter.mp3, buildPhase: resources }
-      - { path: Sounds/fish-bubbles.mp3, buildPhase: resources }
-      - { path: Sounds/giraffe-munch.mp3, buildPhase: resources }
-      - { path: Sounds/gorilla-drum.mp3, buildPhase: resources }
-      - { path: Sounds/ladybug-buzz.mp3, buildPhase: resources }
-      - { path: Sounds/octopus-bloop.mp3, buildPhase: resources }
-      - { path: Sounds/panda-tumble.mp3, buildPhase: resources }
-      - { path: Sounds/penguin-slide.mp3, buildPhase: resources }
-      - { path: Sounds/rabbit-boing.mp3, buildPhase: resources }
-      - { path: Sounds/shark-swish.mp3, buildPhase: resources }
-      - { path: Sounds/turtle-wiggle.mp3, buildPhase: resources }
-      - { path: Sounds/zebra-gallop.mp3, buildPhase: resources }
-      - { path: Sounds/crab-click.mp3, buildPhase: resources }
-      - { path: Sounds/crocodile-snap.mp3, buildPhase: resources }
-      - { path: Sounds/dolphin-whistle.mp3, buildPhase: resources }
-      - { path: Sounds/flamingo-honk.mp3, buildPhase: resources }
-      - { path: Sounds/hippo-splash.mp3, buildPhase: resources }
-      - { path: Sounds/kangaroo-hop.mp3, buildPhase: resources }
-      - { path: Sounds/koala-snore.mp3, buildPhase: resources }
-      - { path: Sounds/seal-clap.mp3, buildPhase: resources }
-      - { path: Sounds/snail-slide.mp3, buildPhase: resources }
-      - { path: Sounds/squirrel-crunch.mp3, buildPhase: resources }
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.hellopip
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        TARGETED_DEVICE_FAMILY: "1,2"
-        MARKETING_VERSION: "1.0"
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) STORE
     info:
       path: HelloPip-Info.plist
       properties:
         LSApplicationCategoryType: public.app-category.education
         CFBundleDisplayName: Hello Pip
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UILaunchScreen: {}
-        NSMicrophoneUsageDescription: Record Pip's lines in your own voice. Recordings stay on this device.
-        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
-        UIUserInterfaceStyle: Light
-        ITSAppUsesNonExemptEncryption: false
 
-  # Plays one game of every kind, the way a finger would.
   PlayTests:
-    type: bundle.ui-testing
-    platform: iOS
-    sources: [PlayTests]
+    templates: [Tests]
     dependencies: [{ target: SummersSafari }]
     settings:
       base: { GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: SummersSafari, PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.summerssafari.tests }
+  PipTests:
+    templates: [Tests]
+    dependencies: [{ target: HelloPip }]
+    settings:
+      base: { GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: HelloPip, PRODUCT_BUNDLE_IDENTIFIER: com.joedo29.hellopip.tests }
 schemes:
   HelloPip:
-    build: { targets: { HelloPip: all } }
+    build: { targets: { HelloPip: all, PipTests: [test] } }
     run: { config: Debug }
+    test: { config: Debug, targets: [PipTests] }
     archive: { config: Release }
   SummersSafari:
     build: { targets: { SummersSafari: all, PlayTests: [test] } }
