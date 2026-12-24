@@ -78,7 +78,8 @@ struct Game {
         var name: String { String(String(describing: self).prefix { $0 != "(" }) }
     }
 
-    enum Shape: String { case circle, square, triangle, star, heart, wave, zigzag, spiral, house, diamond, fish, moon, oval, rectangle, hexagon }
+    enum Shape: String { case circle, square, triangle, star, heart, wave, zigzag, spiral, house, diamond, fish, moon, oval, rectangle, hexagon,
+        letterA, letterB, letterC, letterD, letterE, letterF, letterG, letterH, letterI, letterJ, letterK, letterL }
     enum Mess { case mud, snow, fog, sand, dirt, suds }
     enum Ground { case soil, sand, leaves }
     enum Motion { case stomp, jump, sway, spin, stretch, waddle }
@@ -93,6 +94,11 @@ struct SortItem {
     static func land(_ n: String) -> SortItem { .init(thing: n, first: false, fact: "The \(n) lives on the land.", question: "Where does the \(n) live?") }
     static func item(_ thing: String, _ n: String, _ is_: String, first: Bool) -> SortItem {
         .init(thing: thing, first: first, fact: "The \(n) is \(is_).", question: "Where does the \(n) go?")
+    }
+}
+extension SortItem {
+    static func starts(_ thing: String, _ n: String, _ letter: String, first: Bool) -> SortItem {
+        .init(thing: thing, first: first, fact: "\(n.capitalized) starts with \(letter).", question: "Where does the \(n) go?")
     }
 }
 struct ListenRound { let animal, sound: String; let others: [String] }
@@ -189,13 +195,14 @@ struct Thing: View {
         GeometryReader { box in
             let side = min(box.size.width, box.size.height)
             Group {
-                if let image = Picture.load(name, from: ["Cutouts"]) { Image(uiImage: image).resizable().scaledToFit() }
+                if let letter = Picture.letter(name) { Glyph(letter: letter) }
+                else if let image = Picture.load(name, from: ["Cutouts"]) { Image(uiImage: image).resizable().scaledToFit() }
                 else if name == "meat" || name == "leaf" { FoodPiece(food: name == "leaf" ? .leaf : .meat) }
                 else { Text(name).font(.system(size: side * 0.8)).fixedSize() }
             }
             .frame(width: box.size.width, height: box.size.height)
         }
-        .accessibilityElement().accessibilityLabel(name)
+        .accessibilityElement().accessibilityLabel(Picture.letter(name).map { "Letter \($0)" } ?? name)
     }
 }
 enum Food { case meat, leaf }
@@ -545,7 +552,7 @@ private struct SortGame: View {
         let bin = bins[sea ? 0 : 1]
         let here = items.prefix(index).filter { $0.first == sea }
         return VStack(spacing: 8) {
-            Text(bin.label).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Color.ink)
+            Text(bin.label).font(.system(size: bin.label.count == 1 ? 58 : 26, weight: .heavy, design: .rounded)).foregroundStyle(Color.ink)
                 .padding(.horizontal, 18).padding(.vertical, 6).crisp(Capsule())
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 56))], spacing: 6) {
                 ForEach(here, id: \.thing) { Thing($0.thing).frame(width: 58, height: 58).transition(.scale) }
@@ -701,6 +708,8 @@ private struct PathGame: View {
             return CGPoint(x: kit.size.width / 2 + (p.x - 0.5) * side, y: kit.size.height / 2 + (p.y - 0.5) * side)
         }
     }
+    /// The parts to draw without lifting. Only some letters have more than one.
+    private var strokes: [ClosedRange<Double>] { if case .shape(let shape) = route { shape.strokes } else { [0...1] } }
     /// Where the traveler stops, so it doesn't cover who it came to see.
     private var beside: CGPoint {
         let end = point(1)
@@ -709,9 +718,12 @@ private struct PathGame: View {
     }
     private func trail(to end: Double) -> Path {
         Path { p in
-            p.move(to: point(0))
-            for i in 1...120 where Double(i) / 120 <= end { p.addLine(to: point(Double(i) / 120)) }
-            p.addLine(to: point(end))
+            for s in strokes where s.lowerBound < end || s.lowerBound == 0 {
+                let stop = min(end, s.upperBound)
+                p.move(to: point(s.lowerBound + 1e-6))
+                for i in 1...120 where Double(i) / 120 > s.lowerBound && Double(i) / 120 < stop { p.addLine(to: point(Double(i) / 120)) }
+                p.addLine(to: point(stop))
+            }
         }
     }
 
@@ -747,7 +759,9 @@ private struct PathGame: View {
 
     /// Moves to the nearest point just ahead, so cutting across a bend doesn't count.
     private func follow(_ finger: CGPoint) {
-        let ahead = stride(from: progress, through: min(1, progress + 0.08), by: 0.004)
+        // It never runs on into the next stroke by itself.
+        let stop = strokes.first { progress < $0.upperBound }?.upperBound ?? 1
+        let ahead = stride(from: progress, through: min(stop, progress + 0.08), by: 0.004)
         guard let best = ahead.min(by: { gap($0, finger) < gap($1, finger) }), gap(best, finger) < 85 else { return }
         advance(to: best)
     }
@@ -757,6 +771,11 @@ private struct PathGame: View {
         guard progress < 1, u > progress else { return }
         if Int(u * 12) > Int(progress * 12) { kit.voice.tap(.light) }
         progress = u
+        // At the end of a stroke, it jumps to where the next one starts.
+        if let s = strokes.first(where: { u <= $0.upperBound }), s.upperBound < 1, s.upperBound - u < 0.02 {
+            kit.voice.tap(.heavy)
+            withAnimation(.spring(duration: 0.35)) { progress = s.upperBound + 1e-6 }
+        }
         if u > 0.95 {
             withAnimation(.spring(duration: 0.5, bounce: 0.5)) { progress = 1; held = false }
             kit.voice.tap(.heavy)

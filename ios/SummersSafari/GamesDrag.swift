@@ -23,6 +23,7 @@ extension Game.Shape {
         case .house: list([(0.5, 0), (1, 0.42), (0.9, 1), (0.1, 1), (0, 0.42)])
         case .diamond: list([(0.5, 0), (0.95, 0.5), (0.5, 1), (0.05, 0.5)])
         case .fish: list([(0, 0.5), (0.34, 0.12), (0.66, 0.34), (1, 0.08), (1, 0.92), (0.66, 0.66), (0.34, 0.88)])
+        case .letterA, .letterB, .letterC, .letterD, .letterE, .letterF, .letterG, .letterH, .letterI, .letterJ, .letterK, .letterL: lines.flatMap { $0 }
         case .moon: [0, 0.17, 0.33, 0.5, 0.75].map { Game.Shape.moon.point($0) }
         }
     }
@@ -51,6 +52,9 @@ extension Game.Shape {
             let a = u * 2 * .pi
             return CGPoint(x: 0.5 + 0.5 * pow(sin(a), 3), y: 0.47 - (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)) / 32)
         case .wave: return CGPoint(x: u, y: 0.5 - 0.42 * sin(u * 4 * .pi))
+        case _ where !lines.isEmpty:
+            let i = strokes.firstIndex { u <= $0.upperBound } ?? strokes.count - 1, s = strokes[i]
+            return Self.along(lines[i], (u - s.lowerBound) / (s.upperBound - s.lowerBound))
         default:
             let c = corners, line = self == .zigzag ? c : c + [c[0]]
             let steps = zip(line, line.dropFirst()).map { hypot($1.x - $0.x, $1.y - $0.y) }
@@ -64,6 +68,57 @@ extension Game.Shape {
             }
             return line[0]
         }
+    }
+}
+
+extension Game.Shape {
+    /// The strokes of a letter, in the order they're written. Other shapes have none.
+    var lines: [[CGPoint]] {
+        func line(_ v: (Double, Double)...) -> [CGPoint] { v.map { CGPoint(x: $0.0, y: $0.1) } }
+        /// Part of an oval, in degrees: 0 is the right, 90 the bottom.
+        func arc(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ a: Double, _ b: Double) -> [CGPoint] {
+            (0...24).map { let t = (a + (b - a) * Double($0) / 24) * .pi / 180; return CGPoint(x: x + cos(t) * w, y: y + sin(t) * h) }
+        }
+        return switch self {
+        case .letterA: [line((0.5, 0), (0.08, 1)), line((0.5, 0), (0.92, 1)), line((0.23, 0.65), (0.77, 0.65))]
+        case .letterB: [line((0.18, 0), (0.18, 1)),
+                        line((0.18, 0)) + arc(0.5, 0.235, 0.3, 0.235, -90, 90) + line((0.18, 0.47)) + arc(0.52, 0.735, 0.34, 0.265, -90, 90) + line((0.18, 1))]
+        case .letterC: [arc(0.55, 0.5, 0.47, 0.5, -48, -312)]
+        case .letterD: [line((0.15, 0), (0.15, 1)), line((0.15, 0)) + arc(0.4, 0.5, 0.5, 0.5, -90, 90) + line((0.15, 1))]
+        case .letterE: [line((0.82, 0), (0.18, 0), (0.18, 1), (0.82, 1)), line((0.18, 0.5), (0.74, 0.5))]
+        case .letterF: [line((0.84, 0), (0.2, 0), (0.2, 1)), line((0.2, 0.48), (0.74, 0.48))]
+        case .letterG: [arc(0.52, 0.5, 0.47, 0.5, -48, -354) + line((0.99, 0.58), (0.6, 0.58))]
+        case .letterH: [line((0.12, 0), (0.12, 1)), line((0.88, 0), (0.88, 1)), line((0.12, 0.5), (0.88, 0.5))]
+        case .letterI: [line((0.5, 0), (0.5, 1)), line((0.2, 0), (0.8, 0)), line((0.2, 1), (0.8, 1))]
+        case .letterJ: [line((0.74, 0)) + arc(0.44, 0.7, 0.3, 0.3, 0, 165)]
+        case .letterK: [line((0.17, 0), (0.17, 1)), line((0.84, 0), (0.17, 0.56), (0.86, 1))]
+        case .letterL: [line((0.24, 0), (0.24, 1), (0.82, 1))]
+        default: []
+        }
+    }
+
+    /// Where each stroke begins and ends, from 0 to 1 over the whole shape.
+    var strokes: [ClosedRange<Double>] {
+        guard !lines.isEmpty else { return [0...1] }
+        let lengths = lines.map(Self.length), all = lengths.reduce(0, +)
+        var done = 0.0
+        return lengths.enumerated().map { i, l in
+            let from = done / all
+            done += l
+            return from...(i == lengths.count - 1 ? 1 : done / all)
+        }
+    }
+
+    private static func length(_ line: [CGPoint]) -> Double { zip(line, line.dropFirst()).reduce(0) { $0 + hypot($1.1.x - $1.0.x, $1.1.y - $1.0.y) } }
+
+    private static func along(_ line: [CGPoint], _ u: Double) -> CGPoint {
+        var left = u * length(line)
+        for (a, b) in zip(line, line.dropFirst()) {
+            let step = hypot(b.x - a.x, b.y - a.y)
+            if left <= step, step > 0 { return CGPoint(x: a.x + (b.x - a.x) * left / step, y: a.y + (b.y - a.y) * left / step) }
+            left -= step
+        }
+        return line.last!
     }
 }
 

@@ -35,7 +35,7 @@ struct Lesson: Decodable, Identifiable {
         func reply(to choice: Choice, extra: String?) -> String {
             if choice.correct { return praise }
             guard choice.media == extra, let right = choices.first(where: \.correct) else { return help }
-            let name = { (media: String) in media.split(separator: "-").first.map(String.init) ?? media }
+            let name = { (media: String) in Picture.letter(media).map { "letter \($0)" } ?? media.split(separator: "-").first.map(String.init) ?? media }
             return "That's the \(name(choice.media)). Here's the \(name(right.media))!"
         }
     }
@@ -76,16 +76,16 @@ struct LessonExtras {
 
 /// What a lesson teaches. Each subject has its own trail on the home map.
 enum Subject: String, CaseIterable {
-    case animals, colors, numbers, shapes
+    case animals, colors, numbers, shapes, letters
     static func of(_ id: String) -> Subject {
-        id.hasPrefix("col-") ? .colors : id.hasPrefix("num-") ? .numbers : id.hasPrefix("shp-") ? .shapes : .animals
+        id.hasPrefix("col-") ? .colors : id.hasPrefix("num-") ? .numbers : id.hasPrefix("shp-") ? .shapes : id.hasPrefix("let-") ? .letters : .animals
     }
     var title: String { rawValue.capitalized }
     var icon: String {
-        switch self { case .animals: "pawprint.fill"; case .colors: "paintpalette.fill"; case .numbers: "textformat.123"; case .shapes: "triangle.fill" }
+        switch self { case .animals: "pawprint.fill"; case .colors: "paintpalette.fill"; case .numbers: "textformat.123"; case .shapes: "triangle.fill"; case .letters: "textformat.abc" }
     }
     var color: UInt32 {
-        switch self { case .animals: 0xF28C28; case .colors: 0xD6453D; case .numbers: 0x2E8FA8; case .shapes: 0x3FA34D }
+        switch self { case .animals: 0xF28C28; case .colors: 0xD6453D; case .numbers: 0x2E8FA8; case .shapes: 0x3FA34D; case .letters: 0x8E5BC8 }
     }
 }
 
@@ -98,7 +98,8 @@ enum Library {
                               "a23-d157", "a23-d158", "a23-d159", "a23-d160", "a23-d161", "a23-d162", "a23-d163", "a23-d164", "a23-d165", "a23-d166",
                               "col-red", "col-blue", "col-yellow", "col-green", "col-orange", "col-purple", "col-pink", "col-brown", "col-black", "col-white",
                               "num-1", "num-2", "num-3", "num-4", "num-5", "num-6", "num-7", "num-8", "num-9", "num-10",
-                              "shp-circle", "shp-square", "shp-triangle", "shp-star", "shp-heart", "shp-oval", "shp-rectangle", "shp-diamond", "shp-moon", "shp-hexagon"]
+                              "shp-circle", "shp-square", "shp-triangle", "shp-star", "shp-heart", "shp-oval", "shp-rectangle", "shp-diamond", "shp-moon", "shp-hexagon",
+                              "let-a", "let-b", "let-c", "let-d", "let-e", "let-f", "let-g", "let-h", "let-i", "let-j", "let-k", "let-l"]
     static let extras: [String: LessonExtras] = [
         "a23-d001": LessonExtras(
             scene: .savanna, color: Color(hex: 0xF29A2E), playLine: "Tap the lion! Make the lion roar!",
@@ -306,6 +307,18 @@ enum Library {
         "shp-square": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the square! Count the sides!", video: Video(youtubeID: "K_Aq4H03Nm4", title: "Find the Squares", from: "Ms. Rachel", start: 573, end: 735), distractors: []),
         "shp-triangle": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the triangle! Pointy, pointy!", video: Video(youtubeID: "K_Aq4H03Nm4", title: "Find the Triangles", from: "Ms. Rachel", start: 1043, end: 1155), distractors: []),
         "shp-star": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the star! Make it twinkle!", video: Video(youtubeID: "XtHZ_8ILGgY", title: "Twinkle, Twinkle, Little Star", from: "Ms. Rachel", start: 895, end: 1021), distractors: []),
+        "let-a": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the letter A! Can you say it with Pip?", video: Video(youtubeID: "GEQfcjWAsvI", title: "Letter A Song", from: "Sesame Street", start: 1, end: 50), distractors: ["m", "cow"]),
+        "let-b": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the letter B! Can you say it with Pip?", video: Video(youtubeID: "9o1nbcwn_c0", title: "I Love the Letter B", from: "Sesame Street", start: 1, end: 61), distractors: ["o", "duck"]),
+        "let-c": LessonExtras(scene: .playroom, color: Color(hex: 0xF5871F), playLine: "Tap the letter C! Can you say it with Pip?", video: Video(youtubeID: "3soC6VADpcw", title: "C Is for Cookie", from: "Sesame Street", start: 1, end: 86), distractors: ["t", "owl"]),
+        "let-d": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the letter D! Can you say it with Pip?", video: Video(youtubeID: "ZZXlea85LZw", title: "D Is for Dinosaur", from: "Sesame Street", start: 1, end: 78), distractors: ["m", "lion"]),
+        "let-e": LessonExtras(scene: .playroom, color: Color(hex: 0x8E5BC8), playLine: "Tap the letter E! Can you say it with Pip?", video: Video(youtubeID: "A2jY4ot71zc", title: "I Love the Letter E", from: "Sesame Street", start: 1, end: 59), distractors: ["b", "frog"]),
+        "let-f": LessonExtras(scene: .playroom, color: Color(hex: 0x2E8FA8), playLine: "Tap the letter F! Can you say it with Pip?", video: Video(youtubeID: "h9h9MDyPprA", title: "F Is for Fox", from: "Sesame Street", start: 1, end: 88), distractors: ["c", "penguin"]),
+        "let-g": LessonExtras(scene: .playroom, color: Color(hex: 0xE0559A), playLine: "Tap the letter G! Can you say it with Pip?", video: Video(youtubeID: "5mwEhIs-3YU", title: "The Letter G Song", from: "Sesame Street", start: 0, end: 51), distractors: ["e", "owl"]),
+        "let-h": LessonExtras(scene: .playroom, color: Color(hex: 0xD98A00), playLine: "Tap the letter H! Can you say it with Pip?", video: Video(youtubeID: "-Wlv_Ow9UaM", title: "Letter H Song", from: "Sesame Street", start: 2, end: 49), distractors: ["d", "cat"]),
+        "let-i": LessonExtras(scene: .playroom, color: Color(hex: 0x5A6BD6), playLine: "Tap the letter I! Can you say it with Pip?", video: Video(youtubeID: "NG1nCrnUim4", title: "I in the Sky", from: "Sesame Street", start: 0, end: 53), distractors: ["g", "cow"]),
+        "let-j": LessonExtras(scene: .playroom, color: Color(hex: 0xF2557F), playLine: "Tap the letter J! Can you say it with Pip?", video: Video(youtubeID: "_51aiCU32qg", title: "J Is for Jump", from: "Sesame Street", start: 1, end: 91), distractors: ["h", "lion"]),
+        "let-k": LessonExtras(scene: .playroom, color: Color(hex: 0x1F9E8F), playLine: "Tap the letter K! Can you say it with Pip?", video: Video(youtubeID: "dNzavAhbFDA", title: "Letter K Things", from: "Sesame Street", start: 1, end: 66), distractors: ["g", "bee"]),
+        "let-l": LessonExtras(scene: .playroom, color: Color(hex: 0xC0392B), playLine: "Tap the letter L! Can you say it with Pip?", video: Video(youtubeID: "4p3v96lktkA", title: "Letter L Dance", from: "Sesame Street", start: 2, end: 49), distractors: ["b", "duck"]),
     ]
     static let lessons: [Lesson] = {
         let all = ["lessons", "more-lessons"].flatMap { file -> [Lesson] in

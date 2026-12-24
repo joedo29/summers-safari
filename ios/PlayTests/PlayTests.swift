@@ -68,6 +68,16 @@ final class Drawing: Play {
         follow(30) { u in let k = (1 - 0.96 * u).squareRoot(), a = (k * 720 - 90) * .pi / 180; return CGPoint(x: bw / 2 + cos(a) * r * k, y: bh / 2 + sin(a) * r * k) }
         expect("All curled up")
     }
+    /// Three strokes. After each one, the ant jumps to where the next begins.
+    func testTraceLetter() {
+        open(74, 0)
+        let side = min(bw, bh) - 104
+        for (a, b) in [((0.5, 0.0), (0.08, 1.0)), ((0.5, 0.0), (0.92, 1.0)), ((0.23, 0.65), (0.77, 0.65))] {
+            follow(6) { u in CGPoint(x: bw / 2 + (a.0 + (b.0 - a.0) * u - 0.5) * side, y: bh / 2 + (a.1 + (b.1 - a.1) * u - 0.5) * side) }
+            sleep(1)
+        }
+        expect("You made a letter A")
+    }
     func testDots() {
         open(8, 7)
         dots([(1, 0.08)]); expect("Find number one")
@@ -400,6 +410,7 @@ final class ComingHome: Play {
     func testColor() { finish(44, "Red") }
     func testNumber() { finish(54, "One") }
     func testShape() { finish(64, "Circle") }
+    func testLetter() { finish(74, "A") }
     /// Finishing number 10 doesn't count number 1 as done: that's the one to play next.
     func testNumberTen() {
         continueAfterFailure = false
@@ -430,4 +441,5 @@ final class EverySubject: Play {
     func testColor() { check(46) }
     func testNumber() { check(57) }
     func testShape() { check(68) }
+    func testLetter() { check(76) }
 }

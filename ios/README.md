@@ -2,13 +2,15 @@
 
 The native version, in Swift and SwiftUI. It reads its lessons, photos and sounds straight from the web app's folders (`../curriculum`, `../public`), so there is one copy of each.
 
-Seventy-four lessons: 44 animals, 10 colors, the numbers 1 to 10 and 10 shapes. The animals are Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat, Panda, Kangaroo, Crocodile, Dolphin, Hippo, Koala, Snail, Crab, Squirrel, Flamingo and Seal. Wolf, Dog, Cat, Horse, Sheep, Owl and everything from Giraffe on are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
+Eighty-six lessons: 44 animals, 10 colors, the numbers 1 to 10, 10 shapes and the letters A to L. The animals are Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat, Panda, Kangaroo, Crocodile, Dolphin, Hippo, Koala, Snail, Crab, Squirrel, Flamingo and Seal. Wolf, Dog, Cat, Horse, Sheep, Owl and everything from Giraffe on are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
 
 ## The games
 
 The home screen is an adventure map: each place (Savanna, Pond, Farm, Ocean and so on) is a band of color with its animals on one winding trail, in the order she first meets them. Animals she has played have a star, the next one is big with a Play button and the map scrolls to it, and the rest are shadows she can still tap. A new lesson's place comes from its `scene` in `Lessons.swift`.
 
-Along the bottom are four subjects: Animals, Colors, Numbers and Shapes. Each has its own trail and its own next lesson. A lesson's subject comes from its id: `col-`, `num-` and `shp-` lessons are colors, numbers and shapes, and everything else is an animal. Those lessons use the `playroom` scene and draw their pictures in `Picture.swift` (colors, shapes and numbers by name, and any emoji, like `🦆🦆🦆` for three ducks), so they need no photos.
+Along the bottom are five subjects: Animals, Colors, Numbers, Shapes and Letters. Each has its own trail and its own next lesson. A lesson's subject comes from its id: `col-`, `num-`, `shp-` and `let-` lessons are colors, numbers, shapes and letters, and everything else is an animal. Those lessons use the `playroom` scene and draw their pictures in `Picture.swift` (colors, shapes and numbers by name, and any emoji, like `🦆🦆🦆` for three ducks), so they need no photos.
+
+A picture called `a` is the capital letter A, in lessons and in games. To add M to Z: add a `let-` lesson, its `LessonExtras` and its eight games, and give the letter a `Game.Shape` whose `lines` are its strokes in writing order, for the tracing game. Pip says "Bear starts with B", not "B is for bear", because the voice can read a lone "A" at the start of a sentence as "uh".
 
 There are 592 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
 
@@ -54,7 +56,7 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 
 ## Every lesson works the same
 
-Animals, colors, numbers and shapes share one lesson screen and one map. A new feature goes in those shared screens, never in one subject, and gets a check in the `EverySubject` tests.
+Animals, colors, numbers, shapes and letters share one lesson screen and one map. A new feature goes in those shared screens, never in one subject, and gets a check in the `EverySubject` tests.
 
 ## The map
 
@@ -74,9 +76,9 @@ Tapping Pip's words, or the orange speaker beside them, says them again. In a ga
 
 ## The videos
 
-Every lesson ends with a video about its own subject: 43 from Ms. Rachel's channel (@msrachel), 21 from Sesame Street, and 10 from other children's channels where neither has a close match (Pinkfong, Super Simple Songs, Wild Kratts, StoryBots on Netflix Jr., Little Baby Bum, Happy Go English). `./test.sh check` fails if a lesson has none.
+Every lesson ends with a video about its own subject: 43 from Ms. Rachel's channel (@msrachel), 33 from Sesame Street, and 10 from other children's channels where neither has a close match (Pinkfong, Super Simple Songs, Wild Kratts, StoryBots on Netflix Jr., Little Baby Bum, Happy Go English). `./test.sh check` fails if a lesson has none.
 
-Matching the subject comes first. Look at the pictures, not only the title: the animal, color, number or shape should be on screen or sung about for most of the clip. Then prefer Ms. Rachel and Sesame Street. Leave out logos and "subscribe" screens with `start` and `end`.
+Matching the subject comes first. Look at the pictures, not only the title: the animal, color, number, shape or letter should be on screen or sung about for most of the clip. Then prefer Ms. Rachel and Sesame Street. Leave out logos and "subscribe" screens with `start` and `end`.
 
 Ms. Rachel's videos run from 45 minutes to 3 hours, so a lesson plays only the part about its topic: `start` and `end` in `Lessons.swift` are seconds into the video. To find them, open the video on YouTube and use "Show transcript" under its description. No video plays longer than three minutes (`Video.longest`), and YouTube's own controls are hidden because they show the whole video's length and let her slide past the end.
 

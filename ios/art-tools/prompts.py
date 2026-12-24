@@ -213,8 +213,16 @@ SPECIAL.update({
  'bee': "a super cute chubby little honey bee, yellow and black striped body, two small see-through wings, flying, smiling, side view",
  'butterfly': "a super cute orange monarch butterfly, four big beautiful wings spread wide open, small slim body, smiling little face, front view",
 })
+# For the letter lessons.
+P.update({n: (None, "", None) for n in ('ant', 'iguana', 'jellyfish')})
+SPECIAL.update({
+ 'ant': "a super cute little red-brown ant, round head with two antennae, three round body parts, six thin legs, side view, smiling",
+ 'iguana': "a super cute baby green iguana lizard, spiky crest along its back, long striped tail, standing on four short legs, side view, smiling",
+ 'jellyfish': "a super cute little pink jellyfish, round dome body, long wavy tentacles hanging down, floating, smiling, front view",
+})
 # Pictures of a thing, not a character: the usual style would give them a face.
-WHOLE = {'whale-tail': "a whale diving into the ocean, only its big blue tail fluke above the waves, water dripping, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, soft pastel sky, no text"}
+WHOLE = {'igloo': "one round white igloo house made of snow blocks with a dark arched doorway, on soft snow, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, pale blue sky, no people, no animals, no text",
+         'whale-tail': "a whale diving into the ocean, only its big blue tail fluke above the waves, water dripping, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, soft pastel sky, no text"}
 def prompt(name):
     if name in WHOLE: return WHOLE[name]
     a, what, where = P[name]

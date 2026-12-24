@@ -20,7 +20,7 @@ struct Picture: View {
         }
         .clipped()
         .accessibilityElement()
-        .accessibilityLabel(name.replacingOccurrences(of: "-", with: " "))
+        .accessibilityLabel(Self.letter(name).map { "Letter \($0)" } ?? name.replacingOccurrences(of: "-", with: " "))
         .accessibilityAddTraits(.isImage)
     }
 
@@ -44,7 +44,17 @@ struct Picture: View {
                                                           "heart": (.heart, 0xF2557F), "oval": (.oval, 0x8E5BC8), "rectangle": (.rectangle, 0xF5871F),
                                                           "diamond": (.diamond, 0x2E8FA8), "moon": (.moon, 0xF2C230), "hexagon": (.hexagon, 0x3FA34D)]
     static let numbers = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
-    static func drawn(_ name: String) -> Bool { ["ball", "cup"].contains(name) || paints[name] != nil || shapes[name] != nil || numbers.contains(name) || !name.allSatisfy(\.isASCII) }
+    /// A picture called "a" is the capital letter A.
+    static func letter(_ name: String) -> String? {
+        guard name.count == 1, let c = name.first, c.isASCII, c.isLowercase else { return nil }
+        return name.uppercased()
+    }
+    /// Each letter keeps its color everywhere.
+    static func ink(_ letter: String) -> UInt32 {
+        let inks: [UInt32] = [0xE5383B, 0x2F7FE0, 0xF5871F, 0x3FA34D, 0x8E5BC8, 0x2E8FA8, 0xE0559A, 0xD98A00, 0x5A6BD6, 0xF2557F, 0x1F9E8F, 0xC0392B, 0x8B5A2B]
+        return inks[Int(letter.unicodeScalars.first!.value - 65) % inks.count]
+    }
+    static func drawn(_ name: String) -> Bool { letter(name) != nil || ["ball", "cup"].contains(name) || paints[name] != nil || shapes[name] != nil || numbers.contains(name) || !name.allSatisfy(\.isASCII) }
 
     /// Copied from the web app's drawings.tsx, on its 200 x 200 grid.
     private static func draw(_ name: String, _ context: GraphicsContext, _ size: CGSize) {
@@ -109,6 +119,11 @@ struct Picture: View {
             }
             return
         }
+        if let letter = letter(name) {
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0xFFF8E7)))
+            Glyph.draw(letter, g, CGRect(x: 0, y: 0, width: 200, height: 200))
+            return
+        }
         switch name {
         case "ball":
             g.translateBy(x: 100, y: 104); g.scaleBy(x: 1.32, y: 1.32)
@@ -143,5 +158,26 @@ private struct Emoji: View {
             .font(.system(size: side * 0.62 / max(across, CGFloat(rows.count)) ))
         }
         .frame(width: size.width, height: size.height)
+    }
+}
+
+/// A capital letter, for the games. The letter I gets its two short bars, so it isn't just a line.
+struct Glyph: View {
+    let letter: String
+    var body: some View { Canvas { g, size in Self.draw(letter, g, CGRect(origin: .zero, size: size)) } }
+
+    static func draw(_ letter: String, _ g: GraphicsContext, _ box: CGRect) {
+        let side = min(box.width, box.height), ink = Color(hex: Picture.ink(letter))
+        if letter == "I" {
+            let p = Path { p in
+                for (a, b) in [((0.5, 0.2), (0.5, 0.8)), ((0.33, 0.2), (0.67, 0.2)), ((0.33, 0.8), (0.67, 0.8))] {
+                    p.move(to: CGPoint(x: box.midX + (a.0 - 0.5) * side, y: box.midY + (a.1 - 0.5) * side))
+                    p.addLine(to: CGPoint(x: box.midX + (b.0 - 0.5) * side, y: box.midY + (b.1 - 0.5) * side))
+                }
+            }
+            g.stroke(p, with: .color(ink), style: StrokeStyle(lineWidth: side * 0.14, lineCap: .round))
+        } else {
+            g.draw(Text(letter).font(.system(size: side * 0.98, weight: .heavy, design: .rounded)).foregroundStyle(ink), at: CGPoint(x: box.midX, y: box.midY))
+        }
     }
 }

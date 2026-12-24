@@ -34,6 +34,8 @@ for old in OUT.glob("*.m4a"):
 model = load_model("mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16")
 tmp = pathlib.Path(tempfile.mkdtemp())
 report = []
+# A second copy started with the word "backwards" meets the first one in the middle.
+if "backwards" in sys.argv: lines.reverse()
 for i, text in enumerate(lines):
     out = OUT / name(text)
     if out.exists(): continue
@@ -61,6 +63,9 @@ for i, text in enumerate(lines):
         heard = subprocess.run(["whisper-cli", "-m", whisper, "-nt", "-np", "-f", tmp / "b.wav"], capture_output=True, text=True).stdout.strip()
         score = difflib.SequenceMatcher(None, plain(text), plain(heard)).ratio()
         seconds = len(audio) / rate
+        # "B" and "D" sound alike, so a take where the letter's name isn't heard clearly loses to one where it is.
+        letters = lambda t: set(re.findall(r"\b[A-Z]\b(?!')", t)) - ({"I", "A"} if "letter" not in t and "with" not in t else set())
+        if letters(text) - set(re.findall(r"\b[A-Z]\b", heard)): score = min(score, 0.92) - 0.1
         # Rambling on or long gaps count against a take too.
         if seconds > 1.6 + n * 0.62: score -= 0.2
         if best is None or score > best[0]: best = (score, seconds, heard); shutil.copy(tmp / "a.m4a", out)

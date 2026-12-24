@@ -114,7 +114,7 @@ struct HomeView: View {
         else if let next = nextLesson { scroller.scrollTo(next, anchor: .center) }
     }
 
-    /// Animals, Colors, Numbers, Shapes: each has its own trail.
+    /// Animals, Colors, Numbers, Shapes, Letters: each has its own trail.
     private var dock: some View {
         HStack(spacing: 6) {
             ForEach(Subject.allCases, id: \.self) { s in
@@ -265,6 +265,7 @@ struct Place {
         case .colors: Place(name: "Colors", ground: 0xFFE1E4, label: 0xA3242A)
         case .numbers: Place(name: "Numbers", ground: 0xD8EEF5, label: 0x175A6E)
         case .shapes: Place(name: "Shapes", ground: 0xDDF0D3, label: 0x2A6B32)
+        case .letters: Place(name: "Letters", ground: 0xE9DFF7, label: 0x5A3191)
         }
     }
 }

@@ -1,9 +1,11 @@
 # App Store listing
 
+Version 1.0 went in without the letters. The lines about ABC and letters are for version 1.1 and later.
+
 | Field | Text |
 |---|---|
 | Name | Hello Pip: Toddler Games |
-| Subtitle | Animals, colors, shapes & 123 |
+| Subtitle | Animals, ABC, 123 & shapes |
 | Bundle ID | com.joedo29.hellopip |
 | SKU | hellopip-1 |
 | Category | Education. Made for Kids: ages 5 and under |
@@ -17,7 +19,7 @@
 
 ## Promotional text
 
-Meet Pip, a friendly shark in a little red wagon! Explore animals, colors, numbers and shapes together. No ads, no purchases, no internet needed.
+Meet Pip, a friendly shark in a little red wagon! Explore animals, letters, colors, numbers and shapes together. No ads, no purchases, no internet needed.
 
 ## Description
 
@@ -28,6 +30,7 @@ Follow the winding path, tap a picture and start a short lesson. Pip says every 
 WHAT'S INSIDE
 • 44 animals, from ducks and lions to koalas and octopuses
 • 10 colors, 10 shapes and the numbers 1 to 10
+• The letters A to L, with tracing
 • Hundreds of small games: feed the animals, pop bubbles, match, count, paint, trace and more
 • A new mix of games each time you open a lesson
 • An idea at the end of each lesson for something to do together, away from the screen
