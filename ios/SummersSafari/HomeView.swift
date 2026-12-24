@@ -22,7 +22,7 @@ struct HomeView: View {
 
     var body: some View {
         GeometryReader { screen in
-            let map = MapLayout(width: screen.size.width, top: screen.safeAreaInsets.top + 86, subject: subject, least: screen.size.height + screen.safeAreaInsets.top)
+            let map = MapLayout(width: screen.size.width, top: screen.safeAreaInsets.top + 86, subject: subject, bottom: screen.safeAreaInsets.bottom, least: screen.size.height + screen.safeAreaInsets.top)
             let done = Set(met), upNext = nextLesson
             ScrollViewReader { scroller in
                 ScrollView(showsIndicators: false) {
@@ -47,7 +47,7 @@ struct HomeView: View {
                     }
                     .frame(width: map.width, height: map.height)
                 }
-                .ignoresSafeArea(edges: .top)
+                .ignoresSafeArea(edges: [.top, .bottom])
                 .onAppear {
                     arrived = true
                     show(scroller)
@@ -116,21 +116,23 @@ struct HomeView: View {
 
     /// Animals, Colors, Numbers, Shapes, Letters: each has its own trail.
     private var dock: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 2) {
             ForEach(Subject.allCases, id: \.self) { s in
                 let on = s == subject
                 Button { if !on { withAnimation(.spring(duration: 0.35)) { subject = s } } } label: {
                     VStack(spacing: 4) {
                         // A round toy button: white on color, and the other way round when chosen.
-                        Image(systemName: s.icon).font(.system(size: 21, weight: .heavy))
+                        Image(systemName: s.icon).font(.system(size: s == .letters || s == .numbers ? 18 : 21, weight: .heavy))
                             .foregroundStyle(on ? Color(hex: s.color) : .white)
                             .frame(width: 46, height: 46).background(on ? .white : Color(hex: s.color), in: Circle())
                             .scaleEffect(on ? 1.06 : 1)
-                        Text(s.title).font(.system(size: 14, weight: .heavy, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+                        // Small enough for "Numbers" to clear the rounded corners on a narrow phone.
+                        Text(s.title).font(.system(size: 12, weight: .heavy, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+                            .padding(.horizontal, 4)
                             .foregroundStyle(on ? .white : Color(hex: s.color))
                     }
                     .frame(maxWidth: .infinity).frame(height: 78)
-                    .background(on ? Color(hex: s.color) : .clear, in: RoundedRectangle(cornerRadius: 26))
+                    .background(on ? Color(hex: s.color) : .clear, in: RoundedRectangle(cornerRadius: 22))
                 }
                 .buttonStyle(Squish())
                 .accessibilityLabel(s.title)
@@ -138,7 +140,7 @@ struct HomeView: View {
             }
         }
         .padding(7)
-        .background(.white, in: RoundedRectangle(cornerRadius: 33))
+        .background(.white, in: RoundedRectangle(cornerRadius: 29))
     }
 
     private var topBar: some View {
@@ -233,7 +235,9 @@ private struct Stop: View {
         if let cut = Picture.load(animal, from: ["Cutouts"]) {
             Image(uiImage: cut).resizable().scaledToFit()
         } else {
-            Picture(name: animal).clipShape(Circle())
+            // Numbers have dots near the bottom corners, which the circle would cut off.
+            Picture(name: animal).scaleEffect(Picture.numbers.contains(animal) ? 0.86 : 1)
+                .background(Color(hex: 0xFFF8E7)).clipShape(Circle())
         }
     }
 }
@@ -284,7 +288,7 @@ struct MapLayout {
     private static let header: CGFloat = 96, step: CGFloat = 150, footer: CGFloat = 40
     private static let lanes: [CGFloat] = [0.32, 0.68, 0.44, 0.72, 0.28, 0.6]
 
-    init(width: CGFloat, top: CGFloat, subject: Subject = .animals, least: CGFloat = 0) {
+    init(width: CGFloat, top: CGFloat, subject: Subject = .animals, bottom: CGFloat = 0, least: CGFloat = 0) {
         self.width = width
         var scenes: [SceneKind] = []
         var groups: [SceneKind: [Lesson]] = [:]
@@ -312,7 +316,7 @@ struct MapLayout {
             y = bottom
         }
         // Room for the subject buttons at the bottom.
-        height = max(y + 120, least)
+        height = max(y + 120, least) + bottom
     }
 }
 
