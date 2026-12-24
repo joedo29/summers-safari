@@ -220,8 +220,19 @@ SPECIAL.update({
  'iguana': "a super cute baby green iguana lizard, spiky crest along its back, long striped tail, standing on four short legs, side view, smiling",
  'jellyfish': "a super cute little pink jellyfish, round dome body, long wavy tentacles hanging down, floating, smiling, front view",
 })
+P.update({n: (None, "", None) for n in ('narwhal', 'quail', 'fox', 'yak', 'unicorn', 'queen')})
+SPECIAL.update({
+ 'narwhal': "a super cute baby blue-gray narwhal whale with one long straight spiral tusk on its forehead, small flippers, tail fin, side view, smiling",
+ 'quail': "a super cute little round brown quail bird with one curly black feather plume on top of its head, speckled chest, two small legs, side view, smiling",
+ 'fox': "a super cute orange baby fox with a white chest and a big fluffy tail with a white tip, sitting, front view, smiling",
+ 'yak': "a super cute baby yak with very long shaggy brown fur, two curved horns, four short legs, standing, side view, smiling",
+ 'unicorn': "a super cute baby white unicorn with one golden horn and a pastel rainbow mane and tail, standing on four legs, side view, smiling",
+ 'queen': "a super cute little cartoon queen toy with a golden crown, a long purple royal dress and a red cape, standing, front view, smiling",
+})
 # Pictures of a thing, not a character: the usual style would give them a face.
-WHOLE = {'igloo': "one round white igloo house made of snow blocks with a dark arched doorway, on soft snow, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, pale blue sky, no people, no animals, no text",
+WHOLE = {'nest': "one round brown bird nest made of twigs with three pale blue eggs inside, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, plain white background, no birds, no faces, no text",
+         'zucchini': "two whole shiny green zucchini vegetables lying side by side, smooth clay toy look, soft studio lighting, pastel colors, plain white background, no faces, no text",
+         'igloo': "one round white igloo house made of snow blocks with a dark arched doorway, on soft snow, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, pale blue sky, no people, no animals, no text",
          'whale-tail': "a whale diving into the ocean, only its big blue tail fluke above the waves, water dripping, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, soft pastel sky, no text"}
 def prompt(name):
     if name in WHOLE: return WHOLE[name]

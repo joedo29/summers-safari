@@ -99,7 +99,8 @@ enum Library {
                               "col-red", "col-blue", "col-yellow", "col-green", "col-orange", "col-purple", "col-pink", "col-brown", "col-black", "col-white",
                               "num-1", "num-2", "num-3", "num-4", "num-5", "num-6", "num-7", "num-8", "num-9", "num-10",
                               "shp-circle", "shp-square", "shp-triangle", "shp-star", "shp-heart", "shp-oval", "shp-rectangle", "shp-diamond", "shp-moon", "shp-hexagon",
-                              "let-a", "let-b", "let-c", "let-d", "let-e", "let-f", "let-g", "let-h", "let-i", "let-j", "let-k", "let-l"]
+                              "let-a", "let-b", "let-c", "let-d", "let-e", "let-f", "let-g", "let-h", "let-i", "let-j", "let-k", "let-l",
+                              "let-m", "let-n", "let-o", "let-p", "let-q", "let-r", "let-s", "let-t", "let-u", "let-v", "let-w", "let-x", "let-y", "let-z"]
     static let extras: [String: LessonExtras] = [
         "a23-d001": LessonExtras(
             scene: .savanna, color: Color(hex: 0xF29A2E), playLine: "Tap the lion! Make the lion roar!",
@@ -319,6 +320,20 @@ enum Library {
         "let-j": LessonExtras(scene: .playroom, color: Color(hex: 0xF2557F), playLine: "Tap the letter J! Can you say it with Pip?", video: Video(youtubeID: "_51aiCU32qg", title: "J Is for Jump", from: "Sesame Street", start: 1, end: 91), distractors: ["h", "lion"]),
         "let-k": LessonExtras(scene: .playroom, color: Color(hex: 0x1F9E8F), playLine: "Tap the letter K! Can you say it with Pip?", video: Video(youtubeID: "dNzavAhbFDA", title: "Letter K Things", from: "Sesame Street", start: 1, end: 66), distractors: ["g", "bee"]),
         "let-l": LessonExtras(scene: .playroom, color: Color(hex: 0xC0392B), playLine: "Tap the letter L! Can you say it with Pip?", video: Video(youtubeID: "4p3v96lktkA", title: "Letter L Dance", from: "Sesame Street", start: 2, end: 49), distractors: ["b", "duck"]),
+        "let-m": LessonExtras(scene: .playroom, color: Color(hex: 0x8B5A2B), playLine: "Tap the letter M! Can you say it with Pip?", video: Video(youtubeID: "D1n4Lp2BWkY", title: "Mountain M", from: "Sesame Street", start: 1, end: 61), distractors: ["s", "cow"]),
+        "let-n": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the letter N! Can you say it with Pip?", video: Video(youtubeID: "xXjc5KcU9bs", title: "The Letter N Museum", from: "Sesame Street", start: 1, end: 66), distractors: ["o", "pig"]),
+        "let-o": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the letter O! Can you say it with Pip?", video: Video(youtubeID: "Ztq1Kjc7vnw", title: "The Letter O Show", from: "Sesame Street", start: 1, end: 101), distractors: ["k", "dog"]),
+        "let-p": LessonExtras(scene: .playroom, color: Color(hex: 0xF5871F), playLine: "Tap the letter P! Can you say it with Pip?", video: Video(youtubeID: "1xJm-e6QEHU", title: "Letter P Foods", from: "Sesame Street", start: 2, end: 63), distractors: ["m", "cat"]),
+        "let-q": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the letter Q! Can you say it with Pip?", video: Video(youtubeID: "gik6uAIDBB8", title: "Quincy's Letter Q Song", from: "Sesame Street", start: 1, end: 84), distractors: ["s", "bee"]),
+        "let-r": LessonExtras(scene: .playroom, color: Color(hex: 0x8E5BC8), playLine: "Tap the letter R! Can you say it with Pip?", video: Video(youtubeID: "if1TRq9duV4", title: "Chalk Letter R", from: "Sesame Street", start: 1, end: 66), distractors: ["c", "fish"]),
+        "let-s": LessonExtras(scene: .playroom, color: Color(hex: 0x2E8FA8), playLine: "Tap the letter S! Can you say it with Pip?", video: Video(youtubeID: "ECpwm2rd1bc", title: "S Sandwich Song", from: "Sesame Street", start: 1, end: 49), distractors: ["m", "bear"]),
+        "let-t": LessonExtras(scene: .playroom, color: Color(hex: 0xE0559A), playLine: "Tap the letter T! Can you say it with Pip?", video: Video(youtubeID: "nrf4kIl5nHs", title: "T Is for Turtle", from: "Sesame Street", start: 1, end: 90), distractors: ["s", "frog"]),
+        "let-u": LessonExtras(scene: .playroom, color: Color(hex: 0xD98A00), playLine: "Tap the letter U! Can you say it with Pip?", video: Video(youtubeID: "Jiu-oIurSLw", title: "Letter U and the Martians", from: "Sesame Street", start: 1, end: 38), distractors: ["t", "lion"]),
+        "let-v": LessonExtras(scene: .playroom, color: Color(hex: 0x5A6BD6), playLine: "Tap the letter V! Can you say it with Pip?", video: Video(youtubeID: "8OlELW3OsWg", title: "V Violin Song", from: "Sesame Street", start: 1, end: 50), distractors: ["o", "sheep"]),
+        "let-w": LessonExtras(scene: .playroom, color: Color(hex: 0xF2557F), playLine: "Tap the letter W! Can you say it with Pip?", video: Video(youtubeID: "5T0a4jlNvc4", title: "W Is for Wheels", from: "Sesame Street", start: 1, end: 66), distractors: ["c", "duck"]),
+        "let-x": LessonExtras(scene: .playroom, color: Color(hex: 0x1F9E8F), playLine: "Tap the letter X! Can you say it with Pip?", video: Video(youtubeID: "2GEeX5ztEOI", title: "The Letter X Song", from: "Sesame Street", start: 1, end: 51), distractors: ["o", "horse"]),
+        "let-y": LessonExtras(scene: .playroom, color: Color(hex: 0xC0392B), playLine: "Tap the letter Y! Can you say it with Pip?", video: Video(youtubeID: "_qGHh0_6Xbc", title: "Why I Love the Letter Y", from: "Sesame Street", start: 1, end: 63), distractors: ["m", "hippo"]),
+        "let-z": LessonExtras(scene: .playroom, color: Color(hex: 0x8B5A2B), playLine: "Tap the letter Z! Can you say it with Pip?", video: Video(youtubeID: "pQZl9fRCQbo", title: "Z Zebra Song", from: "Sesame Street", start: 1, end: 49), distractors: ["c", "monkey"]),
     ]
     static let lessons: [Lesson] = {
         let all = ["lessons", "more-lessons"].flatMap { file -> [Lesson] in

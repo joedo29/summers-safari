@@ -30,7 +30,7 @@ Follow the winding path, tap a picture and start a short lesson. Pip says every 
 WHAT'S INSIDE
 • 44 animals, from ducks and lions to koalas and octopuses
 • 10 colors, 10 shapes and the numbers 1 to 10
-• The letters A to L, with tracing
+• The whole alphabet, A to Z, with letters to trace
 • Hundreds of small games: feed the animals, pop bubbles, match, count, paint, trace and more
 • A new mix of games each time you open a lesson
 • An idea at the end of each lesson for something to do together, away from the screen

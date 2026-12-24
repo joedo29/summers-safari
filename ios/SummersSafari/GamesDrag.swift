@@ -23,8 +23,9 @@ extension Game.Shape {
         case .house: list([(0.5, 0), (1, 0.42), (0.9, 1), (0.1, 1), (0, 0.42)])
         case .diamond: list([(0.5, 0), (0.95, 0.5), (0.5, 1), (0.05, 0.5)])
         case .fish: list([(0, 0.5), (0.34, 0.12), (0.66, 0.34), (1, 0.08), (1, 0.92), (0.66, 0.66), (0.34, 0.88)])
-        case .letterA, .letterB, .letterC, .letterD, .letterE, .letterF, .letterG, .letterH, .letterI, .letterJ, .letterK, .letterL: lines.flatMap { $0 }
         case .moon: [0, 0.17, 0.33, 0.5, 0.75].map { Game.Shape.moon.point($0) }
+        // The letters.
+        default: lines.flatMap { $0 }
         }
     }
 
@@ -93,6 +94,20 @@ extension Game.Shape {
         case .letterJ: [line((0.74, 0)) + arc(0.44, 0.7, 0.3, 0.3, 0, 165)]
         case .letterK: [line((0.17, 0), (0.17, 1)), line((0.84, 0), (0.17, 0.56), (0.86, 1))]
         case .letterL: [line((0.24, 0), (0.24, 1), (0.82, 1))]
+        case .letterM: [line((0.08, 0), (0.08, 1)), line((0.08, 0), (0.5, 0.7), (0.92, 0), (0.92, 1))]
+        case .letterN: [line((0.14, 0), (0.14, 1)), line((0.14, 0), (0.86, 1), (0.86, 0))]
+        case .letterO: [arc(0.5, 0.5, 0.47, 0.5, -90, -450)]
+        case .letterP: [line((0.2, 0), (0.2, 1)), line((0.2, 0)) + arc(0.52, 0.28, 0.32, 0.28, -90, 90) + line((0.2, 0.56))]
+        case .letterQ: [arc(0.48, 0.48, 0.46, 0.48, -90, -450), line((0.58, 0.68), (0.95, 1))]
+        case .letterR: [line((0.18, 0), (0.18, 1)), line((0.18, 0)) + arc(0.5, 0.27, 0.32, 0.27, -90, 90) + line((0.18, 0.54)), line((0.5, 0.54), (0.86, 1))]
+        case .letterS: [arc(0.5, 0.25, 0.33, 0.25, -35, -270) + arc(0.5, 0.75, 0.35, 0.25, -90, 145)]
+        case .letterT: [line((0.5, 0), (0.5, 1)), line((0.1, 0), (0.9, 0))]
+        case .letterU: [line((0.14, 0)) + arc(0.5, 0.64, 0.36, 0.36, 180, 0) + line((0.86, 0))]
+        case .letterV: [line((0.1, 0), (0.5, 1), (0.9, 0))]
+        case .letterW: [line((0, 0), (0.25, 1), (0.5, 0.25), (0.75, 1), (1, 0))]
+        case .letterX: [line((0.12, 0), (0.88, 1)), line((0.88, 0), (0.12, 1))]
+        case .letterY: [line((0.1, 0), (0.5, 0.52)), line((0.9, 0), (0.5, 0.52), (0.5, 1))]
+        case .letterZ: [line((0.14, 0), (0.86, 0), (0.14, 1), (0.86, 1))]
         default: []
         }
     }

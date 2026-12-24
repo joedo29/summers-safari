@@ -3005,5 +3005,649 @@
       "instructions": "Put laundry in a basket together. Name each thing as it goes in.",
       "say": "\"Lll, lll, laundry!\""
     }
+  },
+  {
+    "id": "let-m",
+    "animal": "M",
+    "reviewPrompt": {
+      "prompt": "Where is the letter M?",
+      "choices": [{ "media": "m", "correct": true }, { "media": "s", "correct": false }],
+      "answer": "There's the letter M!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Ooh, ooh! Somebody is swinging in the trees. Pip looks up!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter M!",
+          "Monkey starts with the letter M. Ooh, ooh, ah, ah!",
+          "Mouse starts with the letter M too. Squeak, squeak!"
+        ],
+        "media": ["m", "monkey", "mouse"],
+        "parentPrompt": "Make the sound together: \"mmm, mmm, monkey!\" Hum it with your lips closed."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter M?",
+            "choices": [{ "media": "m", "correct": true }, { "media": "s", "correct": false }],
+            "correctFeedback": "Yes! That's the letter M!",
+            "gentleFeedback": "That's the letter S. Here's the letter M!"
+          },
+          {
+            "prompt": "Which one starts with M?",
+            "choices": [{ "media": "monkey", "correct": true }, { "media": "frog", "correct": false }],
+            "correctFeedback": "Yes! Monkey starts with M!",
+            "gentleFeedback": "That's a frog. Monkey starts with M!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with M?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter M!"] }
+    ],
+    "parentActivity": {
+      "title": "Marching",
+      "instructions": "March around the room together. March starts with M!",
+      "say": "\"Mmm, mmm, march!\""
+    }
+  },
+  {
+    "id": "let-n",
+    "animal": "N",
+    "reviewPrompt": {
+      "prompt": "Where is the letter N?",
+      "choices": [{ "media": "n", "correct": true }, { "media": "o", "correct": false }],
+      "answer": "There's the letter N!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Shh! Pip is in the cold blue sea. Who has that long, long horn?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter N!",
+          "Narwhal starts with the letter N. What a long horn!",
+          "Nest starts with the letter N too. So cozy!"
+        ],
+        "media": ["n", "narwhal", "nest"],
+        "parentPrompt": "Make the sound together: \"nnn, nnn, nest!\""
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter N?",
+            "choices": [{ "media": "n", "correct": true }, { "media": "o", "correct": false }],
+            "correctFeedback": "Yes! That's the letter N!",
+            "gentleFeedback": "That's the letter O. Here's the letter N!"
+          },
+          {
+            "prompt": "Which one starts with N?",
+            "choices": [{ "media": "narwhal", "correct": true }, { "media": "cow", "correct": false }],
+            "correctFeedback": "Yes! Narwhal starts with N!",
+            "gentleFeedback": "That's a cow. Narwhal starts with N!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with N?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter N!"] }
+    ],
+    "parentActivity": {
+      "title": "Nose and neck",
+      "instructions": "Touch your nose, then your neck. Both start with N!",
+      "say": "\"Nnn, nnn, nose!\""
+    }
+  },
+  {
+    "id": "let-o",
+    "animal": "O",
+    "reviewPrompt": {
+      "prompt": "Where is the letter O?",
+      "choices": [{ "media": "o", "correct": true }, { "media": "m", "correct": false }],
+      "answer": "There's the letter O!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip sees lots of wiggly arms in the water. One, two, three, so many!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter O!",
+          "Octopus starts with the letter O. Wiggle, wiggle!",
+          "Owl starts with the letter O too. Hoot, hoot!"
+        ],
+        "media": ["o", "octopus", "owl"],
+        "parentPrompt": "Make the sound together: \"oh, oh, open!\" Make your mouth round like the letter O."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter O?",
+            "choices": [{ "media": "o", "correct": true }, { "media": "m", "correct": false }],
+            "correctFeedback": "Yes! That's the letter O!",
+            "gentleFeedback": "That's the letter M. Here's the letter O!"
+          },
+          {
+            "prompt": "Which one starts with O?",
+            "choices": [{ "media": "octopus", "correct": true }, { "media": "sheep", "correct": false }],
+            "correctFeedback": "Yes! Octopus starts with O!",
+            "gentleFeedback": "That's a sheep. Octopus starts with O!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with O?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter O!"] }
+    ],
+    "parentActivity": {
+      "title": "Round like an O",
+      "instructions": "Make a big round O with your arms. Then look for round things at home.",
+      "say": "\"Look, a round O!\""
+    }
+  },
+  {
+    "id": "let-p",
+    "animal": "P",
+    "reviewPrompt": {
+      "prompt": "Where is the letter P?",
+      "choices": [{ "media": "p", "correct": true }, { "media": "m", "correct": false }],
+      "answer": "There's the letter P!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Splash! Oink! Pip has two friends to play with today!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter P!",
+          "Penguin starts with the letter P. Waddle, waddle!",
+          "Pig starts with the letter P too. Oink, oink!"
+        ],
+        "media": ["p", "penguin", "pig"],
+        "parentPrompt": "Make the sound together: \"puh, puh, pig!\" Feel the puff of air on your hand."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter P?",
+            "choices": [{ "media": "p", "correct": true }, { "media": "m", "correct": false }],
+            "correctFeedback": "Yes! That's the letter P!",
+            "gentleFeedback": "That's the letter M. Here's the letter P!"
+          },
+          {
+            "prompt": "Which one starts with P?",
+            "choices": [{ "media": "penguin", "correct": true }, { "media": "lion", "correct": false }],
+            "correctFeedback": "Yes! Penguin starts with P!",
+            "gentleFeedback": "That's a lion. Penguin starts with P!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with P?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter P!"] }
+    ],
+    "parentActivity": {
+      "title": "Pop, pop, pop",
+      "instructions": "Blow bubbles and pop them together. Pop starts with P!",
+      "say": "\"Puh, puh, pop!\""
+    }
+  },
+  {
+    "id": "let-q",
+    "animal": "Q",
+    "reviewPrompt": {
+      "prompt": "Where is the letter Q?",
+      "choices": [{ "media": "q", "correct": true }, { "media": "t", "correct": false }],
+      "answer": "There's the letter Q!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Ta-da! Pip is at a castle. Who is wearing a golden crown?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter Q!",
+          "Queen starts with the letter Q. Hello, queen!",
+          "Quail starts with the letter Q too. What a funny feather!"
+        ],
+        "media": ["q", "queen", "quail"],
+        "parentPrompt": "Make the sound together: \"kwuh, kwuh, queen!\""
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter Q?",
+            "choices": [{ "media": "q", "correct": true }, { "media": "t", "correct": false }],
+            "correctFeedback": "Yes! That's the letter Q!",
+            "gentleFeedback": "That's the letter T. Here's the letter Q!"
+          },
+          {
+            "prompt": "Which one starts with Q?",
+            "choices": [{ "media": "queen", "correct": true }, { "media": "dog", "correct": false }],
+            "correctFeedback": "Yes! Queen starts with Q!",
+            "gentleFeedback": "That's a dog. Queen starts with Q!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with Q?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter Q!"] }
+    ],
+    "parentActivity": {
+      "title": "Quiet and quick",
+      "instructions": "Tiptoe very quietly, then run very quickly. Quiet and quick start with Q!",
+      "say": "\"Shh, quiet! Now quick, quick, quick!\""
+    }
+  },
+  {
+    "id": "let-r",
+    "animal": "R",
+    "reviewPrompt": {
+      "prompt": "Where is the letter R?",
+      "choices": [{ "media": "r", "correct": true }, { "media": "o", "correct": false }],
+      "answer": "There's the letter R!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Hop, hop! Pip sees two long ears behind the flowers!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter R!",
+          "Rabbit starts with the letter R. Hop, hop, hop!",
+          "Rainbow starts with the letter R too. So many colors!"
+        ],
+        "media": ["r", "rabbit", "🌈"],
+        "parentPrompt": "Make the sound together: \"rrr, rrr, rabbit!\""
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter R?",
+            "choices": [{ "media": "r", "correct": true }, { "media": "o", "correct": false }],
+            "correctFeedback": "Yes! That's the letter R!",
+            "gentleFeedback": "That's the letter O. Here's the letter R!"
+          },
+          {
+            "prompt": "Which one starts with R?",
+            "choices": [{ "media": "rabbit", "correct": true }, { "media": "duck", "correct": false }],
+            "correctFeedback": "Yes! Rabbit starts with R!",
+            "gentleFeedback": "That's a duck. Rabbit starts with R!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with R?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter R!"] }
+    ],
+    "parentActivity": {
+      "title": "Run and rest",
+      "instructions": "Run to the door and back, then have a little rest. Both start with R!",
+      "say": "\"Rrr, rrr, run!\""
+    }
+  },
+  {
+    "id": "let-s",
+    "animal": "S",
+    "reviewPrompt": {
+      "prompt": "Where is the letter S?",
+      "choices": [{ "media": "s", "correct": true }, { "media": "m", "correct": false }],
+      "answer": "There's the letter S!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Slowly, slowly. Pip is watching somebody with a little house on their back!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter S!",
+          "Seal starts with the letter S. Clap, clap!",
+          "Snail starts with the letter S too. So slow!"
+        ],
+        "media": ["s", "seal", "snail"],
+        "parentPrompt": "Make the sound together: \"sss, sss, seal!\" Hiss like a snake."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter S?",
+            "choices": [{ "media": "s", "correct": true }, { "media": "m", "correct": false }],
+            "correctFeedback": "Yes! That's the letter S!",
+            "gentleFeedback": "That's the letter M. Here's the letter S!"
+          },
+          {
+            "prompt": "Which one starts with S?",
+            "choices": [{ "media": "seal", "correct": true }, { "media": "horse", "correct": false }],
+            "correctFeedback": "Yes! Seal starts with S!",
+            "gentleFeedback": "That's a horse. Seal starts with S!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with S?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter S!"] }
+    ],
+    "parentActivity": {
+      "title": "Sock search",
+      "instructions": "Look for socks together and make pairs. Sock starts with S!",
+      "say": "\"Sss, sss, sock!\""
+    }
+  },
+  {
+    "id": "let-t",
+    "animal": "T",
+    "reviewPrompt": {
+      "prompt": "Where is the letter T?",
+      "choices": [{ "media": "t", "correct": true }, { "media": "s", "correct": false }],
+      "answer": "There's the letter T!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip is tiptoeing in the tall grass. Who has orange and black stripes?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter T!",
+          "Tiger starts with the letter T. Roar!",
+          "Turtle starts with the letter T too. Slow and steady!"
+        ],
+        "media": ["t", "tiger", "turtle"],
+        "parentPrompt": "Make the sound together: \"tuh, tuh, tiger!\" Tap your tongue behind your teeth."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter T?",
+            "choices": [{ "media": "t", "correct": true }, { "media": "s", "correct": false }],
+            "correctFeedback": "Yes! That's the letter T!",
+            "gentleFeedback": "That's the letter S. Here's the letter T!"
+          },
+          {
+            "prompt": "Which one starts with T?",
+            "choices": [{ "media": "tiger", "correct": true }, { "media": "chicken", "correct": false }],
+            "correctFeedback": "Yes! Tiger starts with T!",
+            "gentleFeedback": "That's a chicken. Tiger starts with T!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with T?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter T!"] }
+    ],
+    "parentActivity": {
+      "title": "Tall tower",
+      "instructions": "Build a tower with blocks. How tall can it go? Tower starts with T!",
+      "say": "\"Tuh, tuh, tower!\""
+    }
+  },
+  {
+    "id": "let-u",
+    "animal": "U",
+    "reviewPrompt": {
+      "prompt": "Where is the letter U?",
+      "choices": [{ "media": "u", "correct": true }, { "media": "m", "correct": false }],
+      "answer": "There's the letter U!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Drip, drop! Pip feels the rain. What can keep us dry?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter U!",
+          "Umbrella starts with the letter U. No more rain on me!",
+          "Unicorn starts with the letter U too. So magical!"
+        ],
+        "media": ["u", "☂️", "unicorn"],
+        "parentPrompt": "Make the sound together: \"uh, uh, umbrella!\""
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter U?",
+            "choices": [{ "media": "u", "correct": true }, { "media": "m", "correct": false }],
+            "correctFeedback": "Yes! That's the letter U!",
+            "gentleFeedback": "That's the letter M. Here's the letter U!"
+          },
+          {
+            "prompt": "Which one starts with U?",
+            "choices": [{ "media": "☂️", "correct": true }, { "media": "bear", "correct": false }],
+            "correctFeedback": "Yes! Umbrella starts with U!",
+            "gentleFeedback": "That's a bear. Umbrella starts with U!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with U?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter U!"] }
+    ],
+    "parentActivity": {
+      "title": "Up, up, up!",
+      "instructions": "Lift your child up high, or reach up together. Up starts with U!",
+      "say": "\"Uh, uh, up!\""
+    }
+  },
+  {
+    "id": "let-v",
+    "animal": "V",
+    "reviewPrompt": {
+      "prompt": "Where is the letter V?",
+      "choices": [{ "media": "v", "correct": true }, { "media": "o", "correct": false }],
+      "answer": "There's the letter V!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Listen! Pip hears pretty music. What could it be?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter V!",
+          "Violin starts with the letter V. What pretty music!",
+          "Van starts with the letter V too. Beep, beep!"
+        ],
+        "media": ["v", "🎻", "🚐"],
+        "parentPrompt": "Make the sound together: \"vvv, vvv, van!\" Feel your lip buzz."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter V?",
+            "choices": [{ "media": "v", "correct": true }, { "media": "o", "correct": false }],
+            "correctFeedback": "Yes! That's the letter V!",
+            "gentleFeedback": "That's the letter O. Here's the letter V!"
+          },
+          {
+            "prompt": "Which one starts with V?",
+            "choices": [{ "media": "🎻", "correct": true }, { "media": "fish", "correct": false }],
+            "correctFeedback": "Yes! Violin starts with V!",
+            "gentleFeedback": "That's a fish. Violin starts with V!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with V?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter V!"] }
+    ],
+    "parentActivity": {
+      "title": "Vroom, vroom",
+      "instructions": "Push a toy car around the floor. Vroom starts with V!",
+      "say": "\"Vvv, vvv, vroom!\""
+    }
+  },
+  {
+    "id": "let-w",
+    "animal": "W",
+    "reviewPrompt": {
+      "prompt": "Where is the letter W?",
+      "choices": [{ "media": "w", "correct": true }, { "media": "o", "correct": false }],
+      "answer": "There's the letter W!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Whoosh! Pip is sailing on the big blue sea. Something huge is swimming by!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter W!",
+          "Whale starts with the letter W. Splash!",
+          "Wolf starts with the letter W too. Ow, ow, owoo!"
+        ],
+        "media": ["w", "whale", "wolf"],
+        "parentPrompt": "Make the sound together: \"wuh, wuh, wolf!\" Make a tiny round mouth."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter W?",
+            "choices": [{ "media": "w", "correct": true }, { "media": "o", "correct": false }],
+            "correctFeedback": "Yes! That's the letter W!",
+            "gentleFeedback": "That's the letter O. Here's the letter W!"
+          },
+          {
+            "prompt": "Which one starts with W?",
+            "choices": [{ "media": "whale", "correct": true }, { "media": "cat", "correct": false }],
+            "correctFeedback": "Yes! Whale starts with W!",
+            "gentleFeedback": "That's a cat. Whale starts with W!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with W?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter W!"] }
+    ],
+    "parentActivity": {
+      "title": "Wave and wiggle",
+      "instructions": "Wave to each other, then wiggle all over. Both start with W!",
+      "say": "\"Wuh, wuh, wave!\""
+    }
+  },
+  {
+    "id": "let-x",
+    "animal": "X",
+    "reviewPrompt": {
+      "prompt": "Where is the letter X?",
+      "choices": [{ "media": "x", "correct": true }, { "media": "o", "correct": false }],
+      "answer": "There's the letter X!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip found a big box. What is inside? Let's look!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter X!",
+          "X-ray starts with the letter X. I can see the bones!",
+          "Fox ends with the letter X. Hello, fox!"
+        ],
+        "media": ["x", "🩻", "fox"],
+        "parentPrompt": "Make the sound together: \"ks, ks, fox!\" We hear X at the end of fox and box."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter X?",
+            "choices": [{ "media": "x", "correct": true }, { "media": "o", "correct": false }],
+            "correctFeedback": "Yes! That's the letter X!",
+            "gentleFeedback": "That's the letter O. Here's the letter X!"
+          },
+          {
+            "prompt": "Which one ends with X?",
+            "choices": [{ "media": "fox", "correct": true }, { "media": "cow", "correct": false }],
+            "correctFeedback": "Yes! Fox ends with X!",
+            "gentleFeedback": "That's a cow. Fox ends with X!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else ends with X?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter X!"] }
+    ],
+    "parentActivity": {
+      "title": "Make an X",
+      "instructions": "Cross your arms to make a letter X. Then give a big hug!",
+      "say": "\"X! Hug!\""
+    }
+  },
+  {
+    "id": "let-y",
+    "animal": "Y",
+    "reviewPrompt": {
+      "prompt": "Where is the letter Y?",
+      "choices": [{ "media": "y", "correct": true }, { "media": "m", "correct": false }],
+      "answer": "There's the letter Y!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Yawn! Somebody very furry is just waking up. Good morning!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter Y!",
+          "Yak starts with the letter Y. So fluffy!",
+          "Yo-yo starts with the letter Y too. Up and down!"
+        ],
+        "media": ["y", "yak", "🪀"],
+        "parentPrompt": "Make the sound together: \"yuh, yuh, yak!\""
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter Y?",
+            "choices": [{ "media": "y", "correct": true }, { "media": "m", "correct": false }],
+            "correctFeedback": "Yes! That's the letter Y!",
+            "gentleFeedback": "That's the letter M. Here's the letter Y!"
+          },
+          {
+            "prompt": "Which one starts with Y?",
+            "choices": [{ "media": "yak", "correct": true }, { "media": "pig", "correct": false }],
+            "correctFeedback": "Yes! Yak starts with Y!",
+            "gentleFeedback": "That's a pig. Yak starts with Y!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with Y?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter Y!"] }
+    ],
+    "parentActivity": {
+      "title": "Yes or yuck?",
+      "instructions": "At snack time, taste something and say yum or yuck. Both start with Y!",
+      "say": "\"Yuh, yuh, yum!\""
+    }
+  },
+  {
+    "id": "let-z",
+    "animal": "Z",
+    "reviewPrompt": {
+      "prompt": "Where is the letter Z?",
+      "choices": [{ "media": "z", "correct": true }, { "media": "o", "correct": false }],
+      "answer": "There's the letter Z!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Clip, clop! Pip sees black and white stripes. Who is that?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This is the letter Z!",
+          "Zebra starts with the letter Z. So many stripes!",
+          "Zucchini starts with the letter Z too. Yum, yum!"
+        ],
+        "media": ["z", "zebra", "zucchini"],
+        "parentPrompt": "Make the sound together: \"zzz, zzz, zebra!\" Buzz like a bee."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the letter Z?",
+            "choices": [{ "media": "z", "correct": true }, { "media": "o", "correct": false }],
+            "correctFeedback": "Yes! That's the letter Z!",
+            "gentleFeedback": "That's the letter O. Here's the letter Z!"
+          },
+          {
+            "prompt": "Which one starts with Z?",
+            "choices": [{ "media": "zebra", "correct": true }, { "media": "elephant", "correct": false }],
+            "correctFeedback": "Yes! Zebra starts with Z!",
+            "gentleFeedback": "That's an elephant. Zebra starts with Z!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What else starts with Z?\" Look around the room together."
+      },
+      { "type": "celebrate", "narration": ["You know the letter Z!"] }
+    ],
+    "parentActivity": {
+      "title": "Zip it up",
+      "instructions": "Let your child help zip a jacket up and down. Zip starts with Z!",
+      "say": "\"Zzz, zzz, zip!\""
+    }
   }
 ]

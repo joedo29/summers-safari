@@ -78,6 +78,19 @@ final class Drawing: Play {
         }
         expect("You made a letter A")
     }
+    /// One long curve, there and back.
+    func testTraceCurve() {
+        open(94, 0)
+        let side = min(bw, bh) - 104
+        follow(10) { u in
+            let x: Double, y: Double
+            if u < 0.14 { (x, y) = (0.14, u / 0.14 * 0.64) }
+            else if u > 0.86 { (x, y) = (0.86, (1 - u) / 0.14 * 0.64) }
+            else { let a = (1 - (u - 0.14) / 0.72) * .pi; (x, y) = (0.5 + cos(a) * 0.36, 0.64 + sin(a) * 0.36) }
+            return CGPoint(x: bw / 2 + (x - 0.5) * side, y: bh / 2 + (y - 0.5) * side)
+        }
+        expect("You made a letter U")
+    }
     func testDots() {
         open(8, 7)
         dots([(1, 0.08)]); expect("Find number one")
@@ -411,15 +424,18 @@ final class ComingHome: Play {
     func testNumber() { finish(54, "One") }
     func testShape() { finish(64, "Circle") }
     func testLetter() { finish(74, "A") }
+    /// The very last lesson has nothing after it, so the first letter is next.
+    func testLastLetter() { finishLast(99, "Z", next: "A") }
     /// Finishing number 10 doesn't count number 1 as done: that's the one to play next.
-    func testNumberTen() {
+    func testNumberTen() { finishLast(63, "Ten", next: "One") }
+    private func finishLast(_ lesson: Int, _ name: String, next: String) {
         continueAfterFailure = false
-        app = XCUIApplication(); app.launchArguments = ["-finish", "63"]; app.launch()
+        app = XCUIApplication(); app.launchArguments = ["-finish", "\(lesson)"]; app.launch()
         let check = app.buttons["Finish"].firstMatch
         wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: check)], timeout: 40)
         check.tap(); sleep(3)
-        XCTAssertEqual(app.buttons["Ten"].firstMatch.value as? String, "Played")
-        XCTAssertEqual(app.buttons["One"].firstMatch.value as? String, "Play next")
+        XCTAssertEqual(app.buttons[name].firstMatch.value as? String, "Played")
+        XCTAssertEqual(app.buttons[next].firstMatch.value as? String, "Play next")
     }
 }
 

@@ -1009,6 +1009,172 @@ enum GameList {
             Game("Yellow lemons! Touch each one to count them.", .count("🍋", 5), "Lemon starts with L."),
             Game("Stand up tall like the letter L! Reach up high.", .move("lion", .stretch), "So tall! Lion starts with L."),
         ],
+        // M
+        "let-m": [
+            Game("Help the monkey climb along the letter M!", .trace(.letterM, traveler: "monkey", color: 0x8B5A2B), "Ooh, ooh! You made a letter M!"),
+            Game("The letter M looks like two mountains. Can you find all four?", .findAll("m", among: ["o", "s", "c", "e"]), "You found every letter M!"),
+            Game("Mango starts with M! Give the monkey three mangoes.", .feed(mouth: "monkey", food: "🥭", sound: nil), "Yum! Monkey and mango start with M."),
+            Game("The mouse is hungry. Help it find all the cheese.", .gather("mouse", "🧀"), "Squeak! Mouse starts with M."),
+            Game("The monkey is hiding in the palm trees. Tap it when it pops up!", .peek("monkey", from: "🌴"), "Ooh, ooh! What a silly monkey!"),
+            Game("Monkey, mouse and moon are under the cards. Find two the same.", .memory(["monkey", "mouse", "🌙"]), "Monkey, mouse, moon! They all start with M."),
+            Game("Music starts with M! Shake the maraca that lights up.", .music(.littleLamb, drum: "🪇"), "Shake, shake! What lovely music!"),
+            Game("The moon is hiding behind a cloud. Can you find it?", .hide("🌙", behind: "☁️"), "There's the moon! Moon starts with M."),
+        ],
+        // N
+        "let-n": [
+            Game("Fly the little bird along the letter N!", .trace(.letterN, traveler: "🐦", color: 0xE5383B), "Tweet, tweet! You made a letter N!"),
+            Game("The letter N is hiding here. Can you find four?", .findAll("n", among: ["o", "s", "c", "t"]), "You found every letter N!"),
+            Game("Nut starts with N! Help the squirrel find the nuts.", .gather("squirrel", "🥜"), "Crunch! The squirrel found every nut."),
+            Game("Look at all the nests! Touch each one to count them.", .count("🪺", 4), "Nest starts with N."),
+            Game("The narwhal picture is in pieces! Can you fix it?", .puzzle(picture: "narwhal"), "Hello, narwhal! Narwhal starts with N."),
+            Game("There's dirt all over the picture! Rub it off. What starts with N?", .wipe(picture: "nest", .dirt), "It's a nest with little eggs!"),
+            Game("Night starts with N! Move the light to find three friends in the dark.", .light(["owl", "mouse", "wolf"]), "Good night, friends! Night starts with N."),
+            Game("Three letters are buried in the sand. Pull them out!", .pull("n", .sand), "They were all letter N!"),
+        ],
+        // O
+        "let-o": [
+            Game("Help the octopus swim around the letter O!", .trace(.letterO, traveler: "octopus", color: 0x2F7FE0), "Round and round! You made a letter O!"),
+            Game("The letter O is round like a ball. Find all four!", .findAll("o", among: ["m", "t", "e", "k"]), "You found every letter O!"),
+            Game("Does it start with O or with M? Put each one with its letter.", .sort(Bin(label: "O", color: 0x2F7FE0), Bin(label: "M", color: 0x8B5A2B), [
+                .starts("octopus", "octopus", "O", first: true), .starts("monkey", "monkey", "M", first: false), .starts("🍊", "orange", "O", first: true),
+                .starts("🥛", "milk", "M", first: false), .starts("owl", "owl", "O", first: true)]), "Owl starts with O. You know your letters!"),
+            Game("Juicy oranges are falling! Can you catch them in the basket?", .catch("🍊", with: "🧺"), "So many oranges! Orange starts with O."),
+            Game("The owl is hiding behind a tree. Which tree is it?", .hide("owl", behind: "🌳"), "Hoot, hoot! Owl starts with O."),
+            Game("Hoot, hoot! Listen for the owl. Who is making that sound?", .listen([
+                .init(animal: "owl", sound: "owl-hoot", others: ["pig", "cow"]), .init(animal: "cat", sound: "cat-meow", others: ["owl", "duck"]),
+                .init(animal: "octopus", sound: "octopus-bloop", others: ["dog", "lion"])]), "Owl and octopus start with O!"),
+            Game("One of these is different. Can you find the odd one out?", .odd([("o", "k"), ("🍊", "🍌"), ("octopus", "crab")]), "Odd starts with O! Great looking!"),
+            Game("Wiggle your arms like an octopus! Side to side.", .move("octopus", .sway), "Wiggle, wiggle! So many arms!"),
+        ],
+        // P
+        "let-p": [
+            Game("Help the penguin slide along the letter P!", .trace(.letterP, traveler: "penguin", color: 0xF5871F), "Whee! You made a letter P!"),
+            Game("Peek, peek! Where is the letter P? Find all four.", .findAll("p", among: ["m", "s", "e", "a"]), "You found every letter P!"),
+            Game("Paint starts with P! Paint the letter any way you like.", .paint("p"), "What a pretty letter P!"),
+            Game("Popcorn starts with P! Pop six pieces.", .pop(["🍿"], count: 6, bubbles: false), "Pop, pop, pop! Yummy popcorn!"),
+            Game("It's dark! Move the light to find three friends who start with P.", .light(["penguin", "pig", "panda"]), "Penguin, pig, panda! They all start with P."),
+            Game("Pear starts with P! Give the pig three pears.", .feed(mouth: "pig", food: "🍐", sound: nil), "Oink! Thank you for the pears."),
+            Game("Small panda, medium panda, big panda! Put them in order.", .order("panda"), "Three pandas in a row! Panda starts with P."),
+            Game("Who is behind the door? Open door number three!", .doors(["pig", "penguin", "parrot", "panda"], order: [3, 1]), "Parrot and pig start with P!"),
+        ],
+        // Q
+        "let-q": [
+            Game("Slide the golden crown around the letter Q!", .trace(.letterQ, traveler: "👑", color: 0x3FA34D), "So shiny! You made a letter Q!"),
+            Game("The letter Q has a little tail. Find all four!", .findAll("q", among: ["t", "s", "m", "a"]), "You found every letter Q!"),
+            Game("The queen lost her crown! Follow the path to bring it back.", .path(traveler: "👑", goal: "queen", bends: 2, color: 0x3FA34D), "Thank you! Queen starts with Q."),
+            Game("The quail picture is in pieces! Can you put it together?", .puzzle(picture: "quail"), "Hello, quail! Quail starts with Q."),
+            Game("It's so foggy! Rub the fog away. Who starts with Q?", .wipe(picture: "queen", .fog), "It's the queen! Hello!"),
+            Game("Make the letter Q sparkle! Put the jewels on.", .sticker(picture: "q", ["💎", "👑", "💜", "🌟", "💍"]), "What a royal letter Q!"),
+            Game("Quack starts with Q! Shh, listen. Who is making that sound?", .listen([
+                .init(animal: "duck", sound: "duck-quack", others: ["lion", "pig"]), .init(animal: "frog", sound: "frog-croak", others: ["duck", "cow"]),
+                .init(animal: "sheep", sound: "sheep-baa", others: ["duck", "cat"])]), "Quack, quack! Quiet ears hear everything!"),
+            Game("There's a present for the queen! Tap, tap, tap to open it.", .hatch("🎁", inside: "👑"), "Look! The queen has a new crown!"),
+        ],
+        // R
+        "let-r": [
+            Game("Fly the rocket along the letter R!", .trace(.letterR, traveler: "🚀", color: 0x8E5BC8), "Zoom! You made a letter R!"),
+            Game("Ready, set, look! Find the letter R four times.", .findAll("r", among: ["o", "t", "s", "c"]), "You found every letter R!"),
+            Game("Hop, rabbit! Jump across the letters to the rainbow.", .hop("rabbit", on: "r", to: "🌈"), "Rabbit and rainbow start with R!"),
+            Game("Rose starts with R! Press and hold the water to help it grow.", .hold(from: "🌱", to: "🌹", button: "💧"), "What a beautiful red rose!"),
+            Game("Robot, rocket, robot, rocket. What comes next?", .pattern([(["🤖", "🚀", "🤖", "🚀"], "🤖"), (["r", "o", "r", "o"], "r"), (["🌹", "🌹", "🚀", "🌹", "🌹"], "🚀")]), "Robot, rocket, rose! They all start with R."),
+            Game("Does it start with R or with S? Put each one with its letter.", .sort(Bin(label: "R", color: 0x8E5BC8), Bin(label: "S", color: 0x2E8FA8), [
+                .starts("🤖", "robot", "R", first: true), .starts("☀️", "sun", "S", first: false), .starts("rabbit", "rabbit", "R", first: true),
+                .starts("snail", "snail", "S", first: false), .starts("🌈", "rainbow", "R", first: true)]), "Rainbow starts with R. You know your letters!"),
+            Game("Walk like a robot! Stomp, stomp, stomp.", .move("🤖", .stomp), "Beep, beep! Robot starts with R."),
+            Game("Raccoon starts with R! Tap the raccoon when it peeks out.", .peek("🦝", from: "🌲"), "Hello, raccoon! What quick fingers!"),
+        ],
+        // S
+        "let-s": [
+            Game("Help the snail slide along the curvy letter S!", .trace(.letterS, traveler: "snail", color: 0x2E8FA8), "Slowly, slowly! You made a letter S!"),
+            Game("The letter S curls like a snake. Can you find all four?", .findAll("s", among: ["m", "t", "a", "o"]), "You found every letter S!"),
+            Game("Stars are falling from the sky! Slide the basket to catch them.", .catch("⭐", with: "🧺"), "So many shiny stars! Star starts with S."),
+            Game("Seal, snail and sun are under the cards. Find two the same.", .memory(["seal", "snail", "☀️"]), "Seal, snail, sun! They all start with S."),
+            Game("The seal is hungry. Help it find five fish.", .gather("seal", "🐟"), "Clap, clap! Seal starts with S."),
+            Game("So many socks! Touch each one to count them.", .count("🧦", 5), "Sock starts with S."),
+            Game("Somebody is under the snow! Brush it away. Who starts with S?", .wipe(picture: "seal", .snow), "It's a happy seal!"),
+            Game("Join the dots in order. What shape starts with S?", .dots(.star, reveals: "⭐"), "It's a shiny star! Star starts with S."),
+        ],
+        // T
+        "let-t": [
+            Game("Drive the train along the letter T!", .trace(.letterT, traveler: "🚂", color: 0xE0559A), "Choo, choo! You made a letter T!"),
+            Game("The letter T has a flat hat on top. Find all four!", .findAll("t", among: ["o", "s", "b", "e"]), "You found every letter T!"),
+            Game("The turtle wants to swim. Follow the path to the sea!", .path(traveler: "turtle", goal: "🌊", bends: 2, color: 0xE0559A), "Splash! Turtle starts with T."),
+            Game("Trumpet starts with T! Tap the trumpet that lights up.", .music(.hotCrossBuns, drum: "🎺"), "Toot, toot! What a great song!"),
+            Game("The tiger picture is all mixed up! Can you fix it?", .puzzle(picture: "tiger-cubs"), "Hello, little tigers! Tiger starts with T."),
+            Game("Turn starts with T! Turn around and around like the turtle.", .move("turtle", .spin), "Round and round! Good turning!"),
+            Game("Tomatoes are bouncing by! Tap six tomatoes.", .pop(["🍅"], count: 6, bubbles: false), "So many tomatoes! Tomato starts with T."),
+            Game("Can you join each letter to its friend?", .match([("t", "tiger"), ("p", "penguin"), ("s", "seal")]), "Tiger, penguin and seal found their letters!"),
+        ],
+        // U
+        "let-u": [
+            Game("Help the unicorn gallop down and up the letter U!", .trace(.letterU, traveler: "🦄", color: 0xD98A00), "Hooray! You made a letter U!"),
+            Game("The letter U is like a big cup. Can you find all four?", .findAll("u", among: ["s", "t", "m", "e"]), "You found every letter U!"),
+            Game("It's raining! Slide the umbrella to catch the raindrops.", .catch("💧", with: "☂️"), "Splish, splash! Umbrella starts with U."),
+            Game("The unicorn is hiding behind a cloud. Which cloud is it?", .hide("🦄", behind: "☁️"), "There you are! Unicorn starts with U."),
+            Game("Make the unicorn even prettier! Put the stickers on.", .sticker(picture: "unicorn", ["🌸", "⭐", "💜", "🌈", "🎀"]), "What a magical unicorn!"),
+            Game("Up, up! Umbrellas are floating by. Tap six of them.", .pop(["☂️"], count: 6, bubbles: false), "Up and away! Up starts with U."),
+            Game("Unicorn, umbrella and a letter are under the cards. Find two the same.", .memory(["🦄", "☂️", "u"]), "Unicorn and umbrella start with U!"),
+            Game("Up starts with U! Jump up, up, up!", .move("🦄", .jump), "So high! Great jumping!"),
+        ],
+        // V
+        "let-v": [
+            Game("Drive the van down and up the letter V!", .trace(.letterV, traveler: "🚐", color: 0x5A6BD6), "Beep, beep! You made a letter V!"),
+            Game("The letter V is pointy at the bottom. Find all four!", .findAll("v", among: ["o", "s", "t", "c"]), "You found every letter V!"),
+            Game("Violin starts with V! Tap the violin that lights up.", .music(.rowYourBoat, drum: "🎻"), "What a beautiful violin song!"),
+            Game("Vegetable starts with V! Give the rabbit three pieces of broccoli.", .feed(mouth: "rabbit", food: "🥦", sound: nil), "Munch, munch! Yummy vegetables!"),
+            Game("Volcano starts with V! Tap, tap, tap. What will pop out?", .hatch("🌋", inside: "v"), "Boom! It's a letter V!"),
+            Game("Small van, medium van, big van! Put them in order.", .order("🚐"), "Three vans in a row! Van starts with V."),
+            Game("Does it start with V or with T? Put each one with its letter.", .sort(Bin(label: "V", color: 0x5A6BD6), Bin(label: "T", color: 0xE0559A), [
+                .starts("🎻", "violin", "V", first: true), .starts("tiger", "tiger", "T", first: false), .starts("🚐", "van", "V", first: true),
+                .starts("🚂", "train", "T", first: false), .starts("🌋", "volcano", "V", first: true)]), "Volcano starts with V. You know your letters!"),
+            Game("There's a letter under all this mud! Rub it clean. Which one is it?", .wipe(picture: "v", .mud), "It's the letter V!"),
+        ],
+        // W
+        "let-w": [
+            Game("Help the whale swim down and up the letter W!", .trace(.letterW, traveler: "whale", color: 0xF2557F), "Splash! You made a letter W!"),
+            Game("The letter W goes up and down like a wave. Find all four!", .findAll("w", among: ["o", "s", "c", "e"]), "You found every letter W!"),
+            Game("Worm starts with W! The worm is hiding behind an apple. Can you find it?", .hide("🪱", behind: "🍎"), "Wiggle, wiggle! Hello, worm!"),
+            Game("Who starts with W? Listen! Who is making that sound?", .listen([
+                .init(animal: "wolf", sound: "wolf-howl", others: ["duck", "cat"]), .init(animal: "whale", sound: "whale-song", others: ["pig", "horse"]),
+                .init(animal: "dog", sound: "dog-bark", others: ["whale", "cow"])]), "Wolf and whale start with W!"),
+            Game("Watermelon starts with W! Touch each one to count them.", .count("🍉", 4), "Yum! Juicy watermelon!"),
+            Game("Someone is waiting behind the doors! Open door number one.", .doors(["whale", "duck", "bear", "wolf"], order: [1, 4]), "Whale and wolf start with W!"),
+            Game("The wolf picture is in pieces! Can you put it together?", .puzzle(picture: "wolf-pack"), "Ow, ow, owoo! Wolf starts with W."),
+            Game("Waddle starts with W! Waddle like a penguin.", .move("penguin", .waddle), "Waddle, waddle! Good walking!"),
+        ],
+        // X
+        "let-x": [
+            Game("Help the fox run along the letter X!", .trace(.letterX, traveler: "🦊", color: 0x1F9E8F), "Criss, cross! You made a letter X!"),
+            Game("The letter X is like two crossed sticks. Find all four!", .findAll("x", among: ["o", "s", "b", "e"]), "You found every letter X!"),
+            Game("Box ends with X! Tap the box. Who is inside?", .hatch("📦", inside: "🦊"), "It's a fox! Fox and box end with X."),
+            Game("Look at the foggy picture! Rub it clear. What starts with X?", .wipe(picture: "🩻", .fog), "It's an X-ray! You can see the bones."),
+            Game("X marks the spot! Follow the path with the fox.", .path(traveler: "🦊", goal: "x", bends: 3, color: 0x1F9E8F), "You found the letter X!"),
+            Game("Fox, box and X-ray are under the cards. Find two the same.", .memory(["🦊", "📦", "🩻"]), "Fox, box, X-ray! They all have an X."),
+            Game("These letters lost their shadows. Can you match them?", .shadow(["x", "a", "t"]), "Every letter has its shadow!"),
+            Game("Six ends with X! Pop six bubbles.", .pop(["x"], count: 6, bubbles: true), "Pop! You popped every letter X!"),
+        ],
+        // Y
+        "let-y": [
+            Game("Roll the yo-yo along the letter Y!", .trace(.letterY, traveler: "🪀", color: 0xC0392B), "Yippee! You made a letter Y!"),
+            Game("The letter Y has two arms up high. Find all four!", .findAll("y", among: ["o", "s", "m", "c"]), "You found every letter Y!"),
+            Game("Yarn starts with Y! Help the cat find the balls of yarn.", .gather("cat", "🧶"), "Meow! The cat found all the yarn."),
+            Game("The yak picture is in pieces! Can you fix it?", .puzzle(picture: "yak"), "Hello, fluffy yak! Yak starts with Y."),
+            Game("Yo-yo, yarn, yo-yo, yarn. What comes next?", .pattern([(["🪀", "🧶", "🪀", "🧶"], "🪀"), (["y", "m", "y", "m"], "y"), (["🧶", "🧶", "🪀", "🧶", "🧶"], "🪀")]), "Yes, yes, yes! Yes starts with Y."),
+            Game("Yawn starts with Y! Stretch up high and yawn.", .move("cat", .stretch), "Yawn! What a big stretch!"),
+            Game("Yellow starts with Y! Put yellow things on the letter Y.", .sticker(picture: "y", ["🌻", "🌟", "🍋", "🍌", "🐤"]), "What a sunny letter Y!"),
+            Game("Small, medium, big! Put the balls of yarn in order.", .order("🧶"), "Three balls of yarn! Yarn starts with Y."),
+        ],
+        // Z
+        "let-z": [
+            Game("Help the zebra zigzag along the letter Z!", .trace(.letterZ, traveler: "zebra", color: 0x8B5A2B), "Zig, zag, zoom! You made a letter Z!"),
+            Game("The letter Z goes zig and zag. Can you find all four?", .findAll("z", among: ["o", "c", "e", "a"]), "You found every letter Z!"),
+            Game("Zoo starts with Z! It's night at the zoo. Find three animals with the light.", .light(["zebra", "lion", "elephant"]), "Good night, zoo! Zebra starts with Z."),
+            Game("Jump, zebra! Zoom across the letters to the tree.", .hop("zebra", on: "z", to: "🌳"), "The zebra zoomed over every letter Z!"),
+            Game("Color the zebra any way you like!", .paint("zebra"), "What a colorful zebra! Zebra starts with Z."),
+            Game("The zebra family picture is in pieces! Can you fix it?", .puzzle(picture: "zebra-family"), "Hello, zebras! So many stripes!"),
+            Game("Which letter goes with which animal? Join them up!", .match([("z", "zebra"), ("w", "whale"), ("d", "duck")]), "Zebra, whale and duck found their letters!"),
+            Game("Zip, zip! Three letters are stuck in the soil. Pull them out!", .pull("z", .soil), "They were all letter Z! You know the whole alphabet!"),
+        ],
     ]
 
     // MARK: Choosing what to play

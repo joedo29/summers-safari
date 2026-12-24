@@ -194,7 +194,7 @@ Made for this project, with no outside source:
 
 ## Cartoon pictures in the iPhone app
 
-All animal pictures in the iPhone app and the igloo in the letter lessons (`ios/Cartoon`, 130 pictures) and the game cutouts made from them (`ios/Cutouts`) were drawn for this project on a Mac with FLUX.1-schnell (Apache-2.0), using the 4-bit build `dhairyashil/FLUX.1-schnell-mflux-4bit` (Apache-2.0) and mflux. The images are original work with no outside source. Each picture's description is in `ios/art-tools/prompts.py`, and `ios/art-tools/draw.py` draws them again. The photos listed above stay in the repository for the web app, and the iPhone app uses them only where it has no cartoon.
+All animal pictures in the iPhone app and the igloo, nest, queen and zucchini in the letter lessons (`ios/Cartoon`, 138 pictures) and the game cutouts made from them (`ios/Cutouts`) were drawn for this project on a Mac with FLUX.1-schnell (Apache-2.0), using the 4-bit build `dhairyashil/FLUX.1-schnell-mflux-4bit` (Apache-2.0) and mflux. The images are original work with no outside source. Each picture's description is in `ios/art-tools/prompts.py`, and `ios/art-tools/draw.py` draws them again. The photos listed above stay in the repository for the web app, and the iPhone app uses them only where it has no cartoon.
 
 ## Voice
 

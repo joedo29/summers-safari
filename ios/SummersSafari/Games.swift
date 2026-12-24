@@ -79,7 +79,8 @@ struct Game {
     }
 
     enum Shape: String { case circle, square, triangle, star, heart, wave, zigzag, spiral, house, diamond, fish, moon, oval, rectangle, hexagon,
-        letterA, letterB, letterC, letterD, letterE, letterF, letterG, letterH, letterI, letterJ, letterK, letterL }
+        letterA, letterB, letterC, letterD, letterE, letterF, letterG, letterH, letterI, letterJ, letterK, letterL,
+        letterM, letterN, letterO, letterP, letterQ, letterR, letterS, letterT, letterU, letterV, letterW, letterX, letterY, letterZ }
     enum Mess { case mud, snow, fog, sand, dirt, suds }
     enum Ground { case soil, sand, leaves }
     enum Motion { case stomp, jump, sway, spin, stretch, waddle }

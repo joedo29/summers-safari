@@ -2,7 +2,7 @@
 
 The native version, in Swift and SwiftUI. It reads its lessons, photos and sounds straight from the web app's folders (`../curriculum`, `../public`), so there is one copy of each.
 
-Eighty-six lessons: 44 animals, 10 colors, the numbers 1 to 10, 10 shapes and the letters A to L. The animals are Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat, Panda, Kangaroo, Crocodile, Dolphin, Hippo, Koala, Snail, Crab, Squirrel, Flamingo and Seal. Wolf, Dog, Cat, Horse, Sheep, Owl and everything from Giraffe on are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
+One hundred lessons: 44 animals, 10 colors, the numbers 1 to 10, 10 shapes and the letters A to Z. The animals are Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat, Panda, Kangaroo, Crocodile, Dolphin, Hippo, Koala, Snail, Crab, Squirrel, Flamingo and Seal. Wolf, Dog, Cat, Horse, Sheep, Owl and everything from Giraffe on are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
 
 ## The games
 
@@ -10,7 +10,7 @@ The home screen is an adventure map: each place (Savanna, Pond, Farm, Ocean and 
 
 Along the bottom are five subjects: Animals, Colors, Numbers, Shapes and Letters. Each has its own trail and its own next lesson. A lesson's subject comes from its id: `col-`, `num-`, `shp-` and `let-` lessons are colors, numbers, shapes and letters, and everything else is an animal. Those lessons use the `playroom` scene and draw their pictures in `Picture.swift` (colors, shapes and numbers by name, and any emoji, like `🦆🦆🦆` for three ducks), so they need no photos.
 
-A picture called `a` is the capital letter A, in lessons and in games. To add M to Z: add a `let-` lesson, its `LessonExtras` and its eight games, and give the letter a `Game.Shape` whose `lines` are its strokes in writing order, for the tracing game. Pip says "Bear starts with B", not "B is for bear", because the voice can read a lone "A" at the start of a sentence as "uh".
+A picture called `a` is the capital letter A, in lessons and in games. A letter's tracing game follows its `Game.Shape`, whose `lines` are the strokes in writing order. Every word starts with its letter, except that X also uses words that end with it (fox, box). Pip says "Bear starts with B", not "B is for bear", because the voice can read a lone "A" at the start of a sentence as "uh".
 
 There are 592 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
 
@@ -76,7 +76,7 @@ Tapping Pip's words, or the orange speaker beside them, says them again. In a ga
 
 ## The videos
 
-Every lesson ends with a video about its own subject: 43 from Ms. Rachel's channel (@msrachel), 33 from Sesame Street, and 10 from other children's channels where neither has a close match (Pinkfong, Super Simple Songs, Wild Kratts, StoryBots on Netflix Jr., Little Baby Bum, Happy Go English). `./test.sh check` fails if a lesson has none.
+Every lesson ends with a video about its own subject: 43 from Ms. Rachel's channel (@msrachel), 47 from Sesame Street, and 10 from other children's channels where neither has a close match (Pinkfong, Super Simple Songs, Wild Kratts, StoryBots on Netflix Jr., Little Baby Bum, Happy Go English). `./test.sh check` fails if a lesson has none.
 
 Matching the subject comes first. Look at the pictures, not only the title: the animal, color, number, shape or letter should be on screen or sung about for most of the clip. Then prefer Ms. Rachel and Sesame Street. Leave out logos and "subscribe" screens with `start` and `end`.
 
