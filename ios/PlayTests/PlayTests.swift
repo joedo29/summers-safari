@@ -459,3 +459,21 @@ final class EverySubject: Play {
     func testShape() { check(68) }
     func testLetter() { check(76) }
 }
+
+/// Each lesson's video plays once. After that the lesson has one step fewer.
+final class VideoOnce: Play {
+    private func steps(_ lesson: Int, watched: String) -> Int {
+        app = XCUIApplication(); app.launchArguments = ["-lesson", "\(lesson)", "-watched", watched]; app.launch()
+        let trail = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Step 1 of'")).firstMatch
+        XCTAssertTrue(trail.waitForExistence(timeout: 10))
+        return Int(trail.label.split(separator: " ").last ?? "") ?? 0
+    }
+    func testEverySubject() throws {
+        try XCTSkipIf(Bundle(for: Self.self).bundleIdentifier?.contains("hellopip") == true, "Hello Pip has no videos")
+        for (lesson, id) in [(0, "a23-d001"), (44, "col-red"), (54, "num-1"), (64, "shp-circle"), (74, "let-a")] {
+            let before = steps(lesson, watched: "another")
+            XCTAssertGreaterThan(before, 5)
+            XCTAssertEqual(steps(lesson, watched: "another \(id)"), before - 1, "\(id) still offers its video")
+        }
+    }
+}

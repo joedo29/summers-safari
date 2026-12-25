@@ -85,7 +85,7 @@ struct HomeView: View {
         }
         .fullScreenCover(item: $playing) { visit in
             FitScreen {
-                LessonView(visit, startAt: visit.atEnd ? visit.lesson.pages(visit.games).count - 1 : 0) { done in
+                LessonView(visit, startAt: visit.atEnd ? visit.pages.count - 1 : 0) { done in
                     if done {
                         finished = (met.filter { $0 != visit.lesson.id } + [visit.lesson.id]).map { $0 + " " }.joined()
                         returns += 1

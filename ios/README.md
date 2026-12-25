@@ -82,6 +82,8 @@ Matching the subject comes first. Look at the pictures, not only the title: the 
 
 Ms. Rachel's videos run from 45 minutes to 3 hours, so a lesson plays only the part about its topic: `start` and `end` in `Lessons.swift` are seconds into the video. To find them, open the video on YouTube and use "Show transcript" under its description. No video plays longer than three minutes (`Video.longest`), and YouTube's own controls are hidden because they show the whole video's length and let her slide past the end.
 
+Each lesson's video plays only once (`Watched` in `VideoPage.swift`). It counts as soon as it starts moving, even if she stops it early; one that fails to load doesn't count. After that the lesson leaves the video out. The grown-ups area has a button to bring them all back.
+
 Use only videos from a show's official channel that allow embedding. Many copies of Ms. Rachel's videos are on other channels, and some of her own don't allow embedding. If she edits a video on YouTube, its clips will need new times.
 
 ## Test

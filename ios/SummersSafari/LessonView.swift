@@ -20,11 +20,20 @@ struct Visit: Identifiable {
     let games: [Game]
     /// For testing: open on the last step.
     let atEnd: Bool
-    init(_ lesson: Lesson, games: [Game]? = nil, atEnd: Bool = false) { self.atEnd = atEnd; self.lesson = lesson; self.games = games ?? GameList.deal(for: lesson.id) }
+    /// Worked out once, so the steps don't move when the video is watched halfway through a visit.
+    let pages: [Page]
+    init(_ lesson: Lesson, games: [Game]? = nil, atEnd: Bool = false) {
+        self.atEnd = atEnd; self.lesson = lesson; self.games = games ?? GameList.deal(for: lesson.id)
+        var video = false
+        #if !STORE
+        video = !Watched.has(lesson.id)
+        #endif
+        pages = lesson.pages(self.games, video: video)
+    }
 }
 
 extension Lesson {
-    func pages(_ games: [Game]) -> [Page] {
+    func pages(_ games: [Game], video withVideo: Bool = true) -> [Page] {
         let extras = Library.extras[id]!
         var pages: [Page] = []
         // Games go between the other activities, so she switches between looking, answering and doing.
@@ -50,7 +59,7 @@ extension Lesson {
         if let i = Library.order.firstIndex(of: id), i > 0, Subject.of(Library.order[i - 1]) == Subject.of(id), let old = Library.lessons.first(where: { $0.id == Library.order[i - 1] })?.reviewPrompt { pages.append(.ask(old, extra: nil, parent: nil)) }
         if let line = step("celebrate")?.narration?.first { pages.append(.celebrate(line)) }
         #if !STORE
-        if let video = extras.video { pages.append(.video(video)) }
+        if withVideo, let video = extras.video { pages.append(.video(video)) }
         #endif
         pages.append(.together(parentActivity))
         return pages
@@ -95,7 +104,7 @@ struct LessonView: View {
     init(_ visit: Visit, startAt: Int = 0, close: @escaping (Bool) -> Void) {
         lesson = visit.lesson
         self.close = close
-        pages = visit.lesson.pages(visit.games)
+        pages = visit.pages
         _index = State(initialValue: startAt)
     }
 
@@ -148,7 +157,7 @@ struct LessonView: View {
         case .game(let game): GamePage(game: game, done: done)
         case .celebrate(let line): CelebratePage(line: line, picture: lesson.animal.lowercased(), done: done)
         #if !STORE
-        case .video(let video): VideoPage(video: video, color: extras.color, done: done)
+        case .video(let video): VideoPage(video: video, lesson: lesson.id, color: extras.color, done: done)
         #endif
         case .together(let activity): TogetherPage(activity: activity, done: done)
         }

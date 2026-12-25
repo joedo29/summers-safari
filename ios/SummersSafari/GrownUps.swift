@@ -48,6 +48,9 @@ struct VoiceSettings: View {
     @State private var mine: [AVSpeechSynthesisVoice] = []
     @State private var changes = 0
     @State private var erasing = false
+    #if !STORE
+    @AppStorage(Watched.key) private var watched = ""
+    #endif
 
     var body: some View {
         NavigationStack {
@@ -58,6 +61,14 @@ struct VoiceSettings: View {
                     Link("Help and contact", destination: URL(string: "https://joedo29.github.io/hello-pip/")!)
                 } header: { Text("About") } footer: {
                     Text("Hello Pip has no ads and collects no information. Progress and recordings stay on this device.")
+                }
+                #else
+                Section {
+                    let count = Watched.ids(watched).count
+                    LabeledContent("Watched", value: "\(count) of \(Library.lessons.count)")
+                    Button("Let every video play once more") { watched = "" }.disabled(count == 0)
+                } header: { Text("Videos") } footer: {
+                    Text("The video at the end of each lesson plays only once. After that, the lesson ends without it.")
                 }
                 #endif
                 Section {

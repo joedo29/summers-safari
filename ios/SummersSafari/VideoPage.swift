@@ -1,16 +1,35 @@
 import SwiftUI
 import WebKit
 
+/// The lessons whose video has played. Each plays once, until a grown-up brings them back.
+enum Watched {
+    static let key = "watched"
+    static func ids(_ saved: String) -> [String] { saved.split(separator: " ").map(String.init) }
+    private static var all: [String] { ids(UserDefaults.standard.string(forKey: key) ?? "") }
+    static func has(_ lesson: String) -> Bool { all.contains(lesson) }
+    static func set(_ lesson: String, _ watched: Bool) {
+        let rest = all.filter { $0 != lesson }
+        UserDefaults.standard.set((watched ? rest + [lesson] : rest).joined(separator: " "), forKey: key)
+    }
+}
+
 /// One short video, started by a tap. It closes itself at the end, so nothing else is suggested.
 struct VideoPage: View {
     let video: Video
+    let lesson: String
     let color: Color
     let done: () -> Void
     @EnvironmentObject private var voice: Voice
-    @State private var state = Stage.offer
+    @State private var state: Stage
     @State private var started = false
     @State private var showPlayer = false
     enum Stage { case offer, playing, over, unavailable }
+
+    init(video: Video, lesson: String, color: Color, done: @escaping () -> Void) {
+        self.video = video; self.lesson = lesson; self.color = color; self.done = done
+        // Coming back with the arrow doesn't play it again.
+        _state = State(initialValue: Watched.has(lesson) ? .over : .offer)
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -33,12 +52,14 @@ struct VideoPage: View {
                     .overlay(RoundedRectangle(cornerRadius: 36).strokeBorder(.white, lineWidth: 7))
                 }
                 .buttonStyle(Squish())
-                GrownUpNote(text: "Watch it together and talk about what you see. Or tap the arrow to skip it.")
+                GrownUpNote(text: "Watch it together: it plays only once. Or tap the arrow to save it for next time.")
             case .playing:
                 ZStack {
                     Color.black
                     if showPlayer {
-                        YouTubePlayer(video: video, started: { withAnimation { started = true } }) { ok in
+                        YouTubePlayer(video: video, started: { Watched.set(lesson, true); withAnimation { started = true } }) { ok in
+                            // It broke off, so she can have another go next time.
+                            if !ok { Watched.set(lesson, false) }
                             withAnimation { state = ok ? .over : .unavailable }
                         }
                     }
