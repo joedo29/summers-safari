@@ -24,53 +24,59 @@ struct HomeView: View {
         GeometryReader { screen in
             let map = MapLayout(width: screen.size.width, top: screen.safeAreaInsets.top + 86, subject: subject, bottom: screen.safeAreaInsets.bottom, least: screen.size.height + screen.safeAreaInsets.top)
             let done = Set(met), upNext = nextLesson
-            ScrollViewReader { scroller in
-                ScrollView(showsIndicators: false) {
-                    ZStack(alignment: .topLeading) {
-                        MapBackground(map: map).frame(width: map.width, height: map.height)
-                        ForEach(map.places, id: \.place.name) { band in
-                            Text(band.place.name)
-                                .font(.system(size: 30, weight: .heavy, design: .rounded))
-                                .foregroundStyle(Color(hex: band.place.label))
-                                .frame(width: 200, height: 44)
-                                .place(CGPoint(x: band.labelX, y: band.top + 44), 200, 44)
-                                .accessibilityAddTraits(.isHeader)
+            Group {
+                if subject == .stories {
+                    Bookshelf(top: screen.safeAreaInsets.top + 86, bottom: screen.safeAreaInsets.bottom)
+                } else {
+                    ScrollViewReader { scroller in
+                        ScrollView(showsIndicators: false) {
+                            ZStack(alignment: .topLeading) {
+                                MapBackground(map: map).frame(width: map.width, height: map.height)
+                                ForEach(map.places, id: \.place.name) { band in
+                                    Text(band.place.name)
+                                        .font(.system(size: 30, weight: .heavy, design: .rounded))
+                                        .foregroundStyle(Color(hex: band.place.label))
+                                        .frame(width: 200, height: 44)
+                                        .place(CGPoint(x: band.labelX, y: band.top + 44), 200, 44)
+                                        .accessibilityAddTraits(.isHeader)
+                                }
+                                ForEach(map.stops, id: \.lesson.id) { stop in
+                                    stopView(stop, met: done.contains(stop.lesson.id), next: stop.lesson.id == upNext).frame(width: 190, height: 200)
+                                        .onGeometryChange(for: Bool.self) { [height = screen.size.height, fit] in
+                                            // Not behind the bar at the top or the buttons at the bottom.
+                                            let y = $0.frame(in: .global).midY / fit
+                                            return y > 170 && y < height - 90
+                                        } action: { if $0 { seen.ids.insert(stop.lesson.id) } else { seen.ids.remove(stop.lesson.id) } }.place(stop.point, 190, 200).id(stop.lesson.id)
+                                }
+                            }
+                            .frame(width: map.width, height: map.height)
                         }
-                        ForEach(map.stops, id: \.lesson.id) { stop in
-                            stopView(stop, met: done.contains(stop.lesson.id), next: stop.lesson.id == upNext).frame(width: 190, height: 200)
-                                .onGeometryChange(for: Bool.self) { [height = screen.size.height, fit] in
-                                    // Not behind the bar at the top or the buttons at the bottom.
-                                    let y = $0.frame(in: .global).midY / fit
-                                    return y > 170 && y < height - 90
-                                } action: { if $0 { seen.ids.insert(stop.lesson.id) } else { seen.ids.remove(stop.lesson.id) } }.place(stop.point, 190, 200).id(stop.lesson.id)
+                        .ignoresSafeArea(edges: [.top, .bottom])
+                        .onAppear {
+                            arrived = true
+                            show(scroller)
+                            #if DEBUG
+                            // Open a lesson's last step from a fresh map: launch with -finish 0
+                            if playing == nil, let i = UserDefaults.standard.string(forKey: "finish").flatMap(Int.init) {
+                                finished = ""
+                                let lesson = Library.lessons[i]
+                                subject = Subject.of(lesson.id)
+                                playing = Visit(lesson, atEnd: true)
+                            }
+                            #endif
+                        }
+                        // Moves while the lesson still covers the map, so it's in place when she sees it.
+                        .onChange(of: returns) { _, _ in show(scroller) }
+                        .onChange(of: subject) { _, _ in
+                            arrived = false
+                            withAnimation(nil) { show(scroller) }
+                            DispatchQueue.main.async { arrived = true }
                         }
                     }
-                    .frame(width: map.width, height: map.height)
-                }
-                .ignoresSafeArea(edges: [.top, .bottom])
-                .onAppear {
-                    arrived = true
-                    show(scroller)
-                    #if DEBUG
-                    // Open a lesson's last step from a fresh map: launch with -finish 0
-                    if playing == nil, let i = UserDefaults.standard.string(forKey: "finish").flatMap(Int.init) {
-                        finished = ""
-                        let lesson = Library.lessons[i]
-                        subject = Subject.of(lesson.id)
-                        playing = Visit(lesson, atEnd: true)
-                    }
-                    #endif
-                }
-                // Moves while the lesson still covers the map, so it's in place when she sees it.
-                .onChange(of: returns) { _, _ in show(scroller) }
-                .onChange(of: subject) { _, _ in
-                    arrived = false
-                    withAnimation(nil) { show(scroller) }
-                    DispatchQueue.main.async { arrived = true }
                 }
             }
             .overlay(alignment: .top) { topBar.padding(.horizontal, 16).padding(.top, 6) }
-            .overlay(alignment: .bottom) { dock.frame(maxWidth: 540).padding(.horizontal, 14).padding(.bottom, 4) }
+            .overlay(alignment: .bottom) { dock.frame(maxWidth: 540).padding(.horizontal, 10).padding(.bottom, 4) }
         }
         .background(Color.cream)
         .task {
@@ -114,21 +120,21 @@ struct HomeView: View {
         else if let next = nextLesson { scroller.scrollTo(next, anchor: .center) }
     }
 
-    /// Animals, Colors, Numbers, Shapes, Letters: each has its own trail.
+    /// Animals, Colors, Numbers, Shapes and Letters each have their own trail. Stories has a bookshelf.
     private var dock: some View {
-        HStack(spacing: 2) {
+        HStack(spacing: 0) {
             ForEach(Subject.allCases, id: \.self) { s in
                 let on = s == subject
                 Button { if !on { withAnimation(.spring(duration: 0.35)) { subject = s } } } label: {
                     VStack(spacing: 4) {
                         // A round toy button: white on color, and the other way round when chosen.
-                        Image(systemName: s.icon).font(.system(size: s == .letters || s == .numbers ? 18 : 21, weight: .heavy))
+                        Image(systemName: s.icon).font(.system(size: s == .letters || s == .numbers ? 16 : 19, weight: .heavy))
                             .foregroundStyle(on ? Color(hex: s.color) : .white)
-                            .frame(width: 46, height: 46).background(on ? .white : Color(hex: s.color), in: Circle())
+                            .frame(width: 42, height: 42).background(on ? .white : Color(hex: s.color), in: Circle())
                             .scaleEffect(on ? 1.06 : 1)
                         // Small enough for "Numbers" to clear the rounded corners on a narrow phone.
-                        Text(s.title).font(.system(size: 12, weight: .heavy, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
-                            .padding(.horizontal, 4)
+                        Text(s.title).font(.system(size: 11, weight: .heavy, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+                            .padding(.horizontal, 2)
                             .foregroundStyle(on ? .white : Color(hex: s.color))
                     }
                     .frame(maxWidth: .infinity).frame(height: 78)
@@ -270,6 +276,7 @@ struct Place {
         case .numbers: Place(name: "Numbers", ground: 0xD8EEF5, label: 0x175A6E)
         case .shapes: Place(name: "Shapes", ground: 0xDDF0D3, label: 0x2A6B32)
         case .letters: Place(name: "Letters", ground: 0xE9DFF7, label: 0x5A3191)
+        case .stories: Place(name: "Stories", ground: 0xD9E8FA, label: 0x1F4E8C)
         }
     }
 }

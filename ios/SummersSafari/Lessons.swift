@@ -77,15 +77,17 @@ struct LessonExtras {
 /// What a lesson teaches. Each subject has its own trail on the home map.
 enum Subject: String, CaseIterable {
     case animals, colors, numbers, shapes, letters
+    /// Picture books, not lessons, so they have a shelf instead of a trail.
+    case stories
     static func of(_ id: String) -> Subject {
         id.hasPrefix("col-") ? .colors : id.hasPrefix("num-") ? .numbers : id.hasPrefix("shp-") ? .shapes : id.hasPrefix("let-") ? .letters : .animals
     }
     var title: String { rawValue.capitalized }
     var icon: String {
-        switch self { case .animals: "pawprint.fill"; case .colors: "paintpalette.fill"; case .numbers: "textformat.123"; case .shapes: "triangle.fill"; case .letters: "textformat.abc" }
+        switch self { case .animals: "pawprint.fill"; case .colors: "paintpalette.fill"; case .numbers: "textformat.123"; case .shapes: "triangle.fill"; case .letters: "textformat.abc"; case .stories: "book.fill" }
     }
     var color: UInt32 {
-        switch self { case .animals: 0xF28C28; case .colors: 0xD6453D; case .numbers: 0x2E8FA8; case .shapes: 0x3FA34D; case .letters: 0x8E5BC8 }
+        switch self { case .animals: 0xF28C28; case .colors: 0xD6453D; case .numbers: 0x2E8FA8; case .shapes: 0x3FA34D; case .letters: 0x8E5BC8; case .stories: 0x3A6FC4 }
     }
 }
 

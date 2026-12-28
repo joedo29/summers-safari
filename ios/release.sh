@@ -62,7 +62,7 @@ python3 store/check-apps.py "$(app SummersSafari)" "$(app HelloPip)"
 say "Checking every lesson in both apps"
 ./test.sh check
 say "Playing Hello Pip"
-SCHEME=HelloPip ./test.sh games Home WholeLesson NewestLesson EverySubject
+SCHEME=HelloPip ./test.sh games Home WholeLesson NewestLesson EverySubject Stories
 say "Playing every kind of game"
 ./test.sh games
 

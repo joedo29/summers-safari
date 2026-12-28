@@ -1233,6 +1233,10 @@ enum GameList {
             let tapSound = Library.extras[l.id]!.playSound ?? l.step("learn")?.soundEffect
             if Subject.of(l.id) == .animals { if let t = tapSound { sound(t) } else { bad.append("\(l.animal) has no tap sound") } }
         }
+        for s in Story.all {
+            for p in s.pages.indices where Picture.load(s.picture(p)) == nil { bad.append("no picture: \(s.picture(p))") }
+            if !s.pages.indices.contains(s.cover) { bad.append("\(s.title) has no cover") }
+        }
         for (_, g) in all {
             switch g.kind {
             case .path(let a, let b, _, _): photo(a); photo(b)
@@ -1263,12 +1267,12 @@ enum GameList {
         } }
         box.removePersistentDomain(forName: "check")
         let lines = Set(Library.lessons.flatMap(\.spokenLines)).count
-        let every = Set(Library.lessons.flatMap(\.spokenLines) + [Voice.hello]).sorted()
+        let every = Set(Library.lessons.flatMap(\.spokenLines) + Story.all.flatMap(\.spokenLines) + [Voice.hello]).sorted()
         // ios/voice/make.py reads these.
         try? JSONEncoder().encode(every).write(to: URL.documentsDirectory.appending(path: "lines.json"))
         let silent = every.filter { Voice.pip($0) == nil }
         if !silent.isEmpty { bad.append("\(silent.count) lines have no voice, like: \(silent[0])") }
-        print("CHECK lessons \(Library.lessons.count), games \(all.count), kinds \(Set(all.map(\.1.kind.name)).count), spoken lines \(lines)")
+        print("CHECK lessons \(Library.lessons.count), games \(all.count), stories \(Story.all.count), kinds \(Set(all.map(\.1.kind.name)).count), spoken lines \(lines)")
         print("CHECK after three visits each lesson has shown \(seen.values.map(\.count).sorted()) of 8; kinds repeated from the lesson before: \(repeats) of \(Library.order.count * 9)")
         print("CHECK problems: \(bad.isEmpty ? "none" : bad.joined(separator: "; "))")
     }

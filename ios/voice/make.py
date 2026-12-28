@@ -17,7 +17,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / "PipVoice"
 SAID = "Hello! I'm Pip, the little shark! Do you want to play with me? Let's go find the animals. Wow, look! It's a baby lion! Yay, you found it!"
 # How to say words the model would read wrongly. The file is still named after the original line.
-SAY = [("ROAR", "roar"), ("E, I, E, I, O!", "Ee, eye, ee, eye, oh!")]
+SAY = [("“", ""), ("”", ""), ("ROAR", "roar"), ("E, I, E, I, O!", "Ee, eye, ee, eye, oh!")]
 TAKES = 6
 
 lines, whisper = json.load(open(sys.argv[1])), sys.argv[2]

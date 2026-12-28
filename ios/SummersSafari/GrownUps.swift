@@ -77,10 +77,18 @@ struct VoiceSettings: View {
                     Text("Your device learns your voice from a few minutes of reading, then Pip uses it for every line, including lessons added later. The learning happens on this device. Each parent can do this on their own device.")
                 }
                 Section {
-                    ForEach(Library.lessons) { lesson in
-                        NavigationLink { ReadAloud(lesson: lesson) { changes += 1 } } label: { progress(lesson) }
+                    ForEach(Story.all) { story in
+                        NavigationLink { ReadAloud(title: story.title, lines: story.spokenLines) { changes += 1 } } label: { progress(story.title, story.picture(story.cover), story.spokenLines) }
                     }
-                } header: { Text("Or read the lines yourself") } footer: {
+                } header: { Text("Read the stories yourself") } footer: {
+                    Text("Record a story and your child can hear it in your voice, even when you're away.")
+                }
+                .id("stories \(changes)")
+                Section {
+                    ForEach(Library.lessons) { lesson in
+                        NavigationLink { ReadAloud(title: lesson.animal, lines: lesson.spokenLines) { changes += 1 } } label: { progress(lesson.animal, lesson.animal.lowercased(), lesson.spokenLines) }
+                    }
+                } header: { Text("Read the lessons yourself") } footer: {
                     Text("Read each line from the screen. Your real recording always plays first. Lines you skip use the voice chosen above.")
                 }
                 .id(changes)
@@ -129,11 +137,11 @@ struct VoiceSettings: View {
         Label { Text(text) } icon: { Image(systemName: "\(n).circle.fill").foregroundStyle(.orange) }
     }
 
-    private func progress(_ lesson: Lesson) -> some View {
-        let lines = lesson.spokenLines, done = lines.filter { Recordings.file(for: $0) != nil }.count
+    private func progress(_ title: String, _ picture: String, _ lines: [String]) -> some View {
+        let done = lines.filter { Recordings.file(for: $0) != nil }.count
         return HStack {
-            Picture(name: lesson.animal.lowercased()).frame(width: 44, height: 44).clipShape(Circle())
-            Text(lesson.animal)
+            Picture(name: picture).frame(width: 44, height: 44).clipShape(Circle())
+            Text(title)
             Spacer()
             Text(done == lines.count ? "All done" : "\(done) of \(lines.count)").foregroundStyle(.secondary)
         }
@@ -153,7 +161,7 @@ struct VoiceSettings: View {
 
 /// One line at a time, in big letters: tap, read, tap.
 struct ReadAloud: View {
-    let lesson: Lesson
+    let title: String
     let changed: () -> Void
     private let lines: [String]
     @StateObject private var voice = Voice()
@@ -161,10 +169,9 @@ struct ReadAloud: View {
     @State private var index: Int
     @State private var takes = 0
 
-    init(lesson: Lesson, changed: @escaping () -> Void) {
-        self.lesson = lesson
+    init(title: String, lines: [String], changed: @escaping () -> Void) {
+        self.title = title
         self.changed = changed
-        let lines = lesson.spokenLines
         self.lines = lines
         // Pick up where they left off.
         _index = State(initialValue: lines.firstIndex { Recordings.file(for: $0) == nil } ?? 0)
@@ -212,7 +219,7 @@ struct ReadAloud: View {
             .buttonStyle(.bordered).controlSize(.large).disabled(recorder.recording || recorder.starting)
         }
         .padding(20)
-        .navigationTitle(lesson.animal).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
         .onDisappear { recorder.cancel(); voice.stopAll() }
     }
 

@@ -194,7 +194,11 @@ Made for this project, with no outside source:
 
 ## Cartoon pictures in the iPhone app
 
-All animal pictures in the iPhone app and the igloo, nest, queen and zucchini in the letter lessons (`ios/Cartoon`, 138 pictures) and the game cutouts made from them (`ios/Cutouts`) were drawn for this project on a Mac with FLUX.1-schnell (Apache-2.0), using the 4-bit build `dhairyashil/FLUX.1-schnell-mflux-4bit` (Apache-2.0) and mflux. The images are original work with no outside source. Each picture's description is in `ios/art-tools/prompts.py`, and `ios/art-tools/draw.py` draws them again. The photos listed above stay in the repository for the web app, and the iPhone app uses them only where it has no cartoon.
+All animal pictures in the iPhone app and the igloo, nest, queen and zucchini in the letter lessons (`ios/Cartoon`, 183 pictures, 45 of them for the stories) and the game cutouts made from them (`ios/Cutouts`) were drawn for this project on a Mac with FLUX.1-schnell (Apache-2.0), using the 4-bit build `dhairyashil/FLUX.1-schnell-mflux-4bit` (Apache-2.0) and mflux. The images are original work with no outside source. Each picture's description is in `ios/art-tools/prompts.py`, and `ios/art-tools/draw.py` draws them again. The photos listed above stay in the repository for the web app, and the iPhone app uses them only where it has no cartoon.
+
+## Stories in the iPhone app
+
+The five stories (`ios/SummersSafari/Stories.swift`) are short new versions, written for this app, of public-domain tales: The Little Red Hen (Florence White Williams, 1918, Project Gutenberg #18735), The Three Bears and The Three Little Pigs (The Golden Goose Book, 1905, #15661), and The Lion and the Mouse and The Hare and the Tortoise (The Aesop for Children, 1919, #19994). Their pictures (`ios/Cartoon/story-*`) are original, drawn the same way as the other cartoons above. No picture from the old books is used.
 
 ## Voice
 

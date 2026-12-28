@@ -6,6 +6,10 @@ struct LessonApp: App {
         WindowGroup {
             FitScreen {
                 #if DEBUG
+                // Open a story: launch with -story 0 -page 3
+                if let i = UserDefaults.standard.string(forKey: "story").flatMap(Int.init) {
+                    StoryView(story: Story.all[i], startAt: UserDefaults.standard.integer(forKey: "page")) { _ in }
+                } else
                 // Open one page directly: launch with -lesson 0 -page 3
                 // -lesson last opens the newest lesson.
                 if let i = UserDefaults.standard.string(forKey: "lesson").flatMap({ $0 == "last" ? Library.lessons.count - 1 : Int($0) }) {

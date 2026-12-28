@@ -212,6 +212,7 @@ struct LessonView: View {
 
 /// Asks before leaving, so a stray tap from little fingers doesn't end the lesson.
 struct LeaveButton: View {
+    var what = "lesson"
     let leave: () -> Void
     @State private var asking = false
 
@@ -222,9 +223,9 @@ struct LeaveButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(Squish())
-        .accessibilityLabel("Leave lesson")
-        .alert("Leave the lesson?", isPresented: $asking) {
-            Button("Keep playing", role: .cancel) {}
+        .accessibilityLabel("Leave \(what)")
+        .alert("Leave the \(what)?", isPresented: $asking) {
+            Button(what == "lesson" ? "Keep playing" : "Keep reading", role: .cancel) {}
             Button("Leave", role: .destructive, action: leave)
         }
     }

@@ -477,3 +477,36 @@ final class VideoOnce: Play {
         }
     }
 }
+
+/// The bookshelf: Pip reads one story from cover to end, and another is read without Pip.
+final class Stories: Play {
+    private func tap(_ name: String, within: TimeInterval = 5) {
+        let b = app.buttons[name].firstMatch
+        XCTAssertTrue(b.waitForExistence(timeout: within), "no button: \(name)"); b.tap(); sleep(1)
+    }
+    func testReadToMe() {
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-storiesRead", ""]; app.launch()
+        tap("Stories", within: 10)
+        for title in ["The Little Red Hen", "The Three Bears", "The Three Little Pigs", "The Lion and the Mouse"] { XCTAssertTrue(app.buttons[title].exists, title) }
+        XCTAssertEqual(app.buttons["The Lion and the Mouse"].value as? String, "Not read yet")
+        tap("The Lion and the Mouse"); tap("Read to me")
+        expect("A big lion was fast asleep.")
+        for _ in 0..<8 { tap("Next") }
+        expect("The end!")
+        tap("Finish")
+        XCTAssertTrue(app.buttons["The Lion and the Mouse"].waitForExistence(timeout: 5))
+        // The next test starts on the animals again.
+        tap("Animals"); XCTAssertTrue(app.buttons["Lion"].waitForExistence(timeout: 5))
+    }
+    func testReadItMyself() {
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-subject", "stories"]; app.launch()
+        tap("The Little Red Hen", within: 10); tap("I'll read it")
+        expect("Once there was a little red hen.")
+        tap("Next"); expect("she found some wheat seeds")
+        tap("Read this page"); tap("Back"); expect("Once there was a little red hen.")
+        tap("Leave story"); tap("Leave")
+        XCTAssertTrue(app.buttons["The Little Red Hen"].waitForExistence(timeout: 5))
+    }
+}

@@ -86,6 +86,12 @@ Each lesson's video plays only once (`Watched` in `VideoPage.swift`). It counts 
 
 Use only videos from a show's official channel that allow embedding. Many copies of Ms. Rachel's videos are on other channels, and some of her own don't allow embedding. If she edits a video on YouTube, its clips will need new times.
 
+## The stories
+
+The sixth button opens a bookshelf of picture books (`Stories.swift`). On the cover, "Read to me" has Pip read each page, lighting up the sentence; "I'll read it" stays quiet until a sentence or the speaker is tapped. Turn the pages with the arrows. A finished story gets a star, and stories can be read as often as she likes.
+
+To add one: add it to `Story.all`, describe one picture per page in `STORY` in `art-tools/prompts.py`, save the pictures as `Cartoon/story-<id>-<page>.webp`, and record its lines with `voice/make.py`. `./test.sh check` finds a missing picture or line.
+
 ## Test
 
 Debug builds can open any page directly with the launch arguments `-lesson 0 -page 3`, or one game with `-lesson 0 -game 5`.

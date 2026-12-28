@@ -234,8 +234,57 @@ WHOLE = {'nest': "one round brown bird nest made of twigs with three pale blue e
          'zucchini': "two whole shiny green zucchini vegetables lying side by side, smooth clay toy look, soft studio lighting, pastel colors, plain white background, no faces, no text",
          'igloo': "one round white igloo house made of snow blocks with a dark arched doorway, on soft snow, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, pale blue sky, no people, no animals, no text",
          'whale-tail': "a whale diving into the ocean, only its big blue tail fluke above the waves, water dripping, smooth clay toy look, soft studio lighting, pastel colors, 3D animated movie scene, soft pastel sky, no text"}
+# The stories: one picture for each page. Characters are described the same way every time, so they match.
+STORY = {
+ 'story-hen-1': 'a cute plump little red-feathered hen with a red comb, wearing a small white apron, standing in a sunny farmyard with a chubby grey cat, a pink pig and a small brown rat, red barn behind',
+ 'story-hen-2': 'a cute plump little red-feathered hen with a red comb, wearing a small white apron, looking down at a few golden wheat seeds on the ground, farmyard',
+ 'story-hen-3': 'three animals only, one chubby grey cat on the left, one pink pig in the middle, one small brown rat with a long tail on the right, lying lazily on hay, sleepy, inside a barn',
+ 'story-hen-4': 'a cute plump little red-feathered hen with a red comb, wearing a small white apron, planting seeds in a row of brown garden soil, little green sprouts, sunny garden',
+ 'story-hen-5': 'a cute plump little red-feathered hen with a red comb, wearing a small white apron, standing next to tall golden wheat, wheat field under a blue sky',
+ 'story-hen-6': 'a cute plump little red-feathered hen with a red comb, wearing a small white apron, carrying a big bundle of golden wheat, farm path',
+ 'story-hen-7': 'a cute plump little red-feathered hen with a red comb, wearing a small white apron, wearing a white baker hat, next to a big golden loaf of bread on a table, cozy kitchen',
+ 'story-hen-8': 'a cute plump little red-orange hen wearing a small white apron stands behind a table with one big golden loaf of bread, a hungry grey cat stands on the left, a hungry pink pig stands on the right, a small brown mouse sits on the table, cozy kitchen',
+ 'story-hen-9': 'a cute plump little red-feathered hen with a red comb, wearing a small white apron and four fluffy yellow baby chicks eating pieces of bread together, cozy kitchen',
+ 'story-bears-1': 'a family portrait of exactly three bears standing in a row from big to small: a very big dark brown papa bear in blue overalls on the left, a medium honey-brown mama bear in a pink dress in the middle, a tiny baby bear in a yellow shirt on the right, cozy cottage in the forest behind',
+ 'story-bears-2': 'exactly three bears walking in a row on a forest path from big to small: a very big dark brown papa bear in blue overalls on the left, a medium honey-brown mama bear in a pink dress in the middle, a tiny baby bear in a yellow shirt on the right',
+ 'story-bears-3': 'a cute little girl with curly golden hair and a blue dress, standing at the open wooden door of a cozy cottage in the forest, no animals',
+ 'story-bears-4': 'a cute little girl with curly golden hair and a blue dress, sitting at a wooden table with three bowls of porridge, one big, one medium, one small, holding a spoon, cozy cottage kitchen, no animals',
+ 'story-bears-5': 'a cute little girl with curly golden hair and a blue dress, sitting on the floor looking surprised, beside a small wooden chair that has fallen over with a broken leg, broken pieces of wood on the floor, cozy cottage room, no animals',
+ 'story-bears-6': 'a cute little girl with curly golden hair and a blue dress, fast asleep with eyes closed in a small bed under a patchwork quilt, cozy bedroom, no animals',
+ 'story-bears-7': 'a tiny baby bear cub in a yellow shirt, sad and surprised, sitting at a wooden table looking into a small empty bowl, cozy cottage kitchen, only one bear',
+ 'story-bears-8': 'a tiny baby bear cub in a yellow shirt standing beside a small bed, surprised, pointing at a little girl with curly golden hair who is asleep in the bed under a patchwork quilt, cozy bedroom, only one bear',
+ 'story-bears-9': 'a cute little girl with curly golden hair and a blue dress, running happily along a forest path, cottage far behind, no animals',
+ 'story-pigs-1': 'three cute piglets standing side by side on a green hill: one in a yellow shirt, one in a green shirt, one in blue overalls',
+ 'story-pigs-2': 'a cute pink piglet in a yellow shirt, standing in front of a small house made of yellow straw, green meadow',
+ 'story-pigs-3': 'a cute pink piglet in a green shirt, standing in front of a small house made of brown wooden sticks, green meadow',
+ 'story-pigs-4': 'a cute pink piglet in blue overalls, building a small house of red bricks, holding one brick, green meadow',
+ 'story-pigs-5': 'a cute fluffy grey wolf with a friendly silly face, knocking on the door of a small straw house, green meadow, no pigs',
+ 'story-pigs-6': 'a cute fluffy grey wolf with big round puffed-out cheeks and lips blowing a swirl of white wind at a small yellow straw house, side view, green meadow, no pigs',
+ 'story-pigs-7': 'a cute fluffy grey wolf with puffed-out cheeks standing beside a messy heap of fallen yellow straw and brown wooden sticks, loose straw blowing in the wind, green meadow, only one animal',
+ 'story-pigs-8': 'a cute pink piglet in a yellow shirt and a cute pink piglet in a green shirt running to the door of a red brick house, where a cute pink piglet in blue overalls waves, green meadow',
+ 'story-pigs-9': 'a cute fluffy grey wolf with a friendly silly face, tired with puffed cheeks blowing at a strong red brick house, green meadow',
+ 'story-pigs-10': 'three cute happy piglets dancing together in front of a red brick house: one in a yellow shirt, one in a green shirt, one in blue overalls',
+ 'story-lion-1': 'a big cute lion with a fluffy orange mane, fast asleep with eyes closed, lying in the grass under a tree, savanna',
+ 'story-lion-2': 'a tiny cute brown mouse with big round ears, standing on the nose of a big cute lion with a fluffy orange mane who is asleep with eyes closed, close up, savanna',
+ 'story-lion-3': 'a big cute lion with a fluffy orange mane, awake, one big paw gently in front of a tiny cute brown mouse with big round ears, savanna',
+ 'story-lion-4': 'a tiny cute brown mouse with two big round ears, facing the camera with paws together asking politely, standing in front of a big cute lion with a fluffy orange mane who looks down kindly, savanna grass, only one mouse and one lion',
+ 'story-lion-5': 'a big cute lion with a fluffy orange mane, laughing happily with eyes closed, a tiny cute brown mouse with big round ears standing in front of him, savanna',
+ 'story-lion-6': 'a big cute lion with a fluffy orange mane, sitting covered by a rope net draped over his head and body, worried face, savanna grass',
+ 'story-lion-7': 'a tiny cute brown mouse with big round ears, chewing on a thick rope of a net, close up, a big cute lion with a fluffy orange mane behind the net, savanna',
+ 'story-lion-8': 'a tiny cute brown mouse with big round ears, sitting on top of the head of a big cute lion with a fluffy orange mane, both smiling happily, savanna, sunset',
+ 'story-hare-1': 'a cute tan hare with long ears wearing a red scarf, standing next to a cute green tortoise with a round brown shell, sunny meadow',
+ 'story-hare-2': 'a cute tan hare with long ears wearing a red scarf, laughing and pointing at a cute green tortoise with a round brown shell, sunny meadow path',
+ 'story-hare-3': 'a cute orange fox holding a small green flag, with a cute tan hare with long ears wearing a red scarf and a cute green tortoise with a round brown shell standing at a starting line on a path, sunny meadow',
+ 'story-hare-4': 'a cute tan hare with long ears wearing a red scarf, running very fast along a path with dust clouds behind, sunny meadow',
+ 'story-hare-5': 'a cute tan hare with long ears wearing a red scarf, asleep with eyes closed, lying under a shady tree, sunny meadow, no other animals',
+ 'story-hare-6': 'a cute green tortoise with a round brown shell, walking along a path, smiling, sunny meadow, no other animals',
+ 'story-hare-7': 'a cute green tortoise with a round brown shell walking along a path in front, and behind it a cute tan hare with long ears and a red scarf curled up fast asleep with eyes closed under a tree, sunny meadow',
+ 'story-hare-8': 'a cute tan hare with long ears wearing a red scarf, running along a path looking worried, sunny meadow, no other animals',
+ 'story-hare-9': 'a cute green tortoise with a round brown shell, crossing a red finish line ribbon happily with arms up, colorful flags and confetti, sunny meadow',
+}
 def prompt(name):
     if name in WHOLE: return WHOLE[name]
+    if name in STORY: return f"{STORY[name]}, {STYLE}, storybook scene, whole picture filled, no text"
     a, what, where = P[name]
     who = SPECIAL.get(name) or (C[a] + ", " + what if a else what)
     return f"{who}, {STYLE}, {PLAIN if where is None else scene(where)}"
