@@ -92,6 +92,8 @@ The sixth button opens a bookshelf of picture books (`Stories.swift`). On the co
 
 To add one: add it to `Story.all`, describe one picture per page in `STORY` in `art-tools/prompts.py`, save the pictures as `Cartoon/story-<id>-<page>.webp`, and record its lines with `voice/make.py`. `./test.sh check` finds a missing picture or line.
 
+The drawing program often adds an arm or a leg. Look at every new picture at full size, one animal at a time, and count: two arms and two legs if it stands up, four legs if it does not. Close-ups and side views come out right most often.
+
 ## Test
 
 Debug builds can open any page directly with the launch arguments `-lesson 0 -page 3`, or one game with `-lesson 0 -game 5`.
