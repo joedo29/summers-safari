@@ -5,6 +5,7 @@
 #   ./release.sh 2.0        The same, with the version you choose. A fix for a version Apple turned down keeps its number.
 #   ./release.sh practice   Everything except uploading, committing and pushing.
 #   ./release.sh upload     Try again, if only the upload failed.
+#   ./release.sh key        Once: save an App Store Connect key, so uploads don't depend on Xcode's sign-in.
 #
 # Then submit Hello Pip in App Store Connect. Never submit Summer's Safari: it has the YouTube videos.
 set -eo pipefail
@@ -15,6 +16,9 @@ APPS="SummersSafari HelloPip"
 say() { printf '\n== %s\n' "$*"; }
 stop() { echo "STOPPED: $*"; exit 1; }
 value() { sed -nE "s/^    $1: \"(.*)\"/\1/p" project.yml; }
+# The key stays in the home folder, outside the project, and is only used if it's there.
+KEYS=~/.appstoreconnect
+KEY=(); [ -f $KEYS/upload.txt ] && read -r id issuer <$KEYS/upload.txt && KEY=(-authenticationKeyPath "$KEYS/private_keys/AuthKey_$id.p8" -authenticationKeyID "$id" -authenticationKeyIssuerID "$issuer")
 app() { echo "$OUT/$1.xcarchive/Products/Applications/$1.app"; }
 
 upload() {
@@ -23,7 +27,7 @@ upload() {
     [ -f "$OUT/$a.uploaded" ] && continue
     say "Uploading $a"
     printf '%s' '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>signingStyle</key><string>automatic</string></dict></plist>' >$OUT/upload.plist
-    xcodebuild -exportArchive -archivePath "$OUT/$a.xcarchive" -exportOptionsPlist $OUT/upload.plist -exportPath "$OUT/$a" -allowProvisioningUpdates >"$OUT/$a-upload.log" 2>&1 \
+    xcodebuild -exportArchive -archivePath "$OUT/$a.xcarchive" -exportOptionsPlist $OUT/upload.plist -exportPath "$OUT/$a" -allowProvisioningUpdates "${KEY[@]}" >"$OUT/$a-upload.log" 2>&1 \
       || { grep -E "error:" "$OUT/$a-upload.log" | cut -c1-300; stop "$a didn't upload. When it's fixed, run ./release.sh upload"; }
     touch "$OUT/$a.uploaded"; echo "$a is uploaded."
   done
@@ -34,8 +38,17 @@ upload() {
   say "Done: $(value MARKETING_VERSION), build $(value CURRENT_PROJECT_VERSION). Both apps are on their way to TestFlight. Submit Hello Pip in App Store Connect."
 }
 
+if [ "$1" = key ]; then
+  file=$(ls -t ~/Downloads/AuthKey_*.p8 2>/dev/null | head -1); [ -n "$file" ] || stop "there's no AuthKey file in Downloads yet"
+  id=$(basename "$file" .p8); id=${id#AuthKey_}
+  read -rp "Paste the Issuer ID from the same page, then press Return: " issuer
+  [[ "$issuer" =~ ^[0-9a-fA-F-]{36}$ ]] || stop "that doesn't look like an Issuer ID"
+  mkdir -p $KEYS/private_keys; chmod 700 $KEYS $KEYS/private_keys
+  mv "$file" $KEYS/private_keys/; echo "$id $issuer" >$KEYS/upload.txt; chmod 600 $KEYS/upload.txt $KEYS/private_keys/*.p8
+  echo "Saved. Uploads will use this key from now on."; exit
+fi
 [ "$1" = upload ] && { [ -d "$(app HelloPip)" ] || stop "there's nothing to upload yet"; upload; exit; }
-case "$1" in ""|practice|[0-9]*.[0-9]*) ;; *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
+case "$1" in ""|practice|[0-9]*.[0-9]*) ;; *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
 
 say "Getting ready"
 [ -f Signing.local.xcconfig ] || stop "Signing.local.xcconfig is missing"
@@ -54,7 +67,7 @@ echo "Version $old is now $new, build $build."
 
 for a in $APPS; do
   say "Building $a"
-  xcodebuild archive -project SummersSafari.xcodeproj -scheme $a -configuration Release -destination 'generic/platform=iOS' -archivePath "$OUT/$a.xcarchive" -allowProvisioningUpdates >"$OUT/$a.log" 2>&1 \
+  xcodebuild archive -project SummersSafari.xcodeproj -scheme $a -configuration Release -destination 'generic/platform=iOS' -archivePath "$OUT/$a.xcarchive" -allowProvisioningUpdates "${KEY[@]}" >"$OUT/$a.log" 2>&1 \
     || { grep -E "error:" "$OUT/$a.log" | cut -c1-300; stop "$a didn't build"; }
 done
 say "Comparing the two apps"
