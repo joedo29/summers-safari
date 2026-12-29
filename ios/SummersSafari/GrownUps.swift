@@ -57,8 +57,8 @@ struct VoiceSettings: View {
             List {
                 #if STORE
                 Section {
-                    Link("Privacy policy", destination: URL(string: "https://joedo29.github.io/hello-pip/privacy.html")!)
-                    Link("Help and contact", destination: URL(string: "https://joedo29.github.io/hello-pip/")!)
+                    Link("Privacy policy", destination: URL(string: "https://www.soldiertomillionaire.com/apps/hello-pip#privacy")!)
+                    Link("Help and contact", destination: URL(string: "https://www.soldiertomillionaire.com/apps/hello-pip")!)
                 } header: { Text("About") } footer: {
                     Text("Hello Pip has no ads and collects no information. Progress and recordings stay on this device.")
                 }

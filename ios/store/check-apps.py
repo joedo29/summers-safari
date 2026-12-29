@@ -76,7 +76,7 @@ for f in sorted((root / "SummersSafari").rglob("*.swift")):
     texts[f.name] = quoted
     if m := re.search(r"import WebKit|URLSession|WKWebView", code): bad.append(f"{f.name} uses the internet: {m[0]}")
     for url in re.findall(r"https?://[^\"\s]+", quoted):
-        if not url.startswith("https://joedo29.github.io/hello-pip"): bad.append(f"{f.name} links to {url}")
+        if not url.startswith("https://www.soldiertomillionaire.com/apps/hello-pip"): bad.append(f"{f.name} links to {url}")
 for name, text in texts.items():
     bad += [f"a private detail is in {name}: {m}" for m in sorted(set(PRIVATE.findall(text)))]
 

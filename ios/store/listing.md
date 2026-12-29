@@ -14,8 +14,8 @@ Version 1.0 went in without the letters. The lines about ABC and letters are for
 | Screenshots | `screenshots` (iPhone 6.9"), `screenshots-ipad` (iPad 13") |
 | Privacy | Data not collected |
 | Age rating | Answer "None" or "No" to every question, giving 4+ |
-| Privacy policy | https://joedo29.github.io/hello-pip/privacy.html |
-| Support | https://joedo29.github.io/hello-pip/ |
+| Privacy policy | https://www.soldiertomillionaire.com/apps/hello-pip#privacy |
+| Support | https://www.soldiertomillionaire.com/apps/hello-pip |
 
 ## Promotional text
 
