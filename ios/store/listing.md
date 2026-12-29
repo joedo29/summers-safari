@@ -1,6 +1,8 @@
 # App Store listing
 
-Version 1.0 went in without the letters. The lines about ABC and letters are for version 1.1 and later, and the ones about stories for 1.5 and later (ten stories from 1.6, fifteen from 1.7).
+Version 1.0 went in without the letters. The lines about ABC and letters are for version 1.1 and later, and the ones about stories for 1.5 and later.
+
+Keep the wording free of counts (how many animals, stories or games), so it stays true as lessons and stories are added.
 
 | Field | Text |
 |---|---|
@@ -28,11 +30,11 @@ Say hello to Pip! He's a friendly little shark in a safari hat, and he can't wai
 Follow the winding path, tap a picture and start a short lesson. Pip says every word out loud, so there's nothing to read.
 
 WHAT'S INSIDE
-• 44 animals, from ducks and lions to koalas and octopuses
-• 10 colors, 10 shapes and the numbers 1 to 10
-• The whole alphabet, A to Z, with letters to trace
-• Fifteen picture-book stories that Pip reads aloud, or that you read together
-• Hundreds of small games: feed the animals, pop bubbles, match, count, paint, trace and more
+• Animals to meet, from ducks and lions to koalas and octopuses
+• Colors, shapes and numbers to explore
+• The whole alphabet, with letters to trace
+• A shelf of picture-book stories that Pip reads aloud, or that you read together
+• Lots of small games: feed the animals, pop bubbles, match, count, paint, trace and more
 • A new mix of games each time you open a lesson
 • An idea at the end of each lesson for something to do together, away from the screen
 
