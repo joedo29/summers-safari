@@ -2,6 +2,11 @@ import SwiftUI
 
 @main
 struct LessonApp: App {
+    #if DEBUG
+    // -finish works from the map, and the last test may have left the app on Stories.
+    init() { if UserDefaults.standard.string(forKey: "finish") != nil { UserDefaults.standard.set("animals", forKey: "subject") } }
+    #endif
+
     var body: some Scene { 
         WindowGroup {
             FitScreen {
