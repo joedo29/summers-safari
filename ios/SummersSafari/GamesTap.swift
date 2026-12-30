@@ -766,3 +766,55 @@ struct PeekGame: View {
         if got < 5 { turns += 1 }
     }
 }
+
+// MARK: - How does your friend feel?
+
+struct FeelGame: View {
+    let kit: Kit
+    let rounds: [FeelRound]
+    @State private var index = 0
+    @State private var faces: [String] = []
+    @State private var wrong: Set<String> = []
+    @State private var found = false
+
+    var body: some View {
+        let round = rounds[index], gap: CGFloat = 14
+        let face = min((kit.size.width - 2 * gap) / 3, kit.size.height * 0.3), side = min(kit.size.width, kit.size.height - face - gap)
+        VStack(spacing: gap) {
+            Picture(name: round.picture).modifier(Framed()).frame(width: side, height: side)
+                .id(index).transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
+            HStack(spacing: gap) {
+                ForEach(faces, id: \.self) { name in
+                    let right = name == round.feeling
+                    Button { choose(name) } label: {
+                        Thing(name).padding(8).frame(width: face, height: face).tile(found && right ? Color.sun : .cream)
+                    }
+                    .buttonStyle(Squish())
+                    .opacity(wrong.contains(name) || (found && !right) ? 0.4 : 1)
+                    .scaleEffect(found && right ? 1.06 : wrong.contains(name) ? 0.88 : 1)
+                    .disabled(!kit.asked || found || wrong.contains(name))
+                }
+            }
+        }
+        .frame(width: kit.size.width, height: kit.size.height)
+        .onAppear { deal() }
+    }
+
+    private func deal() { faces = ([rounds[index].feeling] + rounds[index].others).shuffled() }
+
+    private func choose(_ name: String) {
+        guard !found, !wrong.contains(name) else { return }
+        let round = rounds[index], right = name == round.feeling
+        kit.voice.tap(right ? .heavy : .light)
+        withAnimation(.spring(duration: 0.4, bounce: 0.4)) { if right { found = true } else { wrong.insert(name) } }
+        guard right else { kit.say(Game.notFelt(round, name)); return }
+        let last = index + 1 == rounds.count
+        // Pip names the feeling and asks about the next friend, whose picture slides in meanwhile.
+        kit.speak(Line(Game.felt(rounds, index, end: kit.end), finishes: last))
+        guard !last else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(2.6))
+            withAnimation(.spring(duration: 0.5)) { index += 1; found = false; wrong = []; deal() }
+        }
+    }
+}

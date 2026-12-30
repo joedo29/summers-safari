@@ -1175,6 +1175,111 @@ enum GameList {
             Game("Which letter goes with which animal? Join them up!", .match([("z", "zebra"), ("w", "whale"), ("d", "duck")]), "Zebra, whale and duck found their letters!"),
             Game("Zip, zip! Three letters are stuck in the soil. Pull them out!", .pull("z", .soil), "They were all letter Z! You know the whole alphabet!"),
         ],
+        // Happy
+        "feel-happy": [
+            Game("Look, balloons! How does the puppy feel?", .feel([
+                FeelRound(picture: "happy-balloons", who: "puppy", feeling: "happy", others: ["sad", "sleepy"]),
+                FeelRound(picture: "sad-icecream", who: "bunny", feeling: "sad", others: ["happy", "surprised"], ask: "Oh no, the ice cream fell! How does the bunny feel?")]), "You know how friends feel!"),
+            Game("Can you find all four happy faces?", .findAll("happy", among: ["sad", "angry", "sleepy", "scared"]), "So many happy faces!"),
+            Game("Balloons make the puppy happy! Pop six of them.", .pop(["🎈"], count: 6, bubbles: false), "Pop, pop! What happy balloons!"),
+            Game("Let's do a happy dance! Jump up and down with the bear.", .move("happy", .jump), "What a happy dance!"),
+            Game("The bear's face is all mixed up! Tap to make a happy bear.", .mix(["happy", "sad", "angry"], target: "happy"), "There's that big happy smile!"),
+            Game("The friends are dancing! Put stickers on their party.", .sticker(picture: "happy-dance", ["🎈", "⭐️", "💛", "🌈", "🎵"]), "What a happy party!"),
+            Game("Flowers make the bear happy. Help the bear pick five!", .gather("happy", "🌻"), "A big bunch of flowers for a happy bear!"),
+            Game("If you're happy, play the drum! Tap it each time it lights up.", .music(.oldMacDonald, drum: "🥁"), "What happy music!"),
+        ],
+        // Sad
+        "feel-sad": [
+            Game("Oh no! The ice cream fell down. How does the bunny feel?", .feel([
+                FeelRound(picture: "sad-icecream", who: "bunny", feeling: "sad", others: ["happy", "proud"]),
+                FeelRound(picture: "happy-balloons", who: "puppy", feeling: "happy", others: ["sad", "angry"], ask: "Now look at the balloons. How does the puppy feel?")]), "You are a good friend!"),
+            Game("The bear is sad. Press and hold the heart to give a big, long hug!", .hold(from: "sad", to: "happy", button: "❤️"), "Your hug helped! The bear feels happy."),
+            Game("The bear wants a teddy. Slide the teddy along the path to the sad bear.", .path(traveler: "🧸", goal: "sad", bends: 2, color: 0x2F7FE0), "Thank you! A teddy helps when we feel sad."),
+            Game("The hug picture is in pieces! Can you fix it?", .puzzle(picture: "sad-hug"), "A big hug for the bunny!"),
+            Game("Drip, drop! Let's wipe away the tears. Pop six teardrops.", .pop(["💧"], count: 6, bubbles: false), "All the tears are gone!"),
+            Game("Sad bears go here, happy bears go there. Can you sort them?", .sort(Bin(label: "Sad", color: 0x2F7FE0), Bin(label: "Happy", color: 0xE8A800), [
+                .feels("sad", first: true), .feels("happy", first: false), .feels("sad", first: true), .feels("happy", first: false)]), "You know sad and happy!"),
+            Game("Three bears are sad. Which one is not sad? Look closely.", .odd([("sad", "happy"), ("sad", "surprised"), ("sad", "angry")]), "You looked so carefully at every face!"),
+            Game("The bunny needs new ice cream. Slide the bowl to catch it!", .catch("🍨", with: "🥣"), "Ice cream to share! The bunny feels better."),
+        ],
+        // Angry
+        "feel-angry": [
+            Game("Crash! The blocks fell down. How does the kitten feel?", .feel([
+                FeelRound(picture: "angry-blocks", who: "kitten", feeling: "angry", others: ["happy", "sleepy"]),
+                FeelRound(picture: "sleepy-yawn", who: "panda", feeling: "sleepy", others: ["angry", "surprised"], ask: "Shh, the moon is up. How does the panda feel?")]), "You can tell just by looking!"),
+            Game("The bear is angry. Press and hold to take a big, slow breath.", .hold(from: "angry", to: "happy", button: "🌬️"), "Breathe out. The bear feels much better!"),
+            Game("Let's stomp the angry feeling out! Stomp, stomp, stomp!", .move("angry", .stomp), "Phew! All stomped out."),
+            Game("Can you find all four angry faces?", .findAll("angry", among: ["happy", "shy", "sleepy", "sad"]), "You found every angry face!"),
+            Game("Blowing bubbles helps us feel calm. Pop six bubbles!", .pop(["🫧"], count: 6, bubbles: true), "Nice and calm!"),
+            Game("The window is foggy. Rub it clean to see the calm kitten.", .wipe(picture: "angry-breath", .fog), "The kitten is taking a big, slow breath."),
+            Game("Turn over the cards. Can you find two faces that are the same?", .memory(["angry", "happy", "sad"]), "Every face has a match!"),
+            Game("A walk outside helps too. Hop the kitten over the stones to the tree!", .hop("cat", on: "🪨", to: "🌳"), "What a good walk! The kitten feels better."),
+        ],
+        // Scared
+        "feel-scared": [
+            Game("Boom goes the thunder! How does the mouse feel?", .feel([
+                FeelRound(picture: "scared-storm", who: "mouse", feeling: "scared", others: ["happy", "proud"]),
+                FeelRound(picture: "surprised-box", who: "elephant", feeling: "surprised", others: ["sad", "sleepy"], ask: "Pop! A teddy jumped out. How does the elephant feel?")]), "You helped Pip understand!"),
+            Game("It's dark! Move the light to see who is there. They are all friends.", .light(["mouse", "owl", "cat"]), "The dark is not so scary now!"),
+            Game("The bear is scared. Press and hold the teddy to help the bear feel safe.", .hold(from: "scared", to: "happy", button: "🧸"), "The bear feels safe and happy now!"),
+            Game("The mouse wants to go home. Slide the mouse along the path!", .path(traveler: "mouse", goal: "scared-hug", bends: 3, color: 0x8E5BC8), "Home at last! The mouse feels safe."),
+            Game("Three bears are scared. Which one is not scared?", .odd([("scared", "happy"), ("scared", "sleepy"), ("scared", "proud")]), "You know the scared face!"),
+            Game("The mouse picture is in pieces! Can you fix it?", .puzzle(picture: "scared-hug"), "The mouse is safe in a big hug!"),
+            Game("A soft song helps when we feel scared. Tap the bell when it lights up.", .music(.sleepingBrother, drum: "🔔"), "What a soft, gentle song!"),
+            Game("The mouse is hiding under the bed. Peek! Tap the mouse when it pops up.", .peek("mouse", from: "🛏️"), "Hello, brave little mouse!"),
+        ],
+        // Surprised
+        "feel-surprised": [
+            Game("Pop! A teddy jumped out of the box. How does the elephant feel?", .feel([
+                FeelRound(picture: "surprised-box", who: "elephant", feeling: "surprised", others: ["angry", "sleepy"]),
+                FeelRound(picture: "scared-storm", who: "mouse", feeling: "scared", others: ["happy", "proud"], ask: "The thunder is loud! How does the mouse feel?")]), "You really look at faces!"),
+            Game("What's inside the present? Tap, tap, tap to open it!", .hatch("🎁", inside: "🧸"), "Surprise! It's a teddy bear!"),
+            Game("Boo! The bear pops up behind the present. Tap the bear!", .peek("surprised", from: "🎁"), "What a lot of surprises!"),
+            Game("Knock, knock! Who is behind door number two?", .doors(["rabbit", "frog", "duck", "cat"], order: [2, 4, 1]), "So many surprises!"),
+            Game("Presents are falling from the sky! Slide the basket to catch them.", .catch("🎁", with: "🧺"), "A basket full of surprises!"),
+            Game("Somebody is hiding for a surprise party! Which present is the penguin behind?", .hide("penguin", behind: "🎁"), "Surprise! There you are, penguin!"),
+            Game("Tap the top and the bottom to make a surprised bear.", .mix(["surprised", "sad", "happy"], target: "surprised"), "Oh! What a surprised face!"),
+            Game("Turn the cards over and find the faces that match. Who will it be?", .memory(["surprised", "sleepy", "proud"]), "Surprise! You matched them all!"),
+        ],
+        // Sleepy
+        "feel-sleepy": [
+            Game("Yawn! The moon is up. How does the panda feel?", .feel([
+                FeelRound(picture: "sleepy-yawn", who: "panda", feeling: "sleepy", others: ["angry", "surprised"]),
+                FeelRound(picture: "proud-tower", who: "lion", feeling: "proud", others: ["sad", "scared"], ask: "Look at that tall tower! How does the lion feel?")]), "Good looking! Now we can rest."),
+            Game("Everybody is sleepy. Move the light and say good night.", .light(["panda", "koala", "owl"]), "Good night, sleepy friends!"),
+            Game("Stars are falling at bedtime! Slide the basket to catch them.", .catch("⭐️", with: "🧺"), "Good night, little stars!"),
+            Game("Play a sleepy song. Tap the moon each time it lights up.", .music(.littleLamb, drum: "🌙"), "Shh! That was a lovely sleepy song."),
+            Game("Let's stretch before bed. Reach up high with the sleepy bear!", .move("sleepy", .stretch), "Ahh! What a good stretch."),
+            Game("The bedtime picture is in pieces! Can you fix it?", .puzzle(picture: "sleepy-bed"), "Shh! The panda is fast asleep."),
+            Game("It's bedtime! Moon, star, moon, star. What comes next?", .pattern([(["🌙", "⭐️", "🌙", "⭐️"], "🌙"), (["🛏️", "🧸", "🛏️", "🧸"], "🛏️"), (["🌙", "🌙", "⭐️", "🌙", "🌙"], "⭐️")]), "You made bedtime patterns!"),
+            Game("Can't sleep? Let's count sheep! Touch each one.", .count("sheep", 4), "Four sleepy sheep!"),
+        ],
+        // Shy
+        "feel-shy": [
+            Game("Somebody new is here. How does the turtle feel?", .feel([
+                FeelRound(picture: "shy-tree", who: "turtle", feeling: "shy", others: ["angry", "surprised"]),
+                FeelRound(picture: "angry-blocks", who: "kitten", feeling: "angry", others: ["happy", "sleepy"], ask: "Oh no, the blocks fell down! How does the kitten feel?")]), "You are kind to your friends!"),
+            Game("The shy turtle is hiding behind a tree. Which one?", .hide("turtle", behind: "🌳"), "There you are, turtle! Hello!"),
+            Game("The bear feels shy. Press and hold to wave a long hello.", .hold(from: "shy", to: "happy", button: "👋"), "The bear made a new friend!"),
+            Game("Help the shy turtle walk over to the frog. Slow is just fine.", .path(traveler: "turtle", goal: "frog", bends: 2, color: 0x3FA34D), "Hello, frog! Now they are friends."),
+            Game("Can you find all four shy faces?", .findAll("shy", among: ["angry", "proud", "sad", "happy"]), "Peek! You found every shy face!"),
+            Game("Who is waving? Rub the picture clean to see.", .wipe(picture: "shy-wave", .fog), "The turtle is waving to a new friend!"),
+            Game("The shy bear peeks out of the flowers. Tap the bear when it pops up!", .peek("shy", from: "🌷"), "Peekaboo! The bear isn't so shy now."),
+            Game("Put stickers on the two new friends!", .sticker(picture: "shy-wave", ["💛", "🌸", "⭐️", "🌈", "🦋"]), "What good friends!"),
+        ],
+        // Proud
+        "feel-proud": [
+            Game("Wow, what a tall tower! How does the lion feel?", .feel([
+                FeelRound(picture: "proud-tower", who: "lion", feeling: "proud", others: ["sad", "scared"]),
+                FeelRound(picture: "shy-tree", who: "turtle", feeling: "shy", others: ["angry", "surprised"], ask: "Peek! Somebody is behind the tree. How does the turtle feel?")]), "You know so many feelings!"),
+            Game("Paint the lion any way you like. Then you can feel proud!", .paint("lion"), "You did it! What a lovely lion."),
+            Game("Slide all the way around the gold star!", .trace(.star, traveler: "⭐️", color: 0xE8A800), "You did it! A star for you."),
+            Game("Join the dots in order. What will you make?", .dots(.star, reveals: "🌟"), "You made a star, all by yourself!"),
+            Game("Medals for everybody! Slide the basket to catch them.", .catch("🏅", with: "🧺"), "Five shiny medals! Well done."),
+            Game("Little, middle, big! Put the proud bears in order.", .order("proud"), "Three proud bears in a row!"),
+            Game("Which face goes with which thing? Join them up!", .match([("proud", "🏅"), ("sleepy", "🛏️"), ("happy", "🎈")]), "Every feeling found its place!"),
+            Game("Put stars on the lion's painting!", .sticker(picture: "proud-drawing", ["⭐️", "🌟", "🏅", "💛", "🎉"]), "That painting makes the lion so proud!"),
+        ],
     ]
 
     // MARK: Choosing what to play
@@ -1250,6 +1355,7 @@ enum GameList {
             case .match(let p), .odd(let p): p.forEach { thing($0.0); thing($0.1) }
             case .pattern(let r): r.forEach { $0.row.forEach(thing); thing($0.next) }
             case .sticker(let a, let b): photo(a); b.forEach(thing)
+            case .feel(let r): r.forEach { photo($0.picture); thing($0.feeling); $0.others.forEach(thing) }
             case .hop(let a, let b, let c), .hold(let a, let b, let c): thing(a); thing(b); thing(c)
             case .mix(let a, _): a.forEach(photo)
             case .findAll(let a, let b): thing(a); b.forEach(thing)

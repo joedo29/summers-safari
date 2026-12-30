@@ -72,6 +72,8 @@ struct Game {
         case findAll(String, among: [String])
         /// Color an animal in with a finger.
         case paint(String)
+        /// Look at what happened to a friend, then choose the face that goes with it.
+        case feel([FeelRound])
         /// Tap an animal when it pops up.
         case peek(String, from: String)
 
@@ -98,9 +100,18 @@ struct SortItem {
     }
 }
 extension SortItem {
+    static func feels(_ face: String, first: Bool) -> SortItem {
+        .init(thing: face, first: first, fact: "This bear is \(face).", question: "Where does this one go?")
+    }
     static func starts(_ thing: String, _ n: String, _ letter: String, first: Bool) -> SortItem {
         .init(thing: thing, first: first, fact: "\(n.capitalized) starts with \(letter).", question: "Where does the \(n) go?")
     }
+}
+/// "Oh no! The ice cream fell down. How does the bunny feel?" The first round's question is the game's own.
+struct FeelRound {
+    let picture, who, feeling: String
+    let others: [String]
+    var ask = ""
 }
 struct ListenRound { let animal, sound: String; let others: [String] }
 
@@ -127,6 +138,10 @@ extension Game {
     }
     static func misplaced(_ item: SortItem) -> String { "\(item.fact) Try again!" }
     static func heard(_ rounds: [ListenRound], _ i: Int, end: String) -> String { "Yes, the \(rounds[i].animal)! " + (i + 1 == rounds.count ? end : "Listen again.") }
+    static func felt(_ rounds: [FeelRound], _ i: Int, end: String) -> String {
+        "Yes! The \(rounds[i].who) feels \(rounds[i].feeling). " + (i + 1 == rounds.count ? end : rounds[i + 1].ask)
+    }
+    static func notFelt(_ round: FeelRound, _ face: String) -> String { "That's the \(face) face. Look at the \(round.who) again." }
     static let misheard = "Listen one more time."
     static func found(_ name: String) -> String { "You found the \(name)!" }
     static func door(_ n: Int) -> String { "Find number \(numbers[n - 1].lowercased())." }
@@ -143,6 +158,7 @@ extension Game {
         case .puzzle: [Game.tryAnother] + Game.fits + [end]
         case .sort(_, _, let items): (1...items.count).map { Game.sorted(items, upTo: $0, end: end) } + items.map(Game.misplaced)
         case .listen(let rounds): [Game.misheard] + rounds.indices.map { Game.heard(rounds, $0, end: end) }
+        case .feel(let rounds): rounds.indices.flatMap { i in [Game.felt(rounds, i, end: end)] + rounds[i].others.map { Game.notFelt(rounds[i], $0) } }
         case .hide: [Game.notThere, Game.peekaboo, end]
         case .memory: [Game.same, Game.notSame, end]
         case .shadow: [Game.tryAnother] + Game.fits.prefix(2) + [end]
@@ -277,6 +293,7 @@ private struct GameBoard: View {
         case .puzzle(let picture): PuzzleGame(kit: kit, picture: picture)
         case .sort(let a, let b, let items): SortGame(kit: kit, bins: [a, b], items: items)
         case .listen(let rounds): ListenGame(kit: kit, rounds: rounds)
+        case .feel(let rounds): FeelGame(kit: kit, rounds: rounds)
         case .pop(let things, let n, let bubbles): PopGame(kit: kit, things: things, total: n, bubbles: bubbles)
         case .hide(let who, let cover): HideGame(kit: kit, who: who, cover: cover)
         case .memory(let names): MemoryGame(kit: kit, names: names)

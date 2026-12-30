@@ -76,7 +76,7 @@ struct HomeView: View {
                 }
             }
             .overlay(alignment: .top) { topBar.padding(.horizontal, 16).padding(.top, 6) }
-            .overlay(alignment: .bottom) { dock.frame(maxWidth: 540).padding(.horizontal, 10).padding(.bottom, 4) }
+            .overlay(alignment: .bottom) { dock(min(540, screen.size.width - 20) - 14).frame(maxWidth: 540).padding(.horizontal, 10).padding(.bottom, 4) }
         }
         .background(Color.cream)
         .task {
@@ -120,8 +120,22 @@ struct HomeView: View {
         else if let next = nextLesson { scroller.scrollTo(next, anchor: .center) }
     }
 
-    /// Animals, Colors, Numbers, Shapes and Letters each have their own trail. Stories has a bookshelf.
-    private var dock: some View {
+    /// Each subject has its own trail, and Stories has a bookshelf. On a phone the row slides:
+    /// half of the next button shows, and choosing a button brings its neighbors into view.
+    private func dock(_ room: CGFloat) -> some View {
+        let count = CGFloat(Subject.allCases.count), fits = room / count >= 60, each = fits ? room / count : room / 5.5
+        return ScrollViewReader { row in
+            ScrollView(.horizontal, showsIndicators: false) { buttons(each) }
+                .scrollDisabled(fits)
+                .frame(height: 78).clipShape(RoundedRectangle(cornerRadius: 22))
+                .onAppear { row.scrollTo(subject, anchor: .center) }
+                .onChange(of: subject) { _, new in withAnimation(.spring(duration: 0.45)) { row.scrollTo(new, anchor: .center) } }
+        }
+        .padding(7)
+        .background(.white, in: RoundedRectangle(cornerRadius: 29))
+    }
+
+    private func buttons(_ each: CGFloat) -> some View {
         HStack(spacing: 0) {
             ForEach(Subject.allCases, id: \.self) { s in
                 let on = s == subject
@@ -137,16 +151,15 @@ struct HomeView: View {
                             .padding(.horizontal, 2)
                             .foregroundStyle(on ? .white : Color(hex: s.color))
                     }
-                    .frame(maxWidth: .infinity).frame(height: 78)
+                    .frame(width: each, height: 78)
                     .background(on ? Color(hex: s.color) : .clear, in: RoundedRectangle(cornerRadius: 22))
                 }
                 .buttonStyle(Squish())
                 .accessibilityLabel(s.title)
                 .accessibilityAddTraits(on ? .isSelected : [])
+                .id(s)
             }
         }
-        .padding(7)
-        .background(.white, in: RoundedRectangle(cornerRadius: 29))
     }
 
     private var topBar: some View {
@@ -276,6 +289,7 @@ struct Place {
         case .numbers: Place(name: "Numbers", ground: 0xD8EEF5, label: 0x175A6E)
         case .shapes: Place(name: "Shapes", ground: 0xDDF0D3, label: 0x2A6B32)
         case .letters: Place(name: "Letters", ground: 0xE9DFF7, label: 0x5A3191)
+        case .feelings: Place(name: "Feelings", ground: 0xFBE0EE, label: 0x97285F)
         case .stories: Place(name: "Stories", ground: 0xD9E8FA, label: 0x1F4E8C)
         }
     }

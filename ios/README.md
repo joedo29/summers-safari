@@ -2,17 +2,19 @@
 
 The native version, in Swift and SwiftUI. It reads its lessons, photos and sounds straight from the web app's folders (`../curriculum`, `../public`), so there is one copy of each.
 
-One hundred lessons: 44 animals, 10 colors, the numbers 1 to 10, 10 shapes and the letters A to Z. The animals are Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat, Panda, Kangaroo, Crocodile, Dolphin, Hippo, Koala, Snail, Crab, Squirrel, Flamingo and Seal. Wolf, Dog, Cat, Horse, Sheep, Owl and everything from Giraffe on are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
+The lessons cover 44 animals, 10 colors, the numbers 1 to 10, 10 shapes, the letters A to Z and 8 feelings. The animals are Lion, Duck, Elephant, Penguin, Frog, Turtle, Pig, Cow, Shark, Whale, Gorilla, Parrot, Dinosaur, Wolf, Dog, Ladybug, Horse, Fish, Cat, Chicken, Owl, Rabbit, Sheep, Mouse, Giraffe, Monkey, Bee, Zebra, Octopus, Bear, Butterfly, Tiger, Goat, Panda, Kangaroo, Crocodile, Dolphin, Hippo, Koala, Snail, Crab, Squirrel, Flamingo and Seal. Wolf, Dog, Cat, Horse, Sheep, Owl and everything from Giraffe on are in `more-lessons.json` because `lessons.json` has to stay in day order. `Art/` holds the dinosaur drawings, made from `../src/art/drawings.tsx`. `Cute/` holds baby animals, used in place of the web app's photo with the same name. `Cutouts/` holds animals with the background removed, for the games.
 
 ## The games
 
 The home screen is an adventure map: each place (Savanna, Pond, Farm, Ocean and so on) is a band of color with its animals on one winding trail, in the order she first meets them. Animals she has played have a star, the next one is big with a Play button and the map scrolls to it, and the rest are shadows she can still tap. A new lesson's place comes from its `scene` in `Lessons.swift`.
 
-Along the bottom are five subjects: Animals, Colors, Numbers, Shapes and Letters. Each has its own trail and its own next lesson. A lesson's subject comes from its id: `col-`, `num-`, `shp-` and `let-` lessons are colors, numbers, shapes and letters, and everything else is an animal. Those lessons use the `playroom` scene and draw their pictures in `Picture.swift` (colors, shapes and numbers by name, and any emoji, like `🦆🦆🦆` for three ducks), so they need no photos.
+Along the bottom are six subjects: Animals, Colors, Numbers, Shapes, Letters and Feelings, and then Stories. On a phone the row slides, with half of the next button showing; on an iPad they all fit. Each has its own trail and its own next lesson. A lesson's subject comes from its id: `col-`, `num-`, `shp-`, `let-` and `feel-` lessons are colors, numbers, shapes, letters and feelings, and everything else is an animal. Those lessons use the `playroom` scene and draw their pictures in `Picture.swift` (colors, shapes and numbers by name, and any emoji, like `🦆🦆🦆` for three ducks), so they need no photos.
 
 A picture called `a` is the capital letter A, in lessons and in games. A letter's tracing game follows its `Game.Shape`, whose `lines` are the strokes in writing order. Every word starts with its letter, except that X also uses words that end with it (fox, box). Pip says "Bear starts with B", not "B is for bear", because the voice can read a lone "A" at the start of a sentence as "uh".
 
-There are 592 games, eight for each lesson, made from 32 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
+Feelings use one little bear with eight faces (`Cartoon/happy.webp` and so on), so only the feeling changes. Then a friend feels the same way, and the last picture shows something that helps. A picture's name starts with its feeling (`sad-icecream`). The celebration shows that last picture, not a crying bear. The `feel` game shows what happened to a friend and asks which face goes with it.
+
+There are eight games for each lesson, made from 33 kinds of play (hide and seek, matching shadows, hatching an egg, coloring and so on). Each visit to a lesson plays three. The app picks the ones she has played least there, and avoids kinds that came up in the last few lessons, so it takes three visits to see all eight.
 
 ## Use your own voice
 
@@ -56,7 +58,7 @@ You need this Mac, a cable, and any Apple Account. No paid membership.
 
 ## Every lesson works the same
 
-Animals, colors, numbers, shapes and letters share one lesson screen and one map. A new feature goes in those shared screens, never in one subject, and gets a check in the `EverySubject` tests.
+Animals, colors, numbers, shapes, letters and feelings share one lesson screen and one map. A new feature goes in those shared screens, never in one subject, and gets a check in the `EverySubject` tests.
 
 ## The map
 
@@ -76,7 +78,7 @@ Tapping Pip's words, or the orange speaker beside them, says them again. In a ga
 
 ## The videos
 
-Every lesson ends with a video about its own subject: 43 from Ms. Rachel's channel (@msrachel), 47 from Sesame Street, and 10 from other children's channels where neither has a close match (Pinkfong, Super Simple Songs, Wild Kratts, StoryBots on Netflix Jr., Little Baby Bum, Happy Go English). `./test.sh check` fails if a lesson has none.
+Every lesson ends with a video about its own subject: 43 from Ms. Rachel's channel (@msrachel), 54 from Sesame Street, and 11 from other children's channels where neither has a close match (Pinkfong, Super Simple Songs, Wild Kratts, StoryBots on Netflix Jr., Little Baby Bum, Happy Go English). `./test.sh check` fails if a lesson has none.
 
 Matching the subject comes first. Look at the pictures, not only the title: the animal, color, number, shape or letter should be on screen or sung about for most of the clip. Then prefer Ms. Rachel and Sesame Street. Leave out logos and "subscribe" screens with `start` and `end`.
 

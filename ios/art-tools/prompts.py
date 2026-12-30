@@ -373,6 +373,37 @@ STORY = {
  'story-frog-7': 'a huge cute brown ox with two short horns and a friendly face, close up of his head and chest, smiling kindly down at a cute little green frog with big round eyes sitting on a rock in front of him, blue pond, exactly one ox and one frog',
  'story-frog-8': 'a cute little green frog with big round eyes, front view, happily jumping in the air with two arms raised up and two legs stretched down, big smile, above a lily pad in a blue pond, sunshine, only one frog',
 }
+# Feelings: one bear cub with eight faces, so only the feeling changes, then friends who feel the same way and what helps.
+FSTYLE = "3D kawaii chibi character, soft clay toy look, smooth rounded shapes, soft studio lighting, pastel colors, adorable 3D animated movie style, correct anatomy"
+def feel(e): return f"a super cute chubby baby brown bear cub sitting and facing the viewer, two arms and two legs, {e}, very clear exaggerated facial expression, {FSTYLE}, full body, centered, plain white background, no text"
+def friend(e, where): return f"{e}, very clear facial expression, {FSTYLE}, {where} background, whole picture filled, no text"
+WHOLE.update({
+ 'happy': feel("very happy, laughing with a big open smile, bright shining eyes, rosy cheeks, both arms up in the air"),
+ 'sad': feel("very sad and crying, big blue teardrops rolling down its cheeks, mouth turned down, inner eyebrows raised, looking down"),
+ 'angry': feel("very angry and grumpy, thick eyebrows slanted down in a V shape, frowning mouth, puffed red cheeks, little fists"),
+ 'scared': feel("very scared, wrapped in a light blue blanket like a hood around its head, worried eyebrows, wide nervous eyes, wobbly mouth, holding the blanket tight"),
+ 'surprised': feel("very surprised, huge round wide open eyes, eyebrows raised high, mouth open in a round O shape, both paws up beside its face"),
+ 'sleepy': feel("very sleepy, eyes almost closed with heavy eyelids, big yawn, wearing a blue nightcap, hugging a small white pillow"),
+ 'shy': feel("very shy, blushing bright pink cheeks, tiny smile, looking sideways, both paws covering its mouth"),
+ 'proud': feel("very proud, chest puffed out, chin up, big confident smile, a round gold medal with a star on a red ribbon around its neck, paws on its hips"),
+ 'happy-balloons': friend("a super cute golden retriever puppy sitting and holding the strings of three colorful balloons, laughing with joy", "sunny green park"),
+ 'happy-dance': friend("a super cute fluffy brown bunny with long ears and a cute yellow duckling dancing side by side, both laughing happily", "sunny green meadow"),
+ 'sad-icecream': friend("a super cute fluffy brown bunny with long ears, crying sadly with blue teardrops, looking down at a pink ice cream cone that fell and melted on the ground in front of it", "park path"),
+ 'sad-hug': friend("a super cute baby brown bear cub gently hugging a sad fluffy brown bunny with long ears, cozy hug, two characters", "soft pastel living room"),
+ 'angry-blocks': friend("a super cute fluffy tabby kitten sitting with an angry grumpy frown, eyebrows slanted down, next to a pile of fallen colorful toy blocks", "playroom floor"),
+ 'angry-breath': friend("a super cute fluffy tabby kitten sitting calmly with eyes closed and a small peaceful smile, front paws on its tummy, taking a slow deep breath", "soft pastel playroom"),
+ 'scared-storm': friend("a super cute little brown mouse with big round ears in bed, holding a blue blanket up to its chin, frightened worried face with wide eyes, a window with rain and a yellow lightning bolt outside", "dark blue night bedroom"),
+ 'scared-hug': friend("a super cute little brown mouse with big round ears cuddled in the arms of its big mother mouse, both smiling and calm, two characters", "cozy bedroom with warm lamp light"),
+ 'surprised-box': 'a super cute baby grey elephant with big pink ears, trunk lifted straight up high, huge wide round eyes, eyebrows raised high, mouth wide open in a big round O, both front feet up in the air, very surprised and amazed, next to an open gift box with a brown teddy bear inside, very clear facial expression, 3D kawaii chibi character, soft clay toy look, smooth rounded shapes, soft studio lighting, pastel colors, adorable 3D animated movie style, correct anatomy, pastel birthday room background, whole picture filled, no text',
+ 'surprised-party': friend("a super cute fluffy grey baby penguin with wide surprised eyes and open beak, colorful confetti falling all around, party hat", "pastel birthday party with balloons"),
+ 'sleepy-yawn': friend("a super cute baby panda cub sitting on a bed, yawning widely with eyes closed, one paw near its mouth, moon and stars in the window", "dark blue night bedroom"),
+ 'sleepy-bed': friend("a super cute baby panda cub fast asleep in a little bed under a blue blanket, eyes closed, peaceful smile, moon and stars in the window", "dark blue night bedroom"),
+ 'shy-tree': friend("a super cute little green turtle with a round brown shell peeking out from behind a tree trunk, blushing pink cheeks, shy tiny smile", "sunny green park"),
+ 'shy-wave': 'a super cute little green turtle with a round brown shell on the left waving one hand, and a small fluffy yellow duckling on the right looking at the turtle, both smiling, exactly two characters, very clear facial expression, 3D kawaii chibi character, soft clay toy look, smooth rounded shapes, soft studio lighting, pastel colors, adorable 3D animated movie style, correct anatomy, sunny green park background, whole picture filled, no text',
+ 'proud-tower': friend("a super cute baby lion cub with a tiny fluffy mane standing next to a very tall tower of colorful toy blocks, proud big smile, chest out", "playroom"),
+ 'proud-drawing': friend("a super cute baby lion cub with a tiny fluffy mane holding up a painting of a big yellow sun, proud happy smile", "playroom"),
+})
+
 def prompt(name):
     if name in WHOLE: return WHOLE[name]
     if name in STORY: return f"{STORY[name]}, {STYLE}, storybook scene, whole picture filled, no text"

@@ -249,6 +249,12 @@ final class Choosing: Play {
         for n in ["🔴", "🔵", "🔵"] { app.buttons[n].firstMatch.tap(); sleep(5) }
         expect("Just like parrot feathers")
     }
+    func testFeel() {
+        open(100, 0)
+        app.buttons["sleepy"].firstMatch.tap(); expect("That's the sleepy face")
+        app.buttons["happy"].firstMatch.tap(); expect("How does the bunny feel", within: 8); sleep(6)
+        app.buttons["sad"].firstMatch.tap(); expect("You know how friends feel")
+    }
     func testMix() {
         open(4, 5)
         for half in ["Top", "Bottom"] {
@@ -340,6 +346,23 @@ final class Home: Play {
         app.buttons["Circle"].tap()
         expect("Pip is rolling a ball", within: 10)
     }
+
+    /// Every button in the row at the bottom can be reached, also when the row has to slide.
+    func testSubjectRow() {
+        continueAfterFailure = false
+        // Not launched with -subject: a setting given at launch can't be changed by tapping.
+        app = XCUIApplication(); app.launch()
+        XCTAssertTrue(app.buttons["Shapes"].firstMatch.waitForExistence(timeout: 10)); sleep(1)
+        app.buttons["Shapes"].firstMatch.swipeRight(); sleep(1)
+        app.buttons["Animals"].firstMatch.tap(); sleep(1)
+        // Choosing one brings the next into view, so tapping along the row reaches the end.
+        for name in ["Colors", "Numbers", "Shapes", "Letters", "Feelings", "Stories"] {
+            let b = app.buttons[name].firstMatch
+            XCTAssertTrue(app.frame.intersects(b.frame) && b.frame.minX < app.frame.maxX - 20, "\(name) is out of sight")
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: min(b.frame.midX, app.frame.maxX - 32), dy: b.frame.midY)).tap(); sleep(1)
+            XCTAssertTrue(app.buttons[name].firstMatch.isSelected, name)
+        }
+    }
 }
 
 /// Tapping Pip's words says what to do again.
@@ -424,8 +447,10 @@ final class ComingHome: Play {
     func testNumber() { finish(54, "One") }
     func testShape() { finish(64, "Circle") }
     func testLetter() { finish(74, "A") }
+    func testFeeling() { finish(100, "Happy") }
     /// The very last lesson has nothing after it, so the first letter is next.
     func testLastLetter() { finishLast(99, "Z", next: "A") }
+    func testLastFeeling() { finishLast(107, "Proud", next: "Happy") }
     /// Finishing number 10 doesn't count number 1 as done: that's the one to play next.
     func testNumberTen() { finishLast(63, "Ten", next: "One") }
     private func finishLast(_ lesson: Int, _ name: String, next: String) {
@@ -458,6 +483,7 @@ final class EverySubject: Play {
     func testNumber() { check(57) }
     func testShape() { check(68) }
     func testLetter() { check(76) }
+    func testFeeling() { check(102) }
 }
 
 /// Each lesson's video plays once. After that the lesson has one step fewer.
@@ -470,7 +496,7 @@ final class VideoOnce: Play {
     }
     func testEverySubject() throws {
         try XCTSkipIf(Bundle(for: Self.self).bundleIdentifier?.contains("hellopip") == true, "Hello Pip has no videos")
-        for (lesson, id) in [(0, "a23-d001"), (44, "col-red"), (54, "num-1"), (64, "shp-circle"), (74, "let-a")] {
+        for (lesson, id) in [(0, "a23-d001"), (44, "col-red"), (54, "num-1"), (64, "shp-circle"), (74, "let-a"), (100, "feel-happy")] {
             let before = steps(lesson, watched: "another")
             XCTAssertGreaterThan(before, 5)
             XCTAssertEqual(steps(lesson, watched: "another \(id)"), before - 1, "\(id) still offers its video")

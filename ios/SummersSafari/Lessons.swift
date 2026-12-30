@@ -35,7 +35,7 @@ struct Lesson: Decodable, Identifiable {
         func reply(to choice: Choice, extra: String?) -> String {
             if choice.correct { return praise }
             guard choice.media == extra, let right = choices.first(where: \.correct) else { return help }
-            let name = { (media: String) in Picture.letter(media).map { "letter \($0)" } ?? media.split(separator: "-").first.map(String.init) ?? media }
+            let name = { (media: String) in Picture.letter(media).map { "letter \($0)" } ?? media.split(separator: "-").first.map { Picture.feelings.contains(String($0)) ? "\($0) face" : String($0) } ?? media }
             return "That's the \(name(choice.media)). Here's the \(name(right.media))!"
         }
     }
@@ -76,18 +76,18 @@ struct LessonExtras {
 
 /// What a lesson teaches. Each subject has its own trail on the home map.
 enum Subject: String, CaseIterable {
-    case animals, colors, numbers, shapes, letters
+    case animals, colors, numbers, shapes, letters, feelings
     /// Picture books, not lessons, so they have a shelf instead of a trail.
     case stories
     static func of(_ id: String) -> Subject {
-        id.hasPrefix("col-") ? .colors : id.hasPrefix("num-") ? .numbers : id.hasPrefix("shp-") ? .shapes : id.hasPrefix("let-") ? .letters : .animals
+        id.hasPrefix("col-") ? .colors : id.hasPrefix("num-") ? .numbers : id.hasPrefix("shp-") ? .shapes : id.hasPrefix("let-") ? .letters : id.hasPrefix("feel-") ? .feelings : .animals
     }
     var title: String { rawValue.capitalized }
     var icon: String {
-        switch self { case .animals: "pawprint.fill"; case .colors: "paintpalette.fill"; case .numbers: "textformat.123"; case .shapes: "triangle.fill"; case .letters: "textformat.abc"; case .stories: "book.fill" }
+        switch self { case .animals: "pawprint.fill"; case .colors: "paintpalette.fill"; case .numbers: "textformat.123"; case .shapes: "triangle.fill"; case .letters: "textformat.abc"; case .feelings: "face.smiling"; case .stories: "book.fill" }
     }
     var color: UInt32 {
-        switch self { case .animals: 0xF28C28; case .colors: 0xD6453D; case .numbers: 0x2E8FA8; case .shapes: 0x3FA34D; case .letters: 0x8E5BC8; case .stories: 0x3A6FC4 }
+        switch self { case .animals: 0xF28C28; case .colors: 0xD6453D; case .numbers: 0x2E8FA8; case .shapes: 0x3FA34D; case .letters: 0x8E5BC8; case .feelings: 0xE0559A; case .stories: 0x3A6FC4 }
     }
 }
 
@@ -102,7 +102,8 @@ enum Library {
                               "num-1", "num-2", "num-3", "num-4", "num-5", "num-6", "num-7", "num-8", "num-9", "num-10",
                               "shp-circle", "shp-square", "shp-triangle", "shp-star", "shp-heart", "shp-oval", "shp-rectangle", "shp-diamond", "shp-moon", "shp-hexagon",
                               "let-a", "let-b", "let-c", "let-d", "let-e", "let-f", "let-g", "let-h", "let-i", "let-j", "let-k", "let-l",
-                              "let-m", "let-n", "let-o", "let-p", "let-q", "let-r", "let-s", "let-t", "let-u", "let-v", "let-w", "let-x", "let-y", "let-z"]
+                              "let-m", "let-n", "let-o", "let-p", "let-q", "let-r", "let-s", "let-t", "let-u", "let-v", "let-w", "let-x", "let-y", "let-z",
+                              "feel-happy", "feel-sad", "feel-angry", "feel-scared", "feel-surprised", "feel-sleepy", "feel-shy", "feel-proud"]
     static let extras: [String: LessonExtras] = [
         "a23-d001": LessonExtras(
             scene: .savanna, color: Color(hex: 0xF29A2E), playLine: "Tap the lion! Make the lion roar!",
@@ -336,6 +337,14 @@ enum Library {
         "let-x": LessonExtras(scene: .playroom, color: Color(hex: 0x1F9E8F), playLine: "Tap the letter X! Can you say it with Pip?", video: Video(youtubeID: "2GEeX5ztEOI", title: "The Letter X Song", from: "Sesame Street", start: 1, end: 51), distractors: ["o", "horse"]),
         "let-y": LessonExtras(scene: .playroom, color: Color(hex: 0xC0392B), playLine: "Tap the letter Y! Can you say it with Pip?", video: Video(youtubeID: "_qGHh0_6Xbc", title: "Why I Love the Letter Y", from: "Sesame Street", start: 1, end: 63), distractors: ["m", "hippo"]),
         "let-z": LessonExtras(scene: .playroom, color: Color(hex: 0x8B5A2B), playLine: "Tap the letter Z! Can you say it with Pip?", video: Video(youtubeID: "pQZl9fRCQbo", title: "Z Zebra Song", from: "Sesame Street", start: 1, end: 49), distractors: ["c", "monkey"]),
+        "feel-happy": LessonExtras(scene: .playroom, color: Color(hex: 0xE8A800), playLine: "Tap the happy bear! Can you make a happy face too?", video: Video(youtubeID: "J8zeZXchYhw", title: "If You're Happy and You Know It", from: "Sesame Street", start: 1, end: 176), distractors: ["sleepy", "sad-icecream"]),
+        "feel-sad": LessonExtras(scene: .playroom, color: Color(hex: 0x2F7FE0), playLine: "Tap the sad bear! Can you give the bear a pat?", video: Video(youtubeID: "2hBYDrBnMnc", title: "Sad", from: "Sesame Street", start: 1, end: 158), distractors: ["surprised", "sleepy-bed"]),
+        "feel-angry": LessonExtras(scene: .playroom, color: Color(hex: 0xE5383B), playLine: "Tap the angry bear! Can you make an angry face too?", video: Video(youtubeID: "_mZbzDOpylA", title: "Belly Breathe", from: "Sesame Street", start: 1, end: 117), distractors: ["scared", "happy-dance"]),
+        "feel-scared": LessonExtras(scene: .playroom, color: Color(hex: 0x8E5BC8), playLine: "Tap the scared bear! Can you say, it's okay?", video: Video(youtubeID: "nh74paUAmn0", title: "Being Afraid", from: "Sesame Street", start: 1, end: 124), distractors: ["proud", "sleepy-bed"]),
+        "feel-surprised": LessonExtras(scene: .playroom, color: Color(hex: 0xF5871F), playLine: "Tap the surprised bear! Can you say, oh?", video: Video(youtubeID: "zhUciUSoN5s", title: "Surprise!", from: "Sesame Street", start: 1, end: 70), distractors: ["angry", "happy-dance"]),
+        "feel-sleepy": LessonExtras(scene: .playroom, color: Color(hex: 0x5A6BD6), playLine: "Tap the sleepy bear! Can you do a big yawn?", video: Video(youtubeID: "x-6UCYoXGUQ", title: "1, 2, 3 Goodnight", from: "Sesame Street", start: 1, end: 133), distractors: ["happy", "surprised-party"]),
+        "feel-shy": LessonExtras(scene: .playroom, color: Color(hex: 0xE0559A), playLine: "Tap the shy bear! Can you wave hello?", video: Video(youtubeID: "242mpIKcVRc", title: "I Feel Shy!", from: "Pinkfong", start: 8, end: 72), distractors: ["happy", "angry-blocks"]),
+        "feel-proud": LessonExtras(scene: .playroom, color: Color(hex: 0x3FA34D), playLine: "Tap the proud bear! Can you say, I did it?", video: Video(youtubeID: "_BQYzXL2tHE", title: "Elmo Feels Proud", from: "Sesame Street", start: 1, end: 47), distractors: ["sad", "scared-storm"]),
     ]
     static let lessons: [Lesson] = {
         let all = ["lessons", "more-lessons"].flatMap { file -> [Lesson] in

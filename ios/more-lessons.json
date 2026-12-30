@@ -3649,5 +3649,373 @@
       "instructions": "Let your child help zip a jacket up and down. Zip starts with Z!",
       "say": "\"Zzz, zzz, zip!\""
     }
+  },
+  {
+    "id": "feel-happy",
+    "animal": "Happy",
+    "reviewPrompt": {
+      "prompt": "Where is the happy face?",
+      "choices": [{ "media": "happy", "correct": true }, { "media": "sad", "correct": false }],
+      "answer": "There's the happy face!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Ha, ha, ha! Pip hears laughing. Who is having so much fun?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This little bear is happy! Look at that big smile.",
+          "The puppy has pretty balloons. The puppy feels happy!",
+          "When we feel happy, we can laugh and dance together!"
+        ],
+        "media": ["happy", "happy-balloons", "happy-dance"],
+        "parentPrompt": "Make a happy face together. Ask: \"What makes you feel happy?\""
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the happy face?",
+            "choices": [{ "media": "happy", "correct": true }, { "media": "sad", "correct": false }],
+            "correctFeedback": "Yes! That's the happy face!",
+            "gentleFeedback": "That's the sad face. Here's the happy face!"
+          },
+          {
+            "prompt": "Which friend feels happy?",
+            "choices": [{ "media": "happy-balloons", "correct": true }, { "media": "angry-blocks", "correct": false }],
+            "correctFeedback": "Yes! The puppy feels happy!",
+            "gentleFeedback": "That kitten feels angry. The puppy feels happy!"
+          }
+        ],
+        "parentPrompt": "Name it when you see it: \"You're smiling! You feel happy.\""
+      },
+      { "type": "celebrate", "narration": ["You know the happy face!"] }
+    ],
+    "parentActivity": {
+      "title": "Happy dance",
+      "instructions": "Put on a song and do a silly happy dance together.",
+      "say": "\"I feel happy! Look at me dance!\""
+    }
+  },
+  {
+    "id": "feel-sad",
+    "animal": "Sad",
+    "reviewPrompt": {
+      "prompt": "Where is the sad face?",
+      "choices": [{ "media": "sad", "correct": true }, { "media": "happy", "correct": false }],
+      "answer": "There's the sad face!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Sniff, sniff. Pip hears somebody crying. Let's go and see."], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This little bear is sad. Look at the tears.",
+          "The bunny's ice cream fell down. The bunny feels sad.",
+          "It's okay to feel sad. A big hug can help!"
+        ],
+        "media": ["sad", "sad-icecream", "sad-hug"],
+        "parentPrompt": "Make a sad face together, then give each other a big hug."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the sad face?",
+            "choices": [{ "media": "sad", "correct": true }, { "media": "happy", "correct": false }],
+            "correctFeedback": "Yes! That's the sad face!",
+            "gentleFeedback": "That's the happy face. Here's the sad face!"
+          },
+          {
+            "prompt": "Which friend feels sad?",
+            "choices": [{ "media": "sad-icecream", "correct": true }, { "media": "proud-tower", "correct": false }],
+            "correctFeedback": "Yes! The bunny feels sad!",
+            "gentleFeedback": "That lion feels proud. The bunny feels sad!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What helps you when you feel sad?\" A hug, a teddy or a quiet cuddle all count."
+      },
+      { "type": "celebrate", "narration": ["You know the sad face!"] }
+    ],
+    "parentActivity": {
+      "title": "Teddy needs a hug",
+      "instructions": "Pretend a teddy bear is sad. Hug it and pat its back together.",
+      "say": "\"It's okay, Teddy. I'm here.\""
+    }
+  },
+  {
+    "id": "feel-angry",
+    "animal": "Angry",
+    "reviewPrompt": {
+      "prompt": "Where is the angry face?",
+      "choices": [{ "media": "angry", "correct": true }, { "media": "happy", "correct": false }],
+      "answer": "There's the angry face!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Stomp, stomp, stomp! Somebody is very cross. What happened?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This little bear is angry. Look at those eyebrows!",
+          "Crash! The blocks fell down. The kitten feels angry!",
+          "When we feel angry, we can take a big, slow breath."
+        ],
+        "media": ["angry", "angry-blocks", "angry-breath"],
+        "parentPrompt": "Make an angry face together. Then breathe in slowly, and blow it all out."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the angry face?",
+            "choices": [{ "media": "angry", "correct": true }, { "media": "happy", "correct": false }],
+            "correctFeedback": "Yes! That's the angry face!",
+            "gentleFeedback": "That's the happy face. Here's the angry face!"
+          },
+          {
+            "prompt": "Which friend feels angry?",
+            "choices": [{ "media": "angry-blocks", "correct": true }, { "media": "sleepy-bed", "correct": false }],
+            "correctFeedback": "Yes! The kitten feels angry!",
+            "gentleFeedback": "That panda feels sleepy. The kitten feels angry!"
+          }
+        ],
+        "parentPrompt": "All feelings are okay. Try saying: \"You're angry. I'll help you.\""
+      },
+      { "type": "celebrate", "narration": ["You know the angry face!"] }
+    ],
+    "parentActivity": {
+      "title": "Blow out the candles",
+      "instructions": "Hold up five fingers like candles. Blow them out slowly, one at a time.",
+      "say": "\"Big breath in, and blow!\""
+    }
+  },
+  {
+    "id": "feel-scared",
+    "animal": "Scared",
+    "reviewPrompt": {
+      "prompt": "Where is the scared face?",
+      "choices": [{ "media": "scared", "correct": true }, { "media": "happy", "correct": false }],
+      "answer": "There's the scared face!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Boom! Pip hears thunder outside. Who is hiding?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This little bear is scared. The blanket feels nice and safe.",
+          "The thunder is so loud! The mouse feels scared.",
+          "When we feel scared, we can hold somebody we love."
+        ],
+        "media": ["scared", "scared-storm", "scared-hug"],
+        "parentPrompt": "Hold hands and say together: \"I'm scared, but you are here.\""
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the scared face?",
+            "choices": [{ "media": "scared", "correct": true }, { "media": "happy", "correct": false }],
+            "correctFeedback": "Yes! That's the scared face!",
+            "gentleFeedback": "That's the happy face. Here's the scared face!"
+          },
+          {
+            "prompt": "Which friend feels scared?",
+            "choices": [{ "media": "scared-storm", "correct": true }, { "media": "happy-balloons", "correct": false }],
+            "correctFeedback": "Yes! The mouse feels scared!",
+            "gentleFeedback": "That puppy feels happy. The mouse feels scared!"
+          }
+        ],
+        "parentPrompt": "Ask: \"What helps you feel safe?\" A light, a teddy or your hand all count."
+      },
+      { "type": "celebrate", "narration": ["You know the scared face!"] }
+    ],
+    "parentActivity": {
+      "title": "Blanket cave",
+      "instructions": "Make a little cave from a blanket and cuddle inside with a light.",
+      "say": "\"We're safe and cozy in here.\""
+    }
+  },
+  {
+    "id": "feel-surprised",
+    "animal": "Surprised",
+    "reviewPrompt": {
+      "prompt": "Where is the surprised face?",
+      "choices": [{ "media": "surprised", "correct": true }, { "media": "sleepy", "correct": false }],
+      "answer": "There's the surprised face!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip sees a big present. What could be inside?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This little bear is surprised! Look at those big round eyes.",
+          "Pop! A teddy bear jumped out. The elephant feels surprised!",
+          "Surprise! It's a party for the penguin!"
+        ],
+        "media": ["surprised", "surprised-box", "surprised-party"],
+        "parentPrompt": "Open your eyes and mouth wide. Oh! Make a surprised face together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the surprised face?",
+            "choices": [{ "media": "surprised", "correct": true }, { "media": "sleepy", "correct": false }],
+            "correctFeedback": "Yes! That's the surprised face!",
+            "gentleFeedback": "That's the sleepy face. Here's the surprised face!"
+          },
+          {
+            "prompt": "Which friend feels surprised?",
+            "choices": [{ "media": "surprised-box", "correct": true }, { "media": "sad-icecream", "correct": false }],
+            "correctFeedback": "Yes! The elephant feels surprised!",
+            "gentleFeedback": "That bunny feels sad. The elephant feels surprised!"
+          }
+        ],
+        "parentPrompt": "Hide a toy under a cup and lift it up. Say: \"Oh! What a surprise!\""
+      },
+      { "type": "celebrate", "narration": ["You know the surprised face!"] }
+    ],
+    "parentActivity": {
+      "title": "What's in the bag?",
+      "instructions": "Hide a toy in a bag. Let your child reach in and pull it out.",
+      "say": "\"Oh! It's a surprise!\""
+    }
+  },
+  {
+    "id": "feel-sleepy",
+    "animal": "Sleepy",
+    "reviewPrompt": {
+      "prompt": "Where is the sleepy face?",
+      "choices": [{ "media": "sleepy", "correct": true }, { "media": "surprised", "correct": false }],
+      "answer": "There's the sleepy face!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Shh! The moon is up, and Pip hears a big yawn."], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This little bear is sleepy. Those eyes are closing.",
+          "Yawn! The panda feels sleepy.",
+          "When we feel sleepy, we can cuddle up in bed. Good night, panda!"
+        ],
+        "media": ["sleepy", "sleepy-yawn", "sleepy-bed"],
+        "parentPrompt": "Do a big stretch and a big yawn together."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the sleepy face?",
+            "choices": [{ "media": "sleepy", "correct": true }, { "media": "surprised", "correct": false }],
+            "correctFeedback": "Yes! That's the sleepy face!",
+            "gentleFeedback": "That's the surprised face. Here's the sleepy face!"
+          },
+          {
+            "prompt": "Which friend feels sleepy?",
+            "choices": [{ "media": "sleepy-yawn", "correct": true }, { "media": "happy-dance", "correct": false }],
+            "correctFeedback": "Yes! The panda feels sleepy!",
+            "gentleFeedback": "Those friends feel happy. The panda feels sleepy!"
+          }
+        ],
+        "parentPrompt": "At bedtime, ask: \"Is your body sleepy?\" Rub your eyes and stretch."
+      },
+      { "type": "celebrate", "narration": ["You know the sleepy face!"] }
+    ],
+    "parentActivity": {
+      "title": "Put Teddy to bed",
+      "instructions": "Tuck a teddy in with a small blanket. Sing it a quiet song.",
+      "say": "\"Good night, Teddy. Sleep tight.\""
+    }
+  },
+  {
+    "id": "feel-shy",
+    "animal": "Shy",
+    "reviewPrompt": {
+      "prompt": "Where is the shy face?",
+      "choices": [{ "media": "shy", "correct": true }, { "media": "angry", "correct": false }],
+      "answer": "There's the shy face!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Pip sees somebody peeking out. Who could it be?"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This little bear is shy. Look, a tiny little smile!",
+          "The turtle sees somebody new. The turtle feels shy.",
+          "It's okay to feel shy. We can start with a little wave!"
+        ],
+        "media": ["shy", "shy-tree", "shy-wave"],
+        "parentPrompt": "Hide behind your hands, then peek out and wave."
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the shy face?",
+            "choices": [{ "media": "shy", "correct": true }, { "media": "angry", "correct": false }],
+            "correctFeedback": "Yes! That's the shy face!",
+            "gentleFeedback": "That's the angry face. Here's the shy face!"
+          },
+          {
+            "prompt": "Which friend feels shy?",
+            "choices": [{ "media": "shy-tree", "correct": true }, { "media": "surprised-box", "correct": false }],
+            "correctFeedback": "Yes! The turtle feels shy!",
+            "gentleFeedback": "That elephant feels surprised. The turtle feels shy!"
+          }
+        ],
+        "parentPrompt": "There's no hurry with new people. Holding your hand while watching is a good start."
+      },
+      { "type": "celebrate", "narration": ["You know the shy face!"] }
+    ],
+    "parentActivity": {
+      "title": "Little wave",
+      "instructions": "Practice waving to the toys, one at a time. Then wave in the mirror.",
+      "say": "\"Hello! I'm a little bit shy.\""
+    }
+  },
+  {
+    "id": "feel-proud",
+    "animal": "Proud",
+    "reviewPrompt": {
+      "prompt": "Where is the proud face?",
+      "choices": [{ "media": "proud", "correct": true }, { "media": "scared", "correct": false }],
+      "answer": "There's the proud face!"
+    },
+    "steps": [
+      { "type": "hook", "narration": ["Ta-da! Somebody did it all by themselves!"], "media": ["pip"] },
+      {
+        "type": "learn",
+        "narration": [
+          "This little bear is proud. Look at that shiny medal!",
+          "The lion built a very tall tower. The lion feels proud!",
+          "The lion painted a picture too. We feel proud when we try hard!"
+        ],
+        "media": ["proud", "proud-tower", "proud-drawing"],
+        "parentPrompt": "Stand up tall together and say: \"I did it!\""
+      },
+      {
+        "type": "interact",
+        "rounds": [
+          {
+            "prompt": "Can you find the proud face?",
+            "choices": [{ "media": "proud", "correct": true }, { "media": "scared", "correct": false }],
+            "correctFeedback": "Yes! That's the proud face!",
+            "gentleFeedback": "That's the scared face. Here's the proud face!"
+          },
+          {
+            "prompt": "Which friend feels proud?",
+            "choices": [{ "media": "proud-tower", "correct": true }, { "media": "shy-tree", "correct": false }],
+            "correctFeedback": "Yes! The lion feels proud!",
+            "gentleFeedback": "That turtle feels shy. The lion feels proud!"
+          }
+        ],
+        "parentPrompt": "Praise the trying: \"You worked so hard on that!\""
+      },
+      { "type": "celebrate", "narration": ["You know the proud face!"] }
+    ],
+    "parentActivity": {
+      "title": "I did it!",
+      "instructions": "Let your child do one small job, like putting spoons away. Cheer together at the end.",
+      "say": "\"You did it! You can feel proud.\""
+    }
   }
 ]

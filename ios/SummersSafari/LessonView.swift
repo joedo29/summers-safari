@@ -33,6 +33,9 @@ struct Visit: Identifiable {
 }
 
 extension Lesson {
+    /// A crying bear is no way to celebrate, so feelings end with the friends who helped.
+    var partyPicture: String { Subject.of(id) == .feelings ? step("learn")?.media?.last ?? "happy" : animal.lowercased() }
+
     func pages(_ games: [Game], video withVideo: Bool = true) -> [Page] {
         let extras = Library.extras[id]!
         var pages: [Page] = []
@@ -155,7 +158,7 @@ struct LessonView: View {
         case .play(let line, let picture, let sound, let parent): PlayPage(line: line, picture: picture, sound: sound, parent: parent, done: done)
         case .ask(let round, let extra, let parent): AskPage(round: round, extra: extra, parent: parent, done: done)
         case .game(let game): GamePage(game: game, done: done)
-        case .celebrate(let line): CelebratePage(line: line, picture: lesson.animal.lowercased(), done: done)
+        case .celebrate(let line): CelebratePage(line: line, picture: lesson.partyPicture, done: done)
         #if !STORE
         case .video(let video): VideoPage(video: video, lesson: lesson.id, color: extras.color, done: done)
         #endif

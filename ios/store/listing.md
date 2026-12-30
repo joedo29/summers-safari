@@ -1,6 +1,6 @@
 # App Store listing
 
-Version 1.0 went in without the letters. The lines about ABC and letters are for version 1.1 and later, and the ones about stories for 1.5 and later.
+Version 1.0 went in without the letters. The lines about ABC and letters are for version 1.1 and later, the ones about stories for 1.5 and later, and the ones about feelings for 1.8 and later.
 
 Keep the wording free of counts (how many animals, stories or games), so it stays true as lessons and stories are added.
 
@@ -21,7 +21,7 @@ Keep the wording free of counts (how many animals, stories or games), so it stay
 
 ## Promotional text
 
-Meet Pip, a friendly shark in a little red wagon! Explore animals, letters, colors, numbers and shapes together. No ads, no purchases, no internet needed.
+Meet Pip, a friendly shark in a little red wagon! Explore animals, letters, colors, numbers, shapes and feelings together. No ads, no purchases, no internet needed.
 
 ## Description
 
@@ -33,6 +33,7 @@ WHAT'S INSIDE
 • Animals to meet, from ducks and lions to koalas and octopuses
 • Colors, shapes and numbers to explore
 • The whole alphabet, with letters to trace
+• Feelings, from happy to shy, and what helps with the big ones
 • A shelf of picture-book stories that Pip reads aloud, or that you read together
 • Lots of small games: feed the animals, pop bubbles, match, count, paint, trace and more
 • A new mix of games each time you open a lesson

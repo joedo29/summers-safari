@@ -43,6 +43,8 @@ struct Picture: View {
     static let shapes: [String: (Game.Shape, UInt32)] = ["circle": (.circle, 0x2F7FE0), "square": (.square, 0xE5383B), "triangle": (.triangle, 0x3FA34D), "star": (.star, 0xFFB000),
                                                           "heart": (.heart, 0xF2557F), "oval": (.oval, 0x8E5BC8), "rectangle": (.rectangle, 0xF5871F),
                                                           "diamond": (.diamond, 0x2E8FA8), "moon": (.moon, 0xF2C230), "hexagon": (.hexagon, 0x3FA34D)]
+    /// One little bear with eight faces.
+    static let feelings = ["happy", "sad", "angry", "scared", "surprised", "sleepy", "shy", "proud"]
     static let numbers = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
     /// A picture called "a" is the capital letter A.
     static func letter(_ name: String) -> String? {
